@@ -4,8 +4,15 @@ Nhóm: Group 02
 Môn học: CSC10014 - Tư duy tính toán (Computational Thinking)
 """
 
+import os
+import shutil
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 from fastapi.testclient import TestClient
+from src.backend.app.api import auth, manager
+from src.backend.app.database.json_auth_repository import JsonAuthRepository
 from src.backend.main import app
 
 class TestComputationalThinkingSystem(unittest.TestCase):
@@ -118,15 +125,32 @@ class TestComputationalThinkingSystem(unittest.TestCase):
         rain_items = [i for i in checklist if "Trời Mưa" in i.get("category", "")]
         self.assertGreater(len(rain_items), 0)
 
+    def manager_headers(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name)
+        for filename in ("places_dalat.json", "places_nhatrang.json"):
+            shutil.copy2(manager.DATA_DIR / filename, root / filename)
+        repo = JsonAuthRepository(root / "auth.json")
+        app.dependency_overrides[auth.get_auth_repository] = lambda: repo
+        self.addCleanup(app.dependency_overrides.pop, auth.get_auth_repository)
+        settings = patch.dict(os.environ, {"APP_ENV": "development", "ENABLE_DEMO_LOGIN": "1"})
+        settings.start()
+        self.addCleanup(settings.stop)
+        storage = patch.object(manager, "DATA_DIR", root)
+        storage.start()
+        self.addCleanup(storage.stop)
+        response = self.client.post("/api/auth/demo-manager")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["user"]["role"], "manager")
+        return {"Authorization": "Bearer " + response.json()["token"]}
+
     def test_tc07_manager_role_and_crud(self):
         """TC07: Phân quyền Quản Trị Viên và chức năng thêm/xóa POI."""
-        # 1. Đăng nhập nhanh Demo Manager
-        res_login = self.client.post("/api/auth/demo-manager")
-        self.assertEqual(res_login.status_code, 200)
-        self.assertEqual(res_login.json()["user"]["role"], "manager")
+        headers = self.manager_headers()
 
         # 2. Thêm POI mới
-        res_add = self.client.post("/api/manager/pois", json={
+        res_add = self.client.post("/api/manager/pois", headers=headers, json={
             "city": "Nha Trang",
             "name": "Khu Du Lịch Hòn Mun Mới",
             "type": "Attraction",
@@ -142,14 +166,15 @@ class TestComputationalThinkingSystem(unittest.TestCase):
         created_stt = res_add.json()["poi"]["stt"]
 
         # 3. Xóa POI vừa tạo để dọn dẹp
-        res_del = self.client.delete(f"/api/manager/pois/Nha Trang/{created_stt}")
+        res_del = self.client.delete(f"/api/manager/pois/Nha Trang/{created_stt}", headers=headers)
         self.assertEqual(res_del.status_code, 200)
 
     def test_tc08_reverse_geocode_and_location_resolution(self):
         """TC08: Trích xuất tọa độ từ link Google Maps và Reverse Geocoding lấy địa chỉ thực tế."""
+        headers = self.manager_headers()
         # 1. Trích xuất tọa độ từ link Google Maps chứa !3d và !4d
         gmaps_url = "https://www.google.com/maps/place/Dalat+Wonder+Resort/@11.8973,108.4168,17z/data=!3m1!4b1!4m6!3m5!1s0x317112dc26a0b22f:0xb9da544dcfd34200!8m2!3d11.8973!4d108.4168"
-        res = self.client.get(f"/api/manager/resolve-location?query={gmaps_url}&city=Đà Lạt")
+        res = self.client.get(f"/api/manager/resolve-location?query={gmaps_url}&city=Đà Lạt", headers=headers)
         self.assertEqual(res.status_code, 200)
         data = res.json()
         self.assertTrue(data.get("success"))
@@ -157,7 +182,7 @@ class TestComputationalThinkingSystem(unittest.TestCase):
         self.assertAlmostEqual(data.get("lng"), 108.4168, places=3)
 
         # 2. Reverse Geocode endpoint
-        res_geo = self.client.get("/api/manager/reverse-geocode?lat=11.9392&lng=108.4375")
+        res_geo = self.client.get("/api/manager/reverse-geocode?lat=11.9392&lng=108.4375", headers=headers)
         self.assertEqual(res_geo.status_code, 200)
         data_geo = res_geo.json()
         self.assertIn("address", data_geo)
