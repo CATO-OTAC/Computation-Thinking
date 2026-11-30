@@ -84,11 +84,16 @@ class JsonAuthRepository(AuthRepositoryBase):
                 return dict(u)
         return None
 
-    def create_user(self, name: str, email: str, hashed_password: str, role: str = "traveler") -> Dict[str, Any]:
+    def create_user(self, name: str, email: str, hashed_password: str, role: str = "traveler", *, firebase_uid: Optional[str] = None) -> Dict[str, Any]:
         with self._lock:
             data = self._load_data()
             normalized_email = email.strip().lower()
             
+            if firebase_uid:
+                for user in data["users"]:
+                    if user.get("firebase_uid") == firebase_uid:
+                        return dict(user)
+
             # Kiểm tra trùng lặp email
             for u in data.get("users", []):
                 if u.get("email", "").strip().lower() == normalized_email:
@@ -105,6 +110,9 @@ class JsonAuthRepository(AuthRepositoryBase):
                 "created_at": now_iso,
                 "updated_at": now_iso,
             }
+            if firebase_uid:
+                new_user["firebase_uid"] = firebase_uid
+                del new_user["hashed_password"]
             data["users"].append(new_user)
             self._save_data_unsafe(data)
             return dict(new_user)

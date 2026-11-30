@@ -31,7 +31,7 @@ class SupabaseAuthRepository(AuthRepositoryBase):
     def get_user_by_id(self, user_id: str) -> Optional[Dict[str, Any]]:
         raise NotImplementedError("SupabaseAuthRepository sẽ được kích hoạt khi nhóm cấu hình dự án Supabase.")
 
-    def create_user(self, name: str, email: str, hashed_password: str) -> Dict[str, Any]:
+    def create_user(self, name: str, email: str, hashed_password: str, role: str = "traveler", *, firebase_uid: Optional[str] = None) -> Dict[str, Any]:
         raise NotImplementedError("SupabaseAuthRepository sẽ được kích hoạt khi nhóm cấu hình dự án Supabase.")
 
     def update_password(self, user_id: str, new_hashed_password: str) -> bool:

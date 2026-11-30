@@ -27,7 +27,7 @@ class AuthRepositoryBase(ABC):
         pass
 
     @abstractmethod
-    def create_user(self, name: str, email: str, hashed_password: str, role: str = "traveler") -> Dict[str, Any]:
+    def create_user(self, name: str, email: str, hashed_password: str, role: str = "traveler", *, firebase_uid: Optional[str] = None) -> Dict[str, Any]:
         """Tạo người dùng mới và lưu trữ."""
         pass
 
