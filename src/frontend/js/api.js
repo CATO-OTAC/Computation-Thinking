@@ -13,7 +13,7 @@ const USER_KEY = "travel_planner_auth_user";
  */
 export function getApiBase() {
   if (typeof window !== "undefined" && window.location) {
-    if (window.location.origin && window.location.origin.includes(":8000")) {
+    if (window.location.origin && ["http:", "https:"].includes(window.location.protocol) && !["5500", "3000"].includes(window.location.port)) {
       return "/api/auth";
     }
   }
@@ -88,6 +88,7 @@ async function apiRequest(endpoint, options = {}) {
       const error = new Error(errorMsg);
       error.status = res.status;
       error.data = data;
+      error.authStatus = res.headers.get("X-Auth-Status");
       throw error;
     }
 
@@ -104,6 +105,17 @@ async function apiRequest(endpoint, options = {}) {
  * Các hàm gọi API Authentication thật
  */
 export const AuthAPI = {
+  async options() {
+    return apiRequest("/options");
+  },
+
+  async resendVerification(email, password) {
+    return apiRequest("/resend-verification", {
+      method: "POST",
+      body: JSON.stringify({ email, password }),
+    });
+  },
+
   async register(name, email, password, confirmPassword) {
     return apiRequest("/register", {
       method: "POST",

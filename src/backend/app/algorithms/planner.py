@@ -23,8 +23,137 @@ PRESET_VIBES = [
     "Luxury", "Budget_Friendly", "Photography", "Trending", "Sightseeing"
 ]
 
+def get_default_price_label(poi_type: str, avg_price: float) -> str:
+    """Xác định nhãn phân loại giá theo loại hình POI."""
+    if avg_price == 0:
+        return "Miễn phí vào cửa / tham khảo dịch vụ tại chỗ"
+    pt = str(poi_type or "").lower()
+    if any(k in pt for k in ("dining", "ăn uống", "restaurant", "quán ăn", "ẩm thực")):
+        return "Suất ăn & menu đồ uống dự kiến / khách"
+    elif any(k in pt for k in ("accommodation", "hotel", "resort", "khách sạn", "lưu trú")):
+        return "Chi phí lưu trú dự kiến / phòng / đêm"
+    elif any(k in pt for k in ("cafe", "cà phê", "coffee")):
+        return "Menu đồ uống & bánh ngọt tham khảo / khách"
+    elif any(k in pt for k in ("adventure", "trải nghiệm", "biển", "lặn")):
+        return "Giá vé trải nghiệm & dịch vụ dự kiến / khách"
+    elif any(k in pt for k in ("relax", "spa", "khoáng", "tắm bùn")):
+        return "Chi phí thư giãn / vé dịch vụ dự kiến"
+    else:
+        return "Giá vé vào cổng dự kiến / khách"
+
+def build_default_services(poi_id: str, poi_type: str, avg_price: float) -> List[Dict[str, Any]]:
+    """Tạo danh sách bóc tách chi tiết giá vé, menu và dịch vụ đi kèm của địa điểm."""
+    pt = str(poi_type or "").lower()
+    cost = int(avg_price or 0)
+    
+    if any(k in pt for k in ("dining", "ăn uống", "restaurant", "quán ăn", "ẩm thực")):
+        return [
+            {
+                "id": f"{poi_id}-srv-1",
+                "name": "Suất ăn chính / món đặc sản đặc trưng",
+                "price_vnd": cost,
+                "type": "MENU",
+                "type_label": "Menu / Món",
+                "included_in_estimate": True,
+                "note": "Mức giá dự kiến trung bình cho 1 người"
+            },
+            {
+                "id": f"{poi_id}-srv-2",
+                "name": "Món khai vị / tráng miệng & đồ uống gọi thêm",
+                "price_vnd": int(cost * 0.4) if cost > 0 else 40000,
+                "type": "MENU",
+                "type_label": "Menu / Món",
+                "included_in_estimate": False,
+                "note": "Chi phí phát sinh thêm nếu gọi ngoài suất cơ bản"
+            }
+        ]
+    elif any(k in pt for k in ("cafe", "cà phê", "coffee")):
+        return [
+            {
+                "id": f"{poi_id}-srv-1",
+                "name": "Đồ uống đặc trưng / cà phê view đẹp",
+                "price_vnd": cost if cost > 0 else 55000,
+                "type": "MENU",
+                "type_label": "Menu / Món",
+                "included_in_estimate": True,
+                "note": "Đã bao gồm 1 phần đồ uống tiêu chuẩn"
+            },
+            {
+                "id": f"{poi_id}-srv-2",
+                "name": "Bánh ngọt & đồ ăn nhẹ kèm theo",
+                "price_vnd": int(cost * 0.6) if cost > 0 else 45000,
+                "type": "MENU",
+                "type_label": "Menu / Món",
+                "included_in_estimate": False,
+                "note": "Tùy chọn gọi thêm tại quầy"
+            }
+        ]
+    elif any(k in pt for k in ("accommodation", "hotel", "resort", "khách sạn", "lưu trú")):
+        return [
+            {
+                "id": f"{poi_id}-srv-1",
+                "name": "Phòng lưu trú tiêu chuẩn",
+                "price_vnd": cost,
+                "type": "SERVICE",
+                "type_label": "Dịch vụ",
+                "included_in_estimate": True,
+                "note": "Đã bao gồm tiện ích phòng cơ bản"
+            },
+            {
+                "id": f"{poi_id}-srv-2",
+                "name": "Giặt ủi / đưa đón / phụ thu nhận phòng sớm",
+                "price_vnd": int(cost * 0.2) if cost > 0 else 100000,
+                "type": "SERVICE",
+                "type_label": "Dịch vụ",
+                "included_in_estimate": False,
+                "note": "Dịch vụ tính thêm khi có nhu cầu"
+            }
+        ]
+    elif any(k in pt for k in ("adventure", "trải nghiệm", "khoáng", "tắm bùn", "lặn")):
+        return [
+            {
+                "id": f"{poi_id}-srv-1",
+                "name": "Vé trải nghiệm / vé tham quan cơ bản" if cost > 0 else "Vé vào cổng",
+                "price_vnd": cost,
+                "type": "TICKET",
+                "type_label": "Vé / Phí vào",
+                "included_in_estimate": True,
+                "note": "Giá vé tham khảo cơ bản tại điểm"
+            },
+            {
+                "id": f"{poi_id}-srv-2",
+                "name": "Dịch vụ đi kèm (thuê cano, áo phao, kính lặn, gửi đồ)",
+                "price_vnd": int(cost * 0.5) if cost > 0 else 60000,
+                "type": "SERVICE",
+                "type_label": "Dịch vụ",
+                "included_in_estimate": False,
+                "note": "Trang thiết bị & dịch vụ hỗ trợ tại chỗ"
+            }
+        ]
+    else:
+        return [
+            {
+                "id": f"{poi_id}-srv-1",
+                "name": "Vé vào cổng khu tham quan" if cost > 0 else "Vào cổng tham quan",
+                "price_vnd": cost,
+                "type": "TICKET",
+                "type_label": "Vé / Phí vào",
+                "included_in_estimate": True,
+                "note": "Giá vé tham khảo cơ bản tại điểm" if cost > 0 else "Không thu phí vé vào cổng"
+            },
+            {
+                "id": f"{poi_id}-srv-2",
+                "name": "Dịch vụ đi kèm (xe điện, thuê đồ check-in, ăn nhẹ)",
+                "price_vnd": int(cost * 0.5) if cost > 0 else 50000,
+                "type": "SERVICE",
+                "type_label": "Dịch vụ",
+                "included_in_estimate": False,
+                "note": "Tùy chọn thêm nếu sử dụng dịch vụ tại điểm"
+            }
+        ]
+
 def load_places_for_city(city_name: str) -> List[Dict[str, Any]]:
-    """Đọc tệp dữ liệu POI cho thành phố."""
+    """Đọc tệp dữ liệu POI cho thành phố kèm bóc tách dịch vụ & nhãn giá."""
     if "Đà Lạt" in city_name or "Dalat" in city_name:
         path = DATA_DIR / "places_dalat.json"
     elif "Nha Trang" in city_name:
@@ -40,7 +169,16 @@ def load_places_for_city(city_name: str) -> List[Dict[str, Any]]:
 
     if path.exists():
         with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
+            places = json.load(f)
+            for idx, p in enumerate(places, 1):
+                poi_id = f"{city_name}:{p.get('stt', idx)}"
+                poi_type = p.get("type", "Attraction")
+                cost = p.get("avg_price", 0)
+                if "price_label" not in p or not p["price_label"]:
+                    p["price_label"] = get_default_price_label(poi_type, cost)
+                if "services" not in p or not p["services"]:
+                    p["services"] = build_default_services(poi_id, poi_type, cost)
+            return places
     return []
 
 def calculate_haversine(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -174,7 +312,8 @@ def generate_optimized_itinerary(
     is_rainy: bool = False,
     start_date_str: Optional[str] = None,
     end_date_str: Optional[str] = None,
-    special_notes: str = ""
+    special_notes: str = "",
+    locked_places: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
     """Tạo lịch trình tối ưu hoàn chỉnh áp dụng đầy đủ 4 trụ cột Tư duy tính toán."""
     
@@ -233,7 +372,9 @@ def generate_optimized_itinerary(
     # - Quỹ dự phòng: phần còn lại (tối thiểu 5%)
     
     inter_city_transfer_cost = (200_000 * party_size) if is_two_city else 0
-    local_transport_cost = 60_000 * party_size * days
+    # Chi phí di chuyển nội thành là mức ƯỚC TÍNH: 100.000đ/người/ngày.
+    # Vé liên tỉnh chỉ được cộng thêm cho hành trình kết hợp hai thành phố.
+    local_transport_cost = 100_000 * party_size * days
     total_transport_cost = inter_city_transfer_cost + local_transport_cost
 
     available_for_stay = (budget_vnd * 0.35)
@@ -299,8 +440,29 @@ def generate_optimized_itinerary(
             else:
                 target_area = "North Nha Trang" if "North Nha Trang" in available_areas else "South Nha Trang"
 
+        def get_locked_place(slot_index: int, allowed_types: List[str]) -> Optional[Dict[str, Any]]:
+            place_id = (locked_places or {}).get(f"{day_num}:{slot_index}", "")
+            city, separator, stt = place_id.partition(":")
+            if not separator or city != c_name:
+                return None
+            for place in city_pool:
+                if str(place.get("stt")) != stt or place.get("type") not in allowed_types:
+                    continue
+                # Một chỗ ở có thể dùng xuyên suốt chuyến đi; các điểm còn lại
+                # không được dùng lại ở một khung giờ khác.
+                place_key = f"{c_name}:{place.get('stt')}"
+                if place.get("type") != "Accommodation" and place_key in used_poi_ids:
+                    return None
+                if is_rainy and "Attraction" in allowed_types and place.get("weather_suitability") not in ["Indoor", "Both"]:
+                    return None
+                used_poi_ids.add(place_key)
+                return place
+            return None
+
+        selected_hotel = get_locked_place(4, ["Accommodation"]) or selected_hotel
+
         # Lọc danh sách ứng viên theo: Type, Weather (Rainy check), Area (Clustering), Vibe Jaccard
-        def filter_and_rank(place_type: str, count: int, exclude_ids: set) -> List[Dict[str, Any]]:
+        def filter_and_rank(place_type: str, count: int, exclude_ids: set, allow_reuse: bool = False) -> List[Dict[str, Any]]:
             candidates = [p for p in city_pool if p.get("type") == place_type or place_type == "Any"]
             
             # Nếu trời mưa (is_rainy), ưu tiên các điểm Indoor hoặc Both (F07 / TC06)
@@ -309,13 +471,23 @@ def generate_optimized_itinerary(
                 if indoor_candidates:
                     candidates = indoor_candidates
 
+            # Chỉ khi dữ liệu thực sự không còn lựa chọn mới mới cho phép dùng
+            # lại một điểm. Các lời gọi chính bên dưới có phương án dự phòng
+            # (café cho một bữa nhẹ), nên lịch trình thông thường không lặp.
+            unused_candidates = [p for p in candidates if f"{c_name}:{p.get('stt')}" not in exclude_ids]
+            if unused_candidates:
+                candidates = unused_candidates
+            elif not allow_reuse:
+                return []
+
             scored = []
             for p in candidates:
+                place_key = f"{c_name}:{p.get('stt')}"
                 jaccard = compute_jaccard_similarity(global_vibes, p.get("vibes", []))
                 # Điểm thưởng nếu thuộc cùng cụm địa lý (Spatial Locality)
                 area_bonus = 0.5 if (target_area and p.get("area") == target_area) else 0.0
                 # Điểm thưởng nếu chưa sử dụng
-                used_penalty = -2.0 if p.get("stt") in exclude_ids else 0.0
+                used_penalty = -2.0 if place_key in exclude_ids else 0.0
                 rating_score = (p.get("rating", 4.0) / 5.0) * 0.3
                 
                 final_score = (jaccard * 1.5) + area_bonus + rating_score + used_penalty
@@ -327,18 +499,26 @@ def generate_optimized_itinerary(
                 if len(chosen) < count:
                     p = item["place"]
                     chosen.append(p)
-                    exclude_ids.add(p.get("stt"))
+                    exclude_ids.add(f"{c_name}:{p.get('stt')}")
             
-            # Fallback nếu thiếu
-            while len(chosen) < count and candidates:
-                chosen.append(candidates[len(chosen) % len(candidates)])
             return chosen
 
-        breakfast = filter_and_rank("Restaurant", 1, used_poi_ids)[0]
-        morning_attraction = filter_and_rank("Attraction", 1, used_poi_ids)[0]
-        lunch = filter_and_rank("Restaurant", 1, used_poi_ids)[0]
-        afternoon_spot = filter_and_rank("Café", 1, used_poi_ids)[0] if (day_num % 2 == 1) else filter_and_rank("Attraction", 1, used_poi_ids)[0]
-        dinner = filter_and_rank("Restaurant", 1, used_poi_ids)[0]
+        def pick_unique(primary_type: str, fallback_types: Optional[List[str]] = None) -> Dict[str, Any]:
+            """Ưu tiên loại chính, sau đó dùng lựa chọn phù hợp chưa xuất hiện."""
+            for candidate_type in [primary_type, *(fallback_types or [])]:
+                choices = filter_and_rank(candidate_type, 1, used_poi_ids)
+                if choices:
+                    return choices[0]
+            # Chỉ là hàng rào an toàn cho bộ dữ liệu quá ít; không nên xảy ra
+            # với dữ liệu hiện có vì bữa ăn có thể chuyển sang quán café.
+            return filter_and_rank(primary_type, 1, used_poi_ids, allow_reuse=True)[0]
+
+        breakfast = get_locked_place(0, ["Restaurant", "Café", "Cafe"]) or pick_unique("Restaurant", ["Café"])
+        morning_attraction = get_locked_place(1, ["Attraction"]) or pick_unique("Attraction")
+        lunch = get_locked_place(2, ["Restaurant", "Café", "Cafe"]) or pick_unique("Restaurant", ["Café"])
+        afternoon_types = ["Café", "Cafe"] if (day_num % 2 == 1) else ["Attraction"]
+        afternoon_spot = get_locked_place(3, afternoon_types) or (pick_unique("Café") if (day_num % 2 == 1) else pick_unique("Attraction"))
+        dinner = get_locked_place(5, ["Restaurant", "Café", "Cafe"]) or pick_unique("Restaurant", ["Café"])
 
         # Chuỗi lộ trình 6 bước khoa học
         day_schedule = []
@@ -454,22 +634,48 @@ def generate_optimized_itinerary(
             "note": "Thưởng thức ẩm thực đêm đặc trưng, không khí nhộn nhịp."
         })
 
+        area_name_map = {
+            "City Center": "Trung tâm",
+            "Tuyen Lam": "Phía Nam (Hồ Tuyền Lâm)",
+            "Cau Dat / Trai Mat": "Phía Đông Nam (Trại Mát - Cầu Đất)",
+            "Coastal Center": "Trung tâm biển",
+            "North Nha Trang": "Phía Bắc",
+            "South Nha Trang": "Phía Nam & Đảo"
+        }
+        cluster_name_vi = area_name_map.get(target_area, target_area or "Trung tâm")
+
         daily_itinerary.append({
             "day_number": day_num,
             "city": c_name,
-            "area_cluster": target_area or "Khu vực chính",
-            "day_title": f"Ngày {day_num} ({c_name} - Cụm {target_area or 'Trung tâm'})",
+            "area_cluster": cluster_name_vi,
+            "day_title": f"Ngày {day_num} ({c_name} - Cụm {cluster_name_vi})",
             "hotel": selected_hotel,
             "activities": day_schedule
         })
 
+    actual_hotel_cost = sum(
+        day["hotel"].get("avg_price", 400_000) * rooms_needed
+        for day in daily_itinerary[:-1]
+    )
+
     # Tính tổng kết toán 5 nhóm chi phí
     total_projected_spent = total_transport_cost + actual_hotel_cost + total_dining_cost + total_activities_cost
+    # Các điểm người dùng chốt vẫn phải tuân thủ Hard Ceiling. Không âm thầm
+    # hiển thị một lịch trình vượt ngân sách chỉ vì lựa chọn được khóa.
+    if total_projected_spent > budget_vnd:
+        return {
+            "status": "warning",
+            "message": (
+                "Các địa điểm bạn đã chốt khiến tổng chi phí dự kiến vượt ngân sách. "
+                "Hãy duyệt lại một vài lựa chọn hoặc tăng ngân sách."
+            ),
+            "min_required_budget": math.ceil(total_projected_spent / 10_000) * 10_000,
+        }
     contingency_fund = max(0.0, budget_vnd - total_projected_spent)
 
     budget_breakdown_5_categories = {
         "transportation": {
-            "name": "Di chuyển (Vé liên tỉnh & Xăng xe)",
+            "name": "Chi phí di chuyển dự kiến",
             "amount_vnd": total_transport_cost,
             "pct": round((total_transport_cost / budget_vnd) * 100, 1)
         },

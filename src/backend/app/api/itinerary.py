@@ -14,6 +14,7 @@ from src.backend.app.algorithms.planner import (
     PRESET_TYPES,
     PRESET_VIBES,
     generate_optimized_itinerary,
+    load_places_for_city,
 )
 
 router = APIRouter(prefix="/api/itinerary", tags=["Itinerary Planner"])
@@ -28,6 +29,7 @@ class TripPlannerRequest(BaseModel):
     start_date: Optional[str] = Field(None, description="Ngày khởi hành (YYYY-MM-DD)")
     end_date: Optional[str] = Field(None, description="Ngày kết thúc (YYYY-MM-DD)")
     special_notes: Optional[str] = Field("", description="Ghi chú yêu cầu đặc biệt")
+    locked_places: Dict[str, str] = Field(default_factory=dict, description="Địa điểm người dùng đã chốt theo ngày và khung giờ")
 
 class RebalanceBudgetRequest(BaseModel):
     current_request: TripPlannerRequest
@@ -46,6 +48,30 @@ def get_itinerary_config() -> Dict[str, Any]:
         "preset_types": PRESET_TYPES
     }
 
+@router.get("/places")
+def get_places(destination: str) -> Dict[str, Any]:
+    """Trả về các địa điểm phù hợp để người dùng duyệt hoặc thay thế trong lịch trình nháp."""
+    city_names = ["Đà Lạt", "Nha Trang"] if "Đà Lạt" in destination and "Nha Trang" in destination else [destination]
+    places: List[Dict[str, Any]] = []
+    for city in city_names:
+        for place in load_places_for_city(city):
+            places.append({
+                "id": f"{city}:{place.get('stt')}",
+                "name": place.get("name"),
+                "city": city,
+                "type": place.get("type"),
+                "area": place.get("area", "Khu vực trung tâm"),
+                "rating": place.get("rating", 0),
+                "avg_price": place.get("avg_price", 0),
+                "new_address": place.get("new_address") or place.get("address") or "Khu vực trung tâm",
+                "link": place.get("link", ""),
+                "vibes": place.get("vibes", []),
+                "weather_suitability": place.get("weather_suitability", "Both"),
+                "price_label": place.get("price_label"),
+                "services": place.get("services", []),
+            })
+    return {"places": places}
+
 @router.post("/generate")
 def create_itinerary(payload: TripPlannerRequest) -> Dict[str, Any]:
     """Sinh lịch trình du lịch thông minh, tối ưu ngân sách và quãng đường."""
@@ -58,7 +84,8 @@ def create_itinerary(payload: TripPlannerRequest) -> Dict[str, Any]:
         is_rainy=bool(payload.is_rainy),
         start_date_str=payload.start_date,
         end_date_str=payload.end_date,
-        special_notes=payload.special_notes or ""
+        special_notes=payload.special_notes or "",
+        locked_places=payload.locked_places,
     )
 
     if result.get("status") == "error":
@@ -79,6 +106,7 @@ def rebalance_budget(payload: RebalanceBudgetRequest) -> Dict[str, Any]:
         is_rainy=bool(req.is_rainy),
         start_date_str=req.start_date,
         end_date_str=req.end_date,
-        special_notes=req.special_notes or ""
+        special_notes=req.special_notes or "",
+        locked_places=req.locked_places,
     )
     return result

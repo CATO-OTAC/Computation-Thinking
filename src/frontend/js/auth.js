@@ -258,8 +258,34 @@ function initLoginPage() {
       }
     } catch (err) {
       showAlert("login-alert", err.message, "error");
+      document.getElementById("btn-resend-verification")?.classList.toggle("hidden", err.authStatus !== "email-unverified");
     } finally {
       setButtonLoading(submitBtn, false, "Đăng nhập");
+    }
+  });
+
+  const demoOptions = document.getElementById("demo-login-options");
+  if (demoOptions) {
+    AuthAPI.options().then(({ demo_enabled }) => {
+      demoOptions.classList.toggle("hidden", !demo_enabled);
+    }).catch(() => {});
+  }
+  const resendVerification = document.getElementById("btn-resend-verification");
+  resendVerification?.addEventListener("click", async () => {
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-password").value;
+    if (!email || !password) {
+      showAlert("login-alert", "Hãy nhập email và mật khẩu để gửi lại thư.", "error");
+      return;
+    }
+    setButtonLoading(resendVerification, true);
+    try {
+      const result = await AuthAPI.resendVerification(email, password);
+      showAlert("login-alert", result.message, "success");
+    } catch (err) {
+      showAlert("login-alert", err.message, "error");
+    } finally {
+      setButtonLoading(resendVerification, false, "Gửi lại email xác minh");
     }
   });
 
@@ -437,12 +463,17 @@ function initRegisterPage() {
 
     setButtonLoading(submitBtn, true);
     try {
-      await AuthAPI.register(name, email, password, confirm);
+      const result = await AuthAPI.register(name, email, password, confirm);
       sessionStorage.removeItem(DRAFT_KEY);
 
       const successNotice = document.getElementById("register-success-notice");
       if (successNotice) {
+        successNotice.querySelector("p").textContent = result.verification_sent
+          ? "Mở thư xác minh từ Firebase trước khi đăng nhập."
+          : "Tài khoản đã được tạo. Hãy vào trang đăng nhập để gửi lại thư xác minh.";
         successNotice.classList.remove("hidden");
+        form.hidden = true;
+        document.getElementById("register-login-link")?.setAttribute("hidden", "");
         form.reset();
         syncTermsState();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -498,20 +529,10 @@ function initForgotPasswordPage() {
 
     setButtonLoading(submitBtn, true);
     try {
-      const res = await AuthAPI.forgotPassword(email);
+      await AuthAPI.forgotPassword(email);
       lastSentEmail = email;
-
       if (sentEmailDisplay) sentEmailDisplay.textContent = email;
-
-      if (openResetBtn) {
-        const targetToken = res.reset_token;
-        if (targetToken) {
-          openResetBtn.href = `reset-password.html?token=${encodeURIComponent(targetToken)}`;
-          openResetBtn.style.display = "flex";
-        } else {
-          openResetBtn.style.display = "none";
-        }
-      }
+      if (openResetBtn) openResetBtn.style.display = "none";
 
       if (forgotView) forgotView.classList.add("hidden");
       if (sentView) sentView.classList.remove("hidden");

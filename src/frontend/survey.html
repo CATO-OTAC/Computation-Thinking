@@ -2,6 +2,15 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
+  <script>
+    // Quản trị viên chỉ truy cập trang quản trị, tự động chuyển về manager.html
+    try {
+      var u = JSON.parse(localStorage.getItem("travel_planner_auth_user") || sessionStorage.getItem("travel_planner_auth_user") || "null");
+      if (u && u.role === "manager") {
+        window.location.replace("manager.html");
+      }
+    } catch(e) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Đánh Giá Lịch Trình | Travel Planner</title>
   
@@ -475,11 +484,11 @@
 
       <!-- Nav Links -->
       <nav class="nav-links-wrap" aria-label="Điều hướng chính">
-        <a href="index.html" class="nav-item">Trang chủ</a>
+        <a href="index.html" class="nav-item nav-home-link" data-nav="home">Trang chủ</a>
         <a href="planner.html" class="nav-item" data-nav="planner">Lập lịch trình</a>
-        <a href="survey.html" class="nav-item active" data-nav="survey" aria-current="page">Đánh giá</a>
+        <a href="survey.html" class="nav-item" data-nav="survey">Đánh giá</a>
         <a href="manager.html" id="nav-manager-link" class="nav-item" data-nav="manager" style="display:none;">Quản lý địa điểm</a>
-        <a href="dashboard.html" id="nav-user-badge" class="user-badge-pill" style="display:none;" title="Tài khoản">
+        <a href="dashboard.html" id="nav-user-badge" class="user-badge-pill" data-nav="dashboard" style="display:none;" title="Tài khoản">
           <span aria-hidden="true">👤</span>
           <span id="nav-username" class="user-name-text">Tài khoản</span>
         </a>
@@ -591,10 +600,25 @@
   </footer>
 
   <script type="module">
-    import { initGlobalNav } from "./js/nav.js?v=8";
-    import { SessionStorage } from "./js/api.js?v=8";
+    import { initGlobalNav } from "./js/nav.js?v=11";
+    import { SessionStorage } from "./js/api.js?v=11";
 
     initGlobalNav("survey");
+
+    // Thông báo điều hướng nhanh nếu Admin đang xem trang
+    const user = SessionStorage.getUser();
+    if (user && user.role === "manager") {
+      const banner = document.createElement("div");
+      banner.style.cssText = "background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 12px 18px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13.5px; color: #6b21a8;";
+      banner.innerHTML = `
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span>⚙️</span>
+          <span><b>Tài khoản Quản trị viên:</b> Đây là biểu mẫu khảo sát dành cho du khách. Để xem và quản lý các phản hồi thực tế:</span>
+        </div>
+        <a href="manager-reviews.html" class="btn btn-secondary btn-sm" style="border-color:#c084fc; color:#7e22ce; background:#fff; font-size:12px;">Xem quản lý đánh giá du khách →</a>
+      `;
+      document.querySelector(".survey-main-card")?.prepend(banner);
+    }
 
     let questionsList = [];
 

@@ -8,36 +8,44 @@ Hỗ trợ:
 - DELETE /api/manager/pois/{city}/{stt}: Xóa POI.
 """
 
+import csv
 import json
 import re
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Any, Dict, List, Optional
-from fastapi import APIRouter, HTTPException, Query
+from typing import Any, Dict, List, Optional, Tuple
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
+SURVEY_JSON_FILE = DATA_DIR / "survey_responses.json"
+SURVEY_CSV_FILE = DATA_DIR / "survey_responses.csv"
 
-router = APIRouter(prefix="/api/manager", tags=["Manager Operations"])
+from src.backend.app.api.auth import require_manager
+from src.backend.app.algorithms.planner import get_default_price_label, build_default_services
 
-# Tọa độ và địa chỉ mẫu theo cụm khu vực phổ biến để tự động điền (Smart Auto-Fill Số nhà, Tên đường)
+router = APIRouter(prefix="/api/manager", tags=["Manager Operations"], dependencies=[Depends(require_manager)])
+
+# Tọa độ và địa chỉ mẫu theo cụm khu vực chuẩn hóa (Trùng khớp 100% với Spatial Clustering Zero-Zigzagging)
 AREA_PRESETS = {
     "Đà Lạt": {
+        "City Center": {"lat": 11.9404, "lng": 108.4377, "address": "46 Nguyễn Chí Thanh, Phường 1, Đà Lạt"},
+        "Tuyen Lam": {"lat": 11.8973, "lng": 108.4168, "address": "Đường Hoa Hồng, Phường 4, Hồ Tuyền Lâm, Đà Lạt"},
+        "Cau Dat / Trai Mat": {"lat": 11.9333, "lng": 108.4900, "address": "120 Tự Phước, Trại Mát, Phường 11, Đà Lạt"},
         "Trung tâm & Chợ Đêm": {"lat": 11.9404, "lng": 108.4377, "address": "46 Nguyễn Chí Thanh, Phường 1, Đà Lạt"},
         "Hồ Tuyền Lâm": {"lat": 11.8973, "lng": 108.4168, "address": "Đường Hoa Hồng, Phường 4, Hồ Tuyền Lâm, Đà Lạt"},
         "Trại Mát & Đồi Chè": {"lat": 11.9333, "lng": 108.4900, "address": "120 Tự Phước, Trại Mát, Phường 11, Đà Lạt"},
-        "Đèo Prenn & Rừng Thông": {"lat": 11.9050, "lng": 108.4450, "address": "Đường Đèo Prenn, Phường 3, Đà Lạt"},
-        "Langbiang & Lạc Dương": {"lat": 12.0450, "lng": 108.4350, "address": "Đường Lang Biang, Thị trấn Lạc Dương, Lâm Đồng"},
-        "default": {"lat": 11.9450, "lng": 108.4420, "address": "46 Nguyễn Chí Thanh, Phường 1, Đà Lạt"}
+        "default": {"lat": 11.9404, "lng": 108.4377, "address": "46 Nguyễn Chí Thanh, Phường 1, Đà Lạt"}
     },
     "Nha Trang": {
+        "Coastal Center": {"lat": 12.2388, "lng": 109.1967, "address": "78 Trần Phú, Phường Lộc Thọ, Nha Trang"},
+        "North Nha Trang": {"lat": 12.2650, "lng": 109.1950, "address": "Đường 2 Tháng 4, Vĩnh Phước, Nha Trang"},
+        "South Nha Trang": {"lat": 12.2150, "lng": 109.2150, "address": "Số 1 Trần Phú, Vĩnh Nguyên, Nha Trang"},
         "Đường Biển Trần Phú": {"lat": 12.2388, "lng": 109.1967, "address": "78 Trần Phú, Phường Lộc Thọ, Nha Trang"},
-        "Bãi Dài & Cam Ranh": {"lat": 12.0650, "lng": 109.1750, "address": "Đại lộ Nguyễn Tất Thành, Bãi Dài, Cam Lâm"},
-        "Cảng Cầu Đá & Đảo Hòn Tre": {"lat": 12.2150, "lng": 109.2150, "address": "Số 1 Trần Phú, Vĩnh Nguyên, Nha Trang"},
         "Tháp Bà & Vĩnh Phước": {"lat": 12.2650, "lng": 109.1950, "address": "Đường 2 Tháng 4, Vĩnh Phước, Nha Trang"},
-        "Trung tâm Chợ Đầm": {"lat": 12.2530, "lng": 109.1920, "address": "Bến Chợ, Phường Vạn Thạnh, Nha Trang"},
-        "default": {"lat": 12.2450, "lng": 109.1950, "address": "78 Trần Phú, Phường Lộc Thọ, Nha Trang"}
+        "Cảng Cầu Đá & Đảo Hòn Tre": {"lat": 12.2150, "lng": 109.2150, "address": "Số 1 Trần Phú, Vĩnh Nguyên, Nha Trang"},
+        "default": {"lat": 12.2388, "lng": 109.1967, "address": "78 Trần Phú, Phường Lộc Thọ, Nha Trang"}
     }
 }
 
@@ -324,18 +332,43 @@ def get_manager_analytics() -> Dict[str, Any]:
 
 @router.get("/pois")
 def list_pois(city: str = Query("Đà Lạt", description="Đà Lạt hoặc Nha Trang")) -> List[Dict[str, Any]]:
-    """Lấy danh sách các điểm tham quan theo thành phố."""
+    """Lấy danh sách các điểm tham quan theo thành phố kèm bóc tách giá dịch vụ."""
     filepath = get_file_for_city(city)
     if not filepath.exists():
         return []
     with open(filepath, "r", encoding="utf-8") as f:
-        return json.load(f)
+        pois = json.load(f)
+        for idx, p in enumerate(pois, 1):
+            poi_id = f"{city}:{p.get('stt', idx)}"
+            poi_type = p.get("type", "Attraction")
+            cost = p.get("avg_price", 0)
+            if "price_label" not in p or not p["price_label"]:
+                p["price_label"] = get_default_price_label(poi_type, cost)
+            if "services" not in p or not p["services"]:
+                p["services"] = build_default_services(poi_id, poi_type, cost)
+        return pois
+
+
+def geocode_address(address: str, city: str) -> Optional[Tuple[float, float]]:
+    """Tự động tra cứu tọa độ từ địa chỉ người dùng nhập tay (Forward Geocoding)."""
+    try:
+        query_str = f"{address.strip()}, {city}, Vietnam"
+        params = urllib.parse.urlencode({"q": query_str, "format": "json", "limit": 1})
+        url = f"https://nominatim.openstreetmap.org/search?{params}"
+        req = urllib.request.Request(url, headers={"User-Agent": "TravelPlanner/1.0", "Accept-Language": "vi,en"})
+        with urllib.request.urlopen(req, timeout=3) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            if data and len(data) > 0:
+                return float(data[0]["lat"]), float(data[0]["lon"])
+    except Exception:
+        pass
+    return None
 
 
 @router.post("/pois")
 def create_poi(payload: POICreateUpdateModel) -> Dict[str, Any]:
     """Thêm một địa điểm mới vào cơ sở dữ liệu với tính năng Smart Defaults (TC07).
-    Nếu người dùng không nhập tọa độ hoặc địa chỉ, hệ thống tự động suy luận từ khu vực.
+    Người quản trị nhập địa chỉ bằng tay, hệ thống tự động suy luận hoặc geocode ngầm tọa độ.
     """
     filepath = get_file_for_city(payload.city)
     data = []
@@ -350,13 +383,24 @@ def create_poi(payload: POICreateUpdateModel) -> Dict[str, Any]:
     area_name = (payload.area or "default").strip()
     preset = city_presets.get(area_name, city_presets.get("default", {"lat": 11.9450, "lng": 108.4420, "address": payload.city}))
 
+    final_address = payload.new_address.strip() if payload.new_address and payload.new_address.strip() else preset['address']
     final_lat = float(payload.lat) if payload.lat is not None and payload.lat != 0 else preset["lat"]
     final_lng = float(payload.lng) if payload.lng is not None and payload.lng != 0 else preset["lng"]
-    final_address = payload.new_address.strip() if payload.new_address and payload.new_address.strip() else preset['address']
+
+    # Tự động geocode ngầm nếu có địa chỉ nhập tay
+    if final_address:
+        coords = geocode_address(final_address, city_key)
+        if coords:
+            final_lat, final_lng = coords
+
     final_rating = round(float(payload.rating), 1) if payload.rating is not None else 4.5
 
     # Sinh STT mới
     max_stt = max([p.get("stt", 0) for p in data], default=0) + 1
+    poi_id = f"{city_key}:{max_stt}"
+    price_label = get_default_price_label(payload.type, payload.avg_price)
+    services = build_default_services(poi_id, payload.type, payload.avg_price)
+
     new_poi = {
         "stt": max_stt,
         "name": payload.name.strip(),
@@ -365,6 +409,8 @@ def create_poi(payload: POICreateUpdateModel) -> Dict[str, Any]:
         "weather_suitability": payload.weather_suitability or "Both",
         "vibes": payload.vibes if payload.vibes else ["Chill", "Sightseeing"],
         "avg_price": payload.avg_price,
+        "price_label": price_label,
+        "services": services,
         "open_time": payload.open_time or "08:00",
         "close_time": payload.close_time or "18:00",
         "rating": final_rating,
@@ -407,3 +453,132 @@ def delete_poi(city: str, stt: int) -> Dict[str, Any]:
         "success": True,
         "message": f"Đã xóa thành công địa điểm có mã STT #{stt} khỏi danh sách {city}."
     }
+
+
+# ============================================================================
+# QUẢN LÝ ĐÁNH GIÁ & KHẢO SÁT DU KHÁCH (MANAGER SURVEY LOOP)
+# ============================================================================
+
+@router.get("/surveys")
+def get_manager_surveys(
+    query: Optional[str] = Query(None, description="Tìm theo User ID, email hoặc nội dung nhận xét"),
+    min_score: Optional[float] = Query(None, description="Điểm tối thiểu"),
+    max_score: Optional[float] = Query(None, description="Điểm tối đa"),
+    score: Optional[int] = Query(None, description="Lọc theo mức sao (1-5)")
+) -> Dict[str, Any]:
+    """Lấy danh sách đánh giá khảo sát của du khách cùng thống kê tổng hợp chi tiết."""
+    if not SURVEY_JSON_FILE.exists():
+        return {
+            "stats": {
+                "total_surveys": 0,
+                "average_score": 0.0,
+                "score_distribution": {5: 0, 4: 0, 3: 0, 2: 0, 1: 0},
+                "group_scores": {}
+            },
+            "total_filtered": 0,
+            "surveys": []
+        }
+
+    try:
+        with open(SURVEY_JSON_FILE, "r", encoding="utf-8") as f:
+            all_surveys = json.load(f)
+            if not isinstance(all_surveys, list):
+                all_surveys = []
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Không đọc được tệp dữ liệu khảo sát: {e}")
+
+    total = len(all_surveys)
+    avg_score = round(sum(s.get("average_score", 0) for s in all_surveys) / total, 2) if total else 0.0
+
+    score_dist = {5: 0, 4: 0, 3: 0, 2: 0, 1: 0}
+    group_sums: Dict[str, float] = {}
+    group_counts: Dict[str, int] = {}
+
+    for s in all_surveys:
+        r_score = int(round(s.get("average_score", 0)))
+        r_score = max(1, min(5, r_score))
+        score_dist[r_score] = score_dist.get(r_score, 0) + 1
+
+        for r in s.get("responses", []):
+            grp = r.get("group", "Khác")
+            sc = r.get("score", 0)
+            if grp and sc:
+                group_sums[grp] = group_sums.get(grp, 0) + sc
+                group_counts[grp] = group_counts.get(grp, 0) + 1
+
+    group_scores = {
+        grp: round(group_sums[grp] / group_counts[grp], 2)
+        for grp in group_sums if group_counts.get(grp, 0) > 0
+    }
+
+    filtered = all_surveys[:]
+    if query and isinstance(query, str):
+        q_lower = query.strip().lower()
+        filtered = [
+            s for s in filtered
+            if q_lower in str(s.get("user_id", "")).lower()
+            or q_lower in str(s.get("comment", "")).lower()
+            or q_lower in str(s.get("survey_id", "")).lower()
+        ]
+
+    if score is not None and isinstance(score, int):
+        filtered = [s for s in filtered if int(round(s.get("average_score", 0))) == score]
+    else:
+        if min_score is not None and isinstance(min_score, (int, float)):
+            filtered = [s for s in filtered if s.get("average_score", 0) >= min_score]
+        if max_score is not None and isinstance(max_score, (int, float)):
+            filtered = [s for s in filtered if s.get("average_score", 0) <= max_score]
+
+    # Mới nhất xếp trước
+    filtered.sort(key=lambda s: s.get("timestamp", ""), reverse=True)
+
+    return {
+        "stats": {
+            "total_surveys": total,
+            "average_score": avg_score,
+            "score_distribution": score_dist,
+            "group_scores": group_scores
+        },
+        "total_filtered": len(filtered),
+        "surveys": filtered
+    }
+
+
+@router.delete("/surveys/{survey_id}")
+def delete_manager_survey(survey_id: str) -> Dict[str, Any]:
+    """Xóa một bài đánh giá khỏi hệ thống (cập nhật đồng thời JSON và CSV)."""
+    if not SURVEY_JSON_FILE.exists():
+        raise HTTPException(status_code=404, detail="Không tìm thấy tệp dữ liệu khảo sát!")
+
+    with open(SURVEY_JSON_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    initial_len = len(data)
+    data = [s for s in data if s.get("survey_id") != survey_id]
+
+    if len(data) == initial_len:
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy bài đánh giá có mã {survey_id}!")
+
+    with open(SURVEY_JSON_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+    # Cập nhật tệp CSV
+    if SURVEY_CSV_FILE.exists():
+        try:
+            with open(SURVEY_CSV_FILE, "r", encoding="utf-8-sig") as f:
+                reader = list(csv.reader(f))
+            if reader:
+                header = reader[0]
+                rows = [row for row in reader[1:] if row and row[0] != survey_id]
+                with open(SURVEY_CSV_FILE, "w", newline="", encoding="utf-8-sig") as f:
+                    writer = csv.writer(f)
+                    writer.writerow(header)
+                    writer.writerows(rows)
+        except Exception:
+            pass
+
+    return {
+        "success": True,
+        "message": f"Đã xóa thành công bài đánh giá '{survey_id}' khỏi hệ thống."
+    }
+
