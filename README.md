@@ -38,6 +38,9 @@ Toàn bộ Backend và Frontend được tích hợp đồng nhất và phục v
 - Máy tính đã cài đặt **Python 3.10 hoặc Python 3.11** (khuyên dùng Python 3.11).
 - Trình duyệt web hiện đại (Chrome, Edge, Safari, Firefox).
 
+> **⚡ CHẠY NHANH TRÊN WINDOWS (1-CLICK):**  
+> Nếu bạn dùng Windows (sau khi clone hoặc copy code sang máy mới), chỉ cần **nháy đúp vào file `run_windows.bat`** ở thư mục gốc dự án. Script sẽ tự động tạo `venv` mới, cài đặt thư viện còn thiếu, bật server và tự mở trình duyệt tại `http://127.0.0.1:8000/`.
+
 ---
 
 ### 2. Cài đặt và kích hoạt môi trường ảo
