@@ -520,6 +520,7 @@
     .results-intro p { margin: 6px 0 0; color: var(--slate-600); font-size: 13px; }
     .results-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
     .results-icon-btn { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #bfdbfe; border-radius: 12px; background: #fff; color: var(--brand-700); cursor: pointer; font-size: 17px; box-shadow: var(--shadow-xs); }
+    .results-calendar-btn { padding: 0 12px; width: auto; font-size: 13px; font-weight: 700; }
     .results-icon-btn:hover { background: var(--brand-50); border-color: var(--brand-400); }
     .change-place-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border: 1px solid #bfdbfe; border-radius: var(--radius-md); background: #f8fbff; color: var(--brand-700); cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
     .change-place-btn:hover { border-color: var(--brand-500); background: var(--brand-50); }
@@ -819,6 +820,7 @@
   <script type="module">
     import { initGlobalNav } from "./js/nav.js?v=11";
     import { SessionStorage } from "./js/api.js?v=11";
+    import { buildTripCalendar } from "./js/calendar-export.mjs";
     initGlobalNav("planner");
 
     // Thông báo điều hướng nhanh nếu Admin đang xem trang
@@ -1639,6 +1641,7 @@
             <p>${formattedStartDate} – ${formattedEndDate} · ${trip.party_size} người · Tuyến đường đã được gom cụm theo từng ngày</p>
           </div>
           <div class="results-actions">
+            <button type="button" class="results-icon-btn results-calendar-btn" id="downloadTripCalendar">Tải lịch (.ics)</button>
             <button type="button" class="results-icon-btn" onclick="window.print()" title="In hoặc lưu lịch trình thành PDF" aria-label="In hoặc lưu lịch trình thành PDF">🖨</button>
           </div>
         </section>
@@ -2029,6 +2032,21 @@
       `;
 
       container.innerHTML = html;
+      container.querySelector("#downloadTripCalendar").addEventListener("click", () => {
+        try {
+          const calendar = buildTripCalendar(trip, days);
+          const url = URL.createObjectURL(new Blob([calendar], { type: "text/calendar;charset=utf-8" }));
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = `lich-chuyen-di-${trip.start_date}.ics`;
+          document.body.append(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (error) {
+          alert(error.message || "Không thể tải lịch chuyến đi.");
+        }
+      });
       initLeafletMap(days, dayColors);
     }
 
