@@ -143,11 +143,18 @@
 
     .budget-row-grid {
       display: grid;
-      grid-template-columns: 240px 1fr 160px;
+      grid-template-columns: 270px 1fr 190px;
       align-items: center;
       gap: 20px;
       padding: 10px 0;
       border-bottom: 1px solid var(--slate-100);
+    }
+
+    .budget-row-grid.over-limit {
+      background: #fef2f2;
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      border-bottom-color: #fecaca;
     }
 
     .budget-row-grid:last-child {
@@ -170,13 +177,21 @@
 
     .budget-cat-sub {
       font-size: 11.5px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--slate-500);
       margin-top: 2px;
       padding-left: 23px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .budget-warn-note {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #b91c1c;
+      margin-top: 4px;
+      padding-left: 23px;
     }
 
     .budget-col-track {
@@ -212,11 +227,16 @@
       white-space: nowrap;
     }
 
-    .budget-pct-txt {
-      font-size: 11.5px;
+    .budget-ratio-sub {
+      font-size: 11px;
       font-weight: 600;
       color: var(--slate-500);
-      margin-top: 1px;
+      margin-top: 2px;
+    }
+
+    .budget-row-grid.over-limit .budget-amount-txt,
+    .budget-row-grid.over-limit .budget-ratio-sub {
+      color: #b91c1c;
     }
 
     @media (max-width: 768px) {
@@ -239,7 +259,8 @@
         word-break: break-word;
       }
 
-      .budget-cat-sub {
+      .budget-cat-sub,
+      .budget-warn-note {
         white-space: normal;
         word-break: break-word;
       }
@@ -958,7 +979,6 @@
       updateTripSummary();
     });
 
-    // Preset Vibes với nhãn rút gọn, dễ quét và lưới 2 cột
     const VIBES_LIST = [
       { id: "Chill", label: "Thư giãn" },
       { id: "Nature", label: "Thiên nhiên" },
@@ -971,7 +991,7 @@
       { id: "Budget_Friendly", label: "Tiết kiệm" },
       { id: "Luxury", label: "Nghỉ dưỡng" }
     ];
-    let selectedVibes = []; // Khởi tạo rỗng hoàn toàn
+    let selectedVibes = [];
 
     function renderVibesGrid() {
       const container = document.getElementById("vibesContainer");
@@ -1067,10 +1087,10 @@
         const budget = parseFloat(budgetInput.value);
         if (isNaN(budget) || budget <= 0) {
           showFieldError("budget", "Vui lòng nhập ngân sách tối đa cho chuyến đi", budgetInput);
-          firstInvalidEl ||= budgetInput;
+          firstInvalidEl = budgetInput;
         } else if (budget < 1000000) {
           showFieldError("budget", "Ngân sách tối thiểu từ 1.000.000 ₫ để đảm bảo chi phí cơ bản", budgetInput);
-          firstInvalidEl ||= budgetInput;
+          firstInvalidEl = budgetInput;
         } else {
           clearFieldError("budget");
         }
@@ -1142,12 +1162,154 @@
       updateTripSummary();
     });
 
-    // Biến toàn cục Leaflet
+    // Biến toàn cục Leaflet & Budget State
     let leafletMap = null;
     let mapMarkers = [];
     let mapPolylines = [];
     let cachedDaysData = [];
     let lastPlannerData = null;
+    let customOverrides = { roomUnitPrice: null, diningTotal: null, ticketTotal: null, transportTotal: null };
+
+    /**
+     * Tính 5 khoản chi phí theo công thức chuẩn:
+     * - Tỷ lệ phân bổ: accommodation 35%, dining 25%, sightseeing 15%, transition 15%, backup 10%
+     * - Thực dùng mặc định ban đầu (hoặc cập nhật theo lựa chọn mới của người dùng):
+     *   + Lưu trú: 350.000 * ceil(người / 2) * số_ngày
+     *   + Ăn uống: 400.000 * số_người * số_ngày
+     *   + Vé tham quan: 200.000 * số_người * số_ngày
+     *   + Di chuyển: 100.000 * số_người * số_ngày + (200.000 * số_người nếu >= 2 thành phố)
+     *   + Quỹ dự phòng: phần còn lại của budget (mốc tối thiểu = 10% budget)
+     */
+    function computeBudget5Model({ budgetVnd, numDays, partySize, destination, days = [], overrides = {} }) {
+      const budget = Math.max(0, Number(budgetVnd) || 0);
+      const daysCount = Math.max(1, Number(numDays) || 1);
+      const peopleCount = Math.max(1, Number(partySize) || 1);
+      const roomsCount = Math.ceil(peopleCount / 2);
+
+      const destStr = String(destination || "");
+      const distinctCities = new Set(
+        (days || []).map(d => (d?.city || "").trim()).filter(Boolean)
+      );
+      const isTwoCities = destStr.includes("+") || distinctCities.size >= 2;
+
+      const limitRoom = Math.round(budget * 0.35);
+      const limitDining = Math.round(budget * 0.25);
+      const limitTicket = Math.round(budget * 0.15);
+      const limitTransport = Math.round(budget * 0.15);
+      const limitBackup = Math.round(budget * 0.10);
+
+      const defaultRoom = 350000 * roomsCount * daysCount;
+      const defaultDining = 400000 * peopleCount * daysCount;
+      const defaultTicket = 200000 * peopleCount * daysCount;
+      const defaultTransport = (100000 * peopleCount * daysCount) + (isTwoCities ? 200000 * peopleCount : 0);
+
+      const actualRoom = overrides.roomTotal != null ? Math.max(0, Number(overrides.roomTotal)) : defaultRoom;
+      const actualDining = overrides.diningTotal != null ? Math.max(0, Number(overrides.diningTotal)) : defaultDining;
+      const actualTicket = overrides.ticketTotal != null ? Math.max(0, Number(overrides.ticketTotal)) : defaultTicket;
+      const actualTransport = overrides.transportTotal != null ? Math.max(0, Number(overrides.transportTotal)) : defaultTransport;
+
+      const spentCore = actualRoom + actualDining + actualTicket + actualTransport;
+      const actualBackup = Math.max(0, budget - spentCore);
+
+      const roomPct = limitRoom > 0 ? Math.round((actualRoom / limitRoom) * 100) : 0;
+      const diningPct = limitDining > 0 ? Math.round((actualDining / limitDining) * 100) : 0;
+      const ticketPct = limitTicket > 0 ? Math.round((actualTicket / limitTicket) * 100) : 0;
+      const transportPct = limitTransport > 0 ? Math.round((actualTransport / limitTransport) * 100) : 0;
+      const backupPct = limitBackup > 0 ? Math.round((actualBackup / limitBackup) * 100) : 0;
+
+      const items = [
+        {
+          key: "accommodation",
+          icon: "🏨",
+          color: "#818cf8",
+          title: "Lưu trú",
+          subtitle: `Trần tối đa: ${limitRoom.toLocaleString("vi-VN")} ₫ (35%)`,
+          amount: actualRoom,
+          limit: limitRoom,
+          ratioPct: roomPct,
+          barPct: limitRoom > 0 ? Math.max(2, Math.min(100, (actualRoom / limitRoom) * 100)) : 0,
+          exceeded: actualRoom > limitRoom,
+          warnText: actualRoom > limitRoom
+            ? `Vượt trần ${(actualRoom - limitRoom).toLocaleString("vi-VN")} ₫`
+            : ""
+        },
+        {
+          key: "dining",
+          icon: "🍲",
+          color: "#34d399",
+          title: "Ăn uống",
+          subtitle: `Trần tối đa: ${limitDining.toLocaleString("vi-VN")} ₫ (25%)`,
+          amount: actualDining,
+          limit: limitDining,
+          ratioPct: diningPct,
+          barPct: limitDining > 0 ? Math.max(2, Math.min(100, (actualDining / limitDining) * 100)) : 0,
+          exceeded: actualDining > limitDining,
+          warnText: actualDining > limitDining
+            ? `Vượt trần ${(actualDining - limitDining).toLocaleString("vi-VN")} ₫`
+            : ""
+        },
+        {
+          key: "sightseeing",
+          icon: "🎟️",
+          color: "#fbbf24",
+          title: "Vé tham quan",
+          subtitle: `Trần tối đa: ${limitTicket.toLocaleString("vi-VN")} ₫ (15%)`,
+          amount: actualTicket,
+          limit: limitTicket,
+          ratioPct: ticketPct,
+          barPct: limitTicket > 0 ? Math.max(2, Math.min(100, (actualTicket / limitTicket) * 100)) : 0,
+          exceeded: actualTicket > limitTicket,
+          warnText: actualTicket > limitTicket
+            ? `Vượt trần ${(actualTicket - limitTicket).toLocaleString("vi-VN")} ₫`
+            : ""
+        },
+        {
+          key: "transition",
+          icon: "🚗",
+          color: "#38bdf8",
+          title: "Di chuyển",
+          subtitle: `Trần tối đa: ${limitTransport.toLocaleString("vi-VN")} ₫ (15%)`,
+          amount: actualTransport,
+          limit: limitTransport,
+          ratioPct: transportPct,
+          barPct: limitTransport > 0 ? Math.max(2, Math.min(100, (actualTransport / limitTransport) * 100)) : 0,
+          exceeded: actualTransport > limitTransport,
+          warnText: actualTransport > limitTransport
+            ? `Vượt trần ${(actualTransport - limitTransport).toLocaleString("vi-VN")} ₫`
+            : ""
+        },
+        {
+          key: "backup",
+          icon: "🛡️",
+          color: "#a78bfa",
+          title: "Quỹ dự phòng",
+          subtitle: `Mức tối thiểu: ${limitBackup.toLocaleString("vi-VN")} ₫ (10%)`,
+          amount: actualBackup,
+          limit: limitBackup,
+          ratioPct: backupPct,
+          barPct: limitBackup > 0 ? Math.max(2, Math.min(100, (actualBackup / limitBackup) * 100)) : 0,
+          exceeded: actualBackup < limitBackup || spentCore > budget,
+          warnText: spentCore > budget
+            ? `Vượt ngân sách ${(spentCore - budget).toLocaleString("vi-VN")} ₫`
+            : (actualBackup < limitBackup
+              ? `Thấp hơn mức tối thiểu ${(limitBackup - actualBackup).toLocaleString("vi-VN")} ₫`
+              : "")
+        }
+      ];
+
+      const hasAnyWarning = items.some(it => it.exceeded);
+
+      return {
+        items,
+        actualRoom,
+        actualDining,
+        actualTicket,
+        actualTransport,
+        actualBackup,
+        totalProjectedSpent: spentCore,
+        hasAnyWarning
+      };
+    }
 
     const reviewDialog = document.getElementById("review-dialog");
     const reviewDialogBody = document.getElementById("review-dialog-body");
@@ -1281,6 +1443,24 @@
       accept.addEventListener("click", () => {
         reviewSelections[`${current.day.day_number}:${current.activityIndex}`] = candidate.id;
         if (candidate.type !== "Accommodation") reviewUsedPlaceIds.add(candidate.id);
+
+        const daysCount = Math.max(1, Number(lastPlannerData.days || lastPlannerData.daily_itinerary?.length || 1));
+        const peopleCount = Math.max(1, Number(lastPlannerData.party_size || partySizeInput.value || 1));
+        const roomsCount = Math.ceil(peopleCount / 2);
+        const candPrice = Number(candidate.avg_price || 0);
+
+        if (candidate.type === "Accommodation" || current.activity.category.includes("Nghỉ Ngơi")) {
+          customOverrides.roomTotal = candPrice * roomsCount * daysCount;
+        } else if (current.activity.category.includes("Bữa Sáng") || current.activity.category.includes("Bữa Trưa") || current.activity.category.includes("Bữa Tối") || current.activity.category.includes("Cà Phê")) {
+          const baseDining = customOverrides.diningTotal ?? (400000 * peopleCount * daysCount);
+          const oldPrice = Number(current.activity.place?.avg_price || 0) * peopleCount;
+          customOverrides.diningTotal = Math.max(0, baseDining - oldPrice + (candPrice * peopleCount));
+        } else if (current.activity.category.includes("Tham Quan") || candidate.type === "Attraction") {
+          const baseTicket = customOverrides.ticketTotal ?? (200000 * peopleCount * daysCount);
+          const oldPrice = Number(current.activity.place?.avg_price || 0) * peopleCount;
+          customOverrides.ticketTotal = Math.max(0, baseTicket - oldPrice + (candPrice * peopleCount));
+        }
+
         reviewIndex += 1;
         loadReviewCandidates();
       });
@@ -1302,25 +1482,33 @@
         const allowedTypes = getReplacementTypes(current.activity);
         const original = current.activity.place;
         const originalId = `${current.day.city}:${original.stt}`;
+        const isRainyTrip = Boolean(lastPlannerData.is_rainy ?? lastPlannerData.trip_info?.is_rainy);
+        const partySize = Number(lastPlannerData.party_size ?? lastPlannerData.trip_info?.party_size ?? 1);
+        const totalProjectedSpent = Number(lastPlannerData.total_projected_spent ?? lastPlannerData.trip_info?.total_projected_spent_vnd ?? 0);
+        const userBudget = Number(lastPlannerData.budget_vnd ?? lastPlannerData.trip_info?.user_budget_vnd ?? Infinity);
+
         const alternatives = (data.places || []).filter(place => {
           if (place.id === originalId) return false;
           if (!allowedTypes.includes(place.type)) return false;
           if (place.type !== "Accommodation" && reviewUsedPlaceIds.has(place.id)) return false;
-          if (lastPlannerData.trip_info.is_rainy && allowedTypes.includes("Attraction") && !["Indoor", "Both"].includes(place.weather_suitability)) return false;
+          if (isRainyTrip && allowedTypes.includes("Attraction") && !["Indoor", "Both"].includes(place.weather_suitability)) return false;
           const proposedCost = place.type === "Accommodation"
-            ? Number(place.avg_price || 0) * Math.ceil(lastPlannerData.trip_info.party_size / 2)
-            : Number(place.avg_price || 0) * lastPlannerData.trip_info.party_size;
+            ? Number(place.avg_price || 0) * Math.ceil(partySize / 2)
+            : Number(place.avg_price || 0) * partySize;
           const existingCost = current.activity.category.includes("Nghỉ Ngơi")
-            ? Number(original.avg_price || 0) * Math.ceil(lastPlannerData.trip_info.party_size / 2)
+            ? Number(original.avg_price || 0) * Math.ceil(partySize / 2)
             : Number(current.activity.cost_vnd || 0);
-          return lastPlannerData.trip_info.total_projected_spent_vnd - existingCost + proposedCost <= lastPlannerData.trip_info.user_budget_vnd;
+          return totalProjectedSpent - existingCost + proposedCost <= userBudget;
         });
         reviewCandidates = [
           ...(original.type === "Accommodation" || !reviewUsedPlaceIds.has(originalId) ? [{ ...original, id: originalId }] : []),
           ...alternatives
         ];
         if (!reviewCandidates.length) {
-          reviewDialogBody.innerHTML = '<div class="review-empty">Không còn địa điểm mới phù hợp với các lựa chọn đã chốt.</div>';
+          reviewSelections[`${current.day.day_number}:${current.activityIndex}`] = originalId;
+          if (original.type !== "Accommodation") reviewUsedPlaceIds.add(originalId);
+          reviewIndex += 1;
+          await loadReviewCandidates();
           return;
         }
         reviewCandidateIndex = 0;
@@ -1332,6 +1520,7 @@
 
     function startItineraryReview(data) {
       lastPlannerData = data;
+      customOverrides = { roomTotal: null, diningTotal: null, ticketTotal: null, transportTotal: null };
       reviewQueue = lastPlannerData.daily_itinerary.flatMap((day, dayIndex) => day.activities.map((_, activityIndex) => ({ dayIndex, activityIndex })));
       reviewIndex = 0;
       reviewInProgress = true;
@@ -1395,9 +1584,8 @@
 
     // Nút demo nhanh
     window.triggerDefaultDemo = function() {
-      // Lịch trình mẫu là luồng xem nhanh: tạo kết quả trực tiếp, không yêu cầu
-      // người dùng duyệt lần lượt từng địa điểm như khi tự lập lịch.
       skipReviewForSampleOnce = true;
+      customOverrides = { roomTotal: null, diningTotal: null, ticketTotal: null, transportTotal: null };
       destSelect.value = "Đà Lạt";
       
       const today = new Date();
@@ -1558,6 +1746,7 @@
         is_rainy: document.getElementById("rainToggle").checked
       };
       reviewRequestPayload = payload;
+      customOverrides = { roomTotal: null, diningTotal: null, ticketTotal: null, transportTotal: null };
 
       try {
         const res = await fetch("/api/itinerary/generate", {
@@ -1594,7 +1783,6 @@
       const container = document.getElementById("activeItineraryContent");
       container.style.display = "block";
 
-      // 1. Cảnh báo lỗi ngân sách sàn (TC01)
       if (data.status === "warning") {
         container.innerHTML = `
           <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:var(--radius-xl); padding:24px; color:#92400e;">
@@ -1608,7 +1796,6 @@
         return;
       }
 
-      // 2. Bắt lỗi ngày tháng không hợp lệ (TC02)
       if (data.status === "error" || data.detail) {
         container.innerHTML = `
           <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:var(--radius-xl); padding:24px; color:#991b1b;">
@@ -1622,46 +1809,74 @@
         return;
       }
 
-      const trip = data.trip_info;
-      const budget = data.budget_breakdown;
-      const trans = data.algorithm_transparency;
-      const pack = data.packing_checklist;
-      const days = data.daily_itinerary;
+      const destination = data.destination || destSelect.value || "Điểm đến";
+      const numDays = Number(data.days || (data.daily_itinerary?.length ?? 1));
+      const partySize = Number(data.party_size || partySizeInput.value || 1);
+      const userBudgetVnd = Number(data.budget_vnd || budgetInput.value || 0);
+      const totalDistanceKm = Number(data.total_travel_distance_km || 0);
+      const savedDistanceKm = Number(data.saved_distance_km || 0);
+      const isRainy = Boolean(data.is_rainy);
+      const pack = Array.isArray(data.packing_checklist) ? data.packing_checklist : [];
+      const days = Array.isArray(data.daily_itinerary) ? data.daily_itinerary : [];
       cachedDaysData = days;
 
+      const budgetModel = computeBudget5Model({
+        budgetVnd: userBudgetVnd,
+        numDays,
+        partySize,
+        destination,
+        days,
+        overrides: customOverrides
+      });
+
+      const totalProjectedSpentVnd = budgetModel.totalProjectedSpent;
+      const contingencyFundVnd = budgetModel.actualBackup;
+
+      const startRaw = reviewRequestPayload?.start_date || startDateInput.value;
+      const endRaw = reviewRequestPayload?.end_date || endDateInput.value;
+      const fmtDate = (str) => {
+        if (!str) return "";
+        const d = new Date(`${str}T00:00:00`);
+        return isNaN(d.getTime()) ? str : d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
+      };
+      const formattedStartDate = fmtDate(startRaw);
+      const formattedEndDate = fmtDate(endRaw);
+      const dateRangeText = (formattedStartDate && formattedEndDate)
+        ? `${formattedStartDate} – ${formattedEndDate} · `
+        : "";
+
       const dayColors = ["#0284c7", "#059669", "#7c3aed", "#d97706", "#db2777"];
-      const formattedStartDate = new Date(`${trip.start_date}T00:00:00`).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
-      const formattedEndDate = new Date(`${trip.end_date}T00:00:00`).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
 
       let html = `
         <section class="results-intro" aria-label="Tóm tắt lịch trình đã tạo">
           <div>
             <p class="results-eyebrow">Lịch trình đã sẵn sàng</p>
-            <h2>${trip.destination} · ${trip.days} ngày</h2>
-            <p>${formattedStartDate} – ${formattedEndDate} · ${trip.party_size} người · Tuyến đường đã được gom cụm theo từng ngày</p>
+            <h2>${destination} · ${numDays} ngày</h2>
+            <p>${dateRangeText}${partySize} người · Tuyến đường đã được gom cụm theo từng ngày</p>
           </div>
           <div class="results-actions">
             <button type="button" class="results-icon-btn results-calendar-btn" id="downloadTripCalendar">Tải lịch (.ics)</button>
             <button type="button" class="results-icon-btn" onclick="window.print()" title="In hoặc lưu lịch trình thành PDF" aria-label="In hoặc lưu lịch trình thành PDF">🖨</button>
           </div>
         </section>
+
         <!-- 4 THẺ METRICS KPI -->
         <div class="metric-grid">
           <div class="metric-card">
             <span class="metric-label">Ngân sách tối đa</span>
-            <span class="metric-val">${Number(trip.user_budget_vnd).toLocaleString('vi-VN')} ₫</span>
+            <span class="metric-val">${userBudgetVnd.toLocaleString('vi-VN')} ₫</span>
           </div>
           <div class="metric-card">
-            <span class="metric-label">Chi phí dự kiến</span>
-            <span class="metric-val brand">${Number(trip.total_projected_spent_vnd).toLocaleString('vi-VN')} ₫</span>
+            <span class="metric-label">Chi phí thực dùng</span>
+            <span class="metric-val brand">${totalProjectedSpentVnd.toLocaleString('vi-VN')} ₫</span>
           </div>
           <div class="metric-card">
             <span class="metric-label">Quỹ dự phòng còn lại</span>
-            <span class="metric-val green">${Number(trip.contingency_fund_vnd).toLocaleString('vi-VN')} ₫</span>
+            <span class="metric-val green">${contingencyFundVnd.toLocaleString('vi-VN')} ₫</span>
           </div>
           <div class="metric-card">
             <span class="metric-label">Tổng quãng đường di chuyển</span>
-            <span class="metric-val purple">${trans.total_distance_km} km</span>
+            <span class="metric-val purple">${totalDistanceKm} km</span>
           </div>
         </div>
 
@@ -1682,78 +1897,36 @@
             <h3 class="card-title" style="font-size:17px;">
               <span>💰</span> Phân bổ chi phí dự kiến theo 5 nhóm
             </h3>
-            <span style="font-size:12px; font-weight:700; color:#059669; background:#ecfdf5; padding:4px 12px; border-radius:var(--radius-full);">
-              ✓ Tổng dự kiến không vượt ngân sách
-            </span>
+            ${budgetModel.hasAnyWarning
+              ? `<span style="font-size:12px; font-weight:700; color:#b91c1c; background:#fef2f2; border:1px solid #fecaca; padding:4px 12px; border-radius:var(--radius-full);">⚠️ Có khoản vượt trần / dưới mốc</span>`
+              : `<span style="font-size:12px; font-weight:700; color:#059669; background:#ecfdf5; padding:4px 12px; border-radius:var(--radius-full);">✓ Tất cả khoản nằm trong hạn mức</span>`
+            }
           </div>
 
           <div class="budget-table-grid">
-            ${(() => {
-              const parseSub = (raw, fallback) => {
-                if (!raw) return fallback;
-                const m = raw.match(/\((.*?)\)/);
-                return m ? m[1].replace('&', 'và').replace('x', '×') : fallback;
-              };
-
-              const categories = [
-                {
-                  icon: "🚗",
-                  title: "Di chuyển",
-                  subtitle: "Chi phí dự kiến",
-                  color: "#38bdf8",
-                  data: budget.transportation
-                },
-                {
-                  icon: "🏨",
-                  title: "Lưu trú",
-                  subtitle: parseSub(budget.accommodation.name, `${days.length - 1} đêm / ${Math.ceil(trip.party_size / 2)} phòng`),
-                  color: "#818cf8",
-                  data: budget.accommodation
-                },
-                {
-                  icon: "🍲",
-                  title: "Ăn uống",
-                  subtitle: parseSub(budget.dining.name, `${days.length} ngày × ${trip.party_size} người`),
-                  color: "#34d399",
-                  data: budget.dining
-                },
-                {
-                  icon: "🎟️",
-                  title: "Vé tham quan & trải nghiệm",
-                  subtitle: "Vé vào cổng và dịch vụ vui chơi",
-                  color: "#fbbf24",
-                  data: budget.activities
-                },
-                {
-                  icon: "🛡️",
-                  title: "Quỹ dự phòng",
-                  subtitle: "Dự phòng phát sinh an toàn",
-                  color: "#a78bfa",
-                  data: budget.contingency
-                }
-              ];
-
-              return categories.map(cat => `
-                <div class="budget-row-grid">
+            ${budgetModel.items.map(cat => {
+              return `
+                <div class="budget-row-grid ${cat.exceeded ? 'over-limit' : ''}">
                   <div class="budget-col-label">
                     <div class="budget-cat-title">
                       <span aria-hidden="true">${cat.icon}</span>
                       <span>${cat.title}</span>
                     </div>
                     <div class="budget-cat-sub">${cat.subtitle}</div>
+                    ${cat.warnText ? `<div class="budget-warn-note">⚠️ ${cat.warnText}</div>` : ''}
                   </div>
                   <div class="budget-col-track">
                     <div class="budget-progress-track">
-                      <div class="budget-progress-fill" style="width:${cat.data.pct}%; background:${cat.color};"></div>
+                      <div class="budget-progress-fill" style="width:${cat.barPct}%; background:${cat.exceeded ? '#ef4444' : cat.color};"></div>
                     </div>
                   </div>
                   <div class="budget-col-val">
-                    <div class="budget-amount-txt">${Number(cat.data.amount_vnd).toLocaleString('vi-VN')} ₫</div>
-                    <div class="budget-pct-txt">${cat.data.pct}%</div>
+                    <div class="budget-amount-txt">${cat.amount.toLocaleString('vi-VN')} ₫</div>
+                    <div class="budget-ratio-sub">${cat.ratioPct}% hạn mức</div>
                   </div>
                 </div>
-              `).join('');
-            })()}
+              `;
+            }).join('')}
           </div>
         </div>
 
@@ -1765,20 +1938,20 @@
           </summary>
           <div class="transparency-content">
             <p style="margin-bottom:12px;">
-              ${trans.explanation.replace(/\$B_\{max\}\$/g, 'Ngân sách tối đa').replace(/F0\d/g, '').replace(/TC0\d/g, '')}
+              Ngân sách được chia thành 5 hạn mức theo tỷ lệ (35% lưu trú, 25% ăn uống, 15% vé tham quan, 15% di chuyển, 10% dự phòng). Thanh tiến trình thể hiện tỷ lệ chi phí thực dùng so với mức trần cho phép của từng khoản (riêng Quỹ dự phòng so với mức tối thiểu 10%).
             </p>
             <div class="trans-metrics-3">
               <div class="trans-metric-box">
-                <span style="font-size:11.5px; color:var(--slate-500); font-weight:600; display:block;">Độ khớp sở thích</span>
-                <strong style="font-size:17px; color:var(--slate-900);">${trans.jaccard_match_pct}%</strong>
+                <span style="font-size:11.5px; color:var(--slate-500); font-weight:600; display:block;">Tổng quãng đường</span>
+                <strong style="font-size:17px; color:var(--slate-900);">${totalDistanceKm} km</strong>
               </div>
               <div class="trans-metric-box">
                 <span style="font-size:11.5px; color:var(--slate-500); font-weight:600; display:block;">Khoảng cách tiết kiệm</span>
-                <strong style="font-size:17px; color:#059669;">~${trans.distance_saved_km} km (Nhờ gom cụm)</strong>
+                <strong style="font-size:17px; color:#059669;">~${savedDistanceKm} km (Nhờ gom cụm)</strong>
               </div>
               <div class="trans-metric-box">
-                <span style="font-size:11.5px; color:var(--slate-500); font-weight:600; display:block;">Kiểm soát ngân sách</span>
-                <strong style="font-size:17px; color:var(--brand-600);">Tuyệt đối trong trần</strong>
+                <span style="font-size:11.5px; color:var(--slate-500); font-weight:600; display:block;">Kiểm soát từng khoản</span>
+                <strong style="font-size:17px; color:${budgetModel.hasAnyWarning ? '#b91c1c' : 'var(--brand-600)'};">${budgetModel.hasAnyWarning ? 'Có cảnh báo vượt' : 'Đạt hạn mức'}</strong>
               </div>
             </div>
           </div>
@@ -1787,7 +1960,7 @@
         <!-- HÀNH LÝ KHUYÊN DÙNG -->
         <div class="packing-card">
           <h3 style="margin:0; font-size:16px; font-weight:700; color:#14532d; display:flex; align-items:center; gap:8px;">
-            <span>🎒</span> Danh sách hành lý khuyên dùng (${trip.is_rainy ? "Đang bật chế độ trời mưa" : "Thời tiết tiêu chuẩn"})
+            <span>🎒</span> Danh sách hành lý khuyên dùng (${isRainy ? "Đang bật chế độ trời mưa" : "Thời tiết tiêu chuẩn"})
           </h3>
           <div class="checklist-2col">
             ${pack.map(p => `
@@ -1808,7 +1981,6 @@
         </div>
       `;
 
-      // Ánh xạ tag vibes sang Tiếng Việt và loại bỏ trùng lặp ngữ nghĩa
       const vibeMap = {
         "Chill": "Thư giãn",
         "Relaxation": "Thư giãn",
@@ -1841,25 +2013,20 @@
         return result;
       }
 
-      // Sinh URL ảnh theo category/vibe địa điểm (picsum.photos – seed ổn định)
       function getPoiImageUrl(placeName, category, vibes) {
-        // Hash tên địa điểm → số nguyên dương làm seed
         let hash = 0;
         const str = (placeName || '') + (category || '');
         for (let i = 0; i < str.length; i++) {
           hash = (Math.imul(31, hash) + str.charCodeAt(i)) | 0;
         }
         const seed = Math.abs(hash) % 1000;
-        // picsum.photos/seed/{seed}/width/height – luôn trả cùng ảnh cho cùng seed
         return `https://picsum.photos/seed/${seed}/320/213`;
       }
 
-      // Sinh mô tả trải nghiệm cụ thể theo tên + category + vibes
       function getPoiDescription(placeName, category, vibes, note) {
         if (note && note.trim().length > 10) return note.trim();
         const name = placeName || '';
         const vibe = vibes && vibes[0] ? vibes[0] : '';
-        // Template theo category
         const templates = {
           'Food & Drink': [
             `Thưởng thức đặc sản địa phương đặc trưng tại ${name}.`,
@@ -1894,7 +2061,6 @@
             `Điểm vui chơi thú vị không thể bỏ qua tại ${name}.`,
           ],
         };
-        // Chọn mô tả theo vibe
         const vibeDesc = {
           'View_Hunting': `Dừng chân ngắm toàn cảnh từ ${name} — khung cảnh đáng để ghi lại.`,
           'Culinary': `Thưởng thức món đặc sản tươi ngon mang đậm hương vị vùng miền tại ${name}.`,
@@ -1910,19 +2076,16 @@
         if (vibeDesc[vibe]) return vibeDesc[vibe];
         const catArr = templates[category];
         if (catArr) {
-          // Chọn variant theo hash tên để ổn định
           const idx = name.length % catArr.length;
           return catArr[idx];
         }
         return `Khám phá và trải nghiệm ${name} trong hành trình của bạn.`;
       }
 
-      // Quyết định ảnh minh họa hay ảnh thực tế
       function isIllustrative(category) {
         return ['Food & Drink', 'Dining', 'Cafe', 'Shopping'].includes(category);
       }
 
-      // Render khối chi tiết giá vé, menu & dịch vụ đi kèm (Tính năng của tntthien)
       function renderPoiServicesAccordion(place) {
         if (!place) return '';
         const services = place.services || [];
@@ -1978,9 +2141,6 @@
               ${day.activities.map((act, activityIndex) => {
                 const cleanTags = getCleanVibeTags(act.place.vibes);
                 const costDisplay = act.cost_vnd > 0 ? Number(act.cost_vnd).toLocaleString('vi-VN') + ' ₫' : 'Miễn phí';
-                const addr = act.place.new_address || act.place.address || 'Khu vực trung tâm';
-                const rating = act.place.rating || '4.5';
-                const dist = act.distance_km || '0';
                 const imgUrl = getPoiImageUrl(act.place.name, act.category, act.place.vibes);
                 const desc = getPoiDescription(act.place.name, act.category, act.place.vibes, act.note);
                 const illustrative = isIllustrative(act.category);
@@ -2022,7 +2182,6 @@
         `;
       });
 
-      // Action Footer Bar
       html += `
         <div class="action-footer-bar" style="display:flex; gap:12px; margin-top:28px; flex-wrap:wrap;">
           <a href="survey.html" class="btn btn-primary btn-lg" style="flex:1; min-width:200px;">
@@ -2050,7 +2209,6 @@
       initLeafletMap(days, dayColors);
     }
 
-    // Dựng bản đồ Leaflet mượt mà
     function initLeafletMap(days, dayColors) {
       const mapDiv = document.getElementById("map");
       if (!mapDiv) return;
@@ -2079,7 +2237,6 @@
         attribution: '© OpenStreetMap'
       }).addTo(leafletMap);
 
-      // Force size update
       setTimeout(() => {
         if (leafletMap) leafletMap.invalidateSize();
       }, 200);
@@ -2135,7 +2292,6 @@
       leafletMap.fitBounds(allCoords, { padding: [36, 36] });
     }
 
-    // Lọc xem lộ trình từng ngày trên bản đồ
     window.filterMapDay = function(targetIdx) {
       const pills = document.querySelectorAll("#mapPills button");
       pills.forEach((p, idx) => p.classList.toggle("active", idx === (targetIdx + 1)));

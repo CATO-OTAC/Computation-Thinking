@@ -1,0 +1,734 @@
+import json
+import math
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+
+# Tỷ lệ phân bổ ngân sách 5 nhóm (tổng = 1.0)
+BUDGET_RATIOS: Dict[str, float] = {
+    "accommodation": 0.35,  # Lưu trú (35%)
+    "dining": 0.25,         # Ăn uống (25%)
+    "sightseeing": 0.15,    # Vé tham quan (15%)
+    "transition": 0.15,     # Di chuyển (15%)
+    "contingency": 0.10,    # Quỹ dự phòng (10%)
+}
+
+# Mức giá ước lượng mặc định ban đầu (VNĐ)
+DEFAULT_ROOM_PRICE_PER_DAY = 350_000      # / phòng / ngày
+DEFAULT_DINING_PRICE_PER_DAY = 400_000    # / người / ngày
+DEFAULT_TICKET_PRICE_PER_DAY = 200_000    # / người / ngày
+DEFAULT_LOCAL_TRANSIT_PER_DAY = 100_000   # / người / ngày
+DEFAULT_INTERCITY_TRANSIT = 200_000       # / người (khi đi >= 2 thành phố)
+
+# Nhóm loại địa điểm theo từng khung giờ / preset
+PRESET_TYPES: Dict[str, List[str]] = {
+    "breakfast": ["Restaurant", "Café", "Cafe"],
+    "lunch": ["Restaurant"],
+    "dinner": ["Restaurant"],
+    "cafe": ["Café", "Cafe"],
+    "attraction": ["Attraction"],
+    "accommodation": ["Accommodation"],
+}
+
+# Gợi ý sở thích mặc định theo kiểu chuyến đi / preset
+PRESET_VIBES: Dict[str, List[str]] = {
+    "solo": ["Chill", "Photography"],
+    "friends": ["Adventure", "Culinary"],
+    "family": ["Nature", "Cultural"],
+    "couple": ["Romantic", "Chill"],
+    "breakfast": ["Culinary", "Chill"],
+    "lunch": ["Culinary"],
+    "dinner": ["Culinary", "Romantic"],
+    "cafe": ["Chill", "Photography"],
+    "attraction": ["Nature", "View_Hunting", "Photography"],
+    "accommodation": ["Chill", "Luxury"],
+}
+
+SLOT_SPECS: List[Tuple[str, str, List[str]]] = [
+    ("07:30 - 08:30", "🍳 Bữa Sáng", PRESET_TYPES["breakfast"]),
+    ("09:00 - 11:30", "🏞️ Tham Quan Sáng", PRESET_TYPES["attraction"]),
+    ("12:00 - 13:30", "🍲 Bữa Trưa", PRESET_TYPES["lunch"]),
+    ("14:30 - 17:00", "☕ Tham Quan & Cà Phê Chiều", ["Attraction", *PRESET_TYPES["cafe"]]),
+    ("18:30 - 20:30", "🌙 Bữa Tối", PRESET_TYPES["dinner"]),
+    ("21:00 - 22:00", "🛌 Nghỉ Ngơi Khách Sạn", PRESET_TYPES["accommodation"]),
+]
+
+
+def _city_slug(city: str) -> str:
+    """Chuẩn hóa tên thành phố sang dạng slug không dấu."""
+    raw = (city or "").strip().lower()
+    replacements = {
+        "đà lạt": "da_lat",
+        "da lat": "da_lat",
+        "dalat": "da_lat",
+        "nha trang": "nha_trang",
+        "nhatrang": "nha_trang",
+    }
+    if raw in replacements:
+        return replacements[raw]
+    return (
+        raw.replace("đ", "d")
+        .replace("á", "a").replace("à", "a").replace("ả", "a").replace("ã", "a").replace("ạ", "a")
+        .replace("ă", "a").replace("ắ", "a").replace("ằ", "a").replace("ẳ", "a").replace("ẵ", "a").replace("ặ", "a")
+        .replace("â", "a").replace("ấ", "a").replace("ầ", "a").replace("ẩ", "a").replace("ẫ", "a").replace("ậ", "a")
+        .replace("é", "e").replace("è", "e").replace("ẻ", "e").replace("ẽ", "e").replace("ẹ", "e")
+        .replace("ê", "e").replace("ế", "e").replace("ề", "e").replace("ể", "e").replace("ễ", "e").replace("ệ", "e")
+        .replace("í", "i").replace("ì", "i").replace("ỉ", "i").replace("ĩ", "i").replace("ị", "i")
+        .replace("ó", "o").replace("ò", "o").replace("ỏ", "o").replace("õ", "o").replace("ọ", "o")
+        .replace("ô", "o").replace("ố", "o").replace("ồ", "o").replace("ổ", "o").replace("ỗ", "o").replace("ộ", "o")
+        .replace("ơ", "o").replace("ớ", "o").replace("ờ", "o").replace("ở", "o").replace("ỡ", "o").replace("ợ", "o")
+        .replace("ú", "u").replace("ù", "u").replace("ủ", "u").replace("ũ", "u").replace("ụ", "u")
+        .replace("ư", "u").replace("ứ", "u").replace("ừ", "u").replace("ử", "u").replace("ữ", "u").replace("ự", "u")
+        .replace("ý", "y").replace("ỳ", "y").replace("ỷ", "y").replace("ỹ", "y").replace("ỵ", "y")
+        .replace(" ", "_")
+    )
+
+
+def load_places_for_city(city: str) -> List[Dict[str, Any]]:
+    """Tải danh sách địa điểm của một thành phố từ file JSON dữ liệu của dự án."""
+    slug = _city_slug(city)
+    slug_no_under = slug.replace("_", "")
+    project_root = Path(__file__).resolve().parents[4]
+
+    candidate_dirs = [
+        project_root / "src" / "backend" / "data",
+        project_root / "src" / "backend" / "app" / "data",
+        project_root / "src" / "data",
+        project_root / "data",
+    ]
+    candidate_names = [
+        f"{slug}.json",
+        f"{slug_no_under}.json",
+        f"places_{slug}.json",
+        f"places_{slug_no_under}.json",
+        f"{slug}_places.json",
+    ]
+
+    for base_dir in candidate_dirs:
+        if not base_dir.exists():
+            continue
+        for name in candidate_names:
+            file_path = base_dir / name
+            if file_path.exists():
+                try:
+                    data = json.loads(file_path.read_text(encoding="utf-8"))
+                    if isinstance(data, list):
+                        return data
+                    if isinstance(data, dict):
+                        for key in ("places", "items", "data", city, slug):
+                            if isinstance(data.get(key), list):
+                                return data[key]
+                except Exception:
+                    continue
+    return []
+
+
+def get_default_price_label(category_or_type: str) -> str:
+    """Trả về nhãn mô tả mức giá ước lượng mặc định theo loại dịch vụ/địa điểm."""
+    key = (category_or_type or "").strip().lower()
+    if key in ("accommodation", "hotel", "room", "lưu trú"):
+        return f"Ước lượng mặc định: {DEFAULT_ROOM_PRICE_PER_DAY:,.0f} ₫ / phòng / ngày"
+    if key in ("dining", "restaurant", "café", "cafe", "breakfast", "lunch", "dinner", "ăn uống"):
+        return f"Ước lượng mặc định: {DEFAULT_DINING_PRICE_PER_DAY:,.0f} ₫ / người / ngày"
+    if key in ("sightseeing", "attraction", "ticket", "vé tham quan"):
+        return f"Ước lượng mặc định: {DEFAULT_TICKET_PRICE_PER_DAY:,.0f} ₫ / người / ngày"
+    if key in ("transition", "transportation", "transport", "di chuyển"):
+        return (
+            f"Ước lượng mặc định: {DEFAULT_LOCAL_TRANSIT_PER_DAY:,.0f} ₫ / người / ngày "
+            f"(+{DEFAULT_INTERCITY_TRANSIT:,.0f} ₫ / người liên tuyến)"
+        )
+    return "Ước lượng mặc định theo quy mô chuyến đi"
+
+
+def build_default_services(
+    destination: str = "Đà Lạt",
+    num_days: int = 1,
+    party_size: int = 1,
+) -> Dict[str, Any]:
+    """Tạo cấu trúc dịch vụ mặc định ban đầu cho 5 khoản ngân sách."""
+    days = max(1, int(num_days))
+    people = max(1, int(party_size))
+    rooms = math.ceil(people / 2)
+    city_schedule = split_cities_by_days(destination, days)
+    num_cities = len(set(city_schedule))
+
+    transport_vnd = (DEFAULT_LOCAL_TRANSIT_PER_DAY * people * days) + (
+        DEFAULT_INTERCITY_TRANSIT * people if num_cities >= 2 else 0
+    )
+
+    return {
+        "destination": destination,
+        "days": days,
+        "party_size": people,
+        "rooms": rooms,
+        "num_cities": num_cities,
+        "services": [
+            {
+                "key": "accommodation",
+                "name": "Lưu trú",
+                "unit_price_vnd": DEFAULT_ROOM_PRICE_PER_DAY,
+                "unit_label": "phòng / ngày",
+                "quantity": rooms * days,
+                "total_vnd": DEFAULT_ROOM_PRICE_PER_DAY * rooms * days,
+                "label": get_default_price_label("accommodation"),
+            },
+            {
+                "key": "dining",
+                "name": "Ăn uống",
+                "unit_price_vnd": DEFAULT_DINING_PRICE_PER_DAY,
+                "unit_label": "người / ngày",
+                "quantity": people * days,
+                "total_vnd": DEFAULT_DINING_PRICE_PER_DAY * people * days,
+                "label": get_default_price_label("dining"),
+            },
+            {
+                "key": "sightseeing",
+                "name": "Vé tham quan",
+                "unit_price_vnd": DEFAULT_TICKET_PRICE_PER_DAY,
+                "unit_label": "người / ngày",
+                "quantity": people * days,
+                "total_vnd": DEFAULT_TICKET_PRICE_PER_DAY * people * days,
+                "label": get_default_price_label("sightseeing"),
+            },
+            {
+                "key": "transition",
+                "name": "Di chuyển",
+                "unit_price_vnd": DEFAULT_LOCAL_TRANSIT_PER_DAY,
+                "intercity_bonus_vnd": DEFAULT_INTERCITY_TRANSIT if num_cities >= 2 else 0,
+                "unit_label": "người / ngày",
+                "quantity": people * days,
+                "total_vnd": transport_vnd,
+                "label": get_default_price_label("transition"),
+            },
+        ],
+    }
+
+
+def haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
+    """Tính khoảng cách đường chim bay (km) giữa 2 tọa độ."""
+    r = 6371.0
+    phi1, phi2 = math.radians(lat1), math.radians(lat2)
+    dphi = math.radians(lat2 - lat1)
+    dlambda = math.radians(lng2 - lng1)
+    a = (
+        math.sin(dphi / 2.0) ** 2
+        + math.cos(phi1) * math.cos(phi2) * math.sin(dlambda / 2.0) ** 2
+    )
+    return 2.0 * r * math.atan2(math.sqrt(a), math.sqrt(1.0 - a))
+
+
+def jaccard_similarity(set_a: List[str], set_b: List[str]) -> float:
+    """Tính độ tương đồng Jaccard giữa 2 tập sở thích (vibes)."""
+    if not set_a or not set_b:
+        return 0.0
+    a = {str(x).strip().lower() for x in set_a if str(x).strip()}
+    b = {str(x).strip().lower() for x in set_b if str(x).strip()}
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def parse_trip_days(
+    start_date: Optional[str],
+    end_date: Optional[str],
+    fallback_days: Optional[int] = None,
+) -> Tuple[int, Optional[str]]:
+    """Kiểm tra ngày khởi hành/kết thúc và trả về số ngày (1..5)."""
+    if not start_date or not end_date:
+        days = int(fallback_days or 2)
+        if days < 1 or days > 5:
+            return 0, "Hệ thống hiện hỗ trợ từ 1 đến 5 ngày cho mỗi lịch trình."
+        return days, None
+
+    try:
+        s = datetime.strptime(start_date.strip(), "%Y-%m-%d").date()
+        e = datetime.strptime(end_date.strip(), "%Y-%m-%d").date()
+    except Exception:
+        return 0, "Định dạng ngày không hợp lệ (yêu cầu YYYY-MM-DD)."
+
+    if e < s:
+        return 0, "Ngày kết thúc phải sau hoặc trùng với ngày khởi hành."
+
+    days = (e - s).days + 1
+    if days > 5:
+        return 0, "Hệ thống hiện hỗ trợ tối đa 5 ngày cho mỗi lịch trình."
+    return days, None
+
+
+def split_cities_by_days(destination: str, num_days: int) -> List[str]:
+    """Phân bổ thành phố cho từng ngày."""
+    dest = (destination or "").strip()
+    if "+" in dest or ("đà lạt" in dest.lower() and "nha trang" in dest.lower()):
+        if num_days == 1:
+            return ["Đà Lạt"]
+        dl_days = math.ceil(num_days / 2)
+        nt_days = num_days - dl_days
+        return ["Đà Lạt"] * dl_days + ["Nha Trang"] * nt_days
+    if "nha trang" in dest.lower():
+        return ["Nha Trang"] * num_days
+    return ["Đà Lạt"] * num_days
+
+
+def evaluate_budget_5_categories(
+    budget_vnd: float,
+    num_days: int,
+    party_size: int,
+    num_cities: int,
+    room_override: Optional[float] = None,
+    dining_override: Optional[float] = None,
+    ticket_override: Optional[float] = None,
+    transport_override: Optional[float] = None,
+) -> Dict[str, Any]:
+    """
+    Tính toán & kiểm tra ràng buộc ngân sách 5 khoản:
+    - Phân bổ hạn mức trần theo tỷ lệ: 35% lưu trú, 25% ăn uống, 15% vé tham quan, 15% di chuyển, 10% dự phòng.
+    - Chi phí ước lượng mặc định ban đầu theo quy mô chuyến đi, cập nhật nếu có giá thực tế từ lựa chọn mới.
+    - Cảnh báo nếu từng khoản vượt hạn mức phân bổ hoặc quỹ dự phòng < 10% ngân sách.
+    """
+    budget = max(0.0, float(budget_vnd))
+    days = max(1, int(num_days))
+    people = max(1, int(party_size))
+    rooms = math.ceil(people / 2)
+
+    limits = {
+        "accommodation": round(budget * BUDGET_RATIOS["accommodation"]),
+        "dining": round(budget * BUDGET_RATIOS["dining"]),
+        "sightseeing": round(budget * BUDGET_RATIOS["sightseeing"]),
+        "transition": round(budget * BUDGET_RATIOS["transition"]),
+        "contingency": round(budget * BUDGET_RATIOS["contingency"]),
+    }
+
+    default_room = DEFAULT_ROOM_PRICE_PER_DAY * rooms * days
+    default_dining = DEFAULT_DINING_PRICE_PER_DAY * people * days
+    default_ticket = DEFAULT_TICKET_PRICE_PER_DAY * people * days
+    default_transport = (DEFAULT_LOCAL_TRANSIT_PER_DAY * people * days) + (
+        DEFAULT_INTERCITY_TRANSIT * people if num_cities >= 2 else 0
+    )
+
+    actual_room = round(room_override) if room_override is not None else default_room
+    actual_dining = round(dining_override) if dining_override is not None else default_dining
+    actual_ticket = round(ticket_override) if ticket_override is not None else default_ticket
+    actual_transport = (
+        round(transport_override) if transport_override is not None else default_transport
+    )
+
+    total_spent = actual_room + actual_dining + actual_ticket + actual_transport
+    actual_contingency = max(0, round(budget - total_spent))
+
+    warnings: List[Dict[str, Any]] = []
+
+    checks = [
+        ("accommodation", "Lưu trú", actual_room, limits["accommodation"]),
+        ("dining", "Ăn uống", actual_dining, limits["dining"]),
+        ("sightseeing", "Vé tham quan", actual_ticket, limits["sightseeing"]),
+        ("transition", "Di chuyển", actual_transport, limits["transition"]),
+    ]
+    for key, label, actual_val, limit_val in checks:
+        if actual_val > limit_val:
+            warnings.append(
+                {
+                    "category": key,
+                    "label": label,
+                    "actual_vnd": actual_val,
+                    "limit_vnd": limit_val,
+                    "diff_vnd": actual_val - limit_val,
+                    "message": (
+                        f"{label} ({actual_val:,.0f} ₫) vượt hạn mức phân bổ "
+                        f"({limit_val:,.0f} ₫) là {(actual_val - limit_val):,.0f} ₫."
+                    ),
+                }
+            )
+
+    if total_spent > budget:
+        warnings.append(
+            {
+                "category": "total",
+                "label": "Tổng chi phí",
+                "actual_vnd": total_spent,
+                "limit_vnd": round(budget),
+                "diff_vnd": round(total_spent - budget),
+                "message": (
+                    f"Tổng chi phí dự kiến ({total_spent:,.0f} ₫) vượt tổng ngân sách "
+                    f"({budget:,.0f} ₫) là {(total_spent - budget):,.0f} ₫."
+                ),
+            }
+        )
+    elif actual_contingency < limits["contingency"]:
+        warnings.append(
+            {
+                "category": "contingency",
+                "label": "Quỹ dự phòng",
+                "actual_vnd": actual_contingency,
+                "limit_vnd": limits["contingency"],
+                "diff_vnd": limits["contingency"] - actual_contingency,
+                "message": (
+                    f"Quỹ dự phòng còn lại ({actual_contingency:,.0f} ₫) thấp hơn mức tối thiểu "
+                    f"10% ngân sách ({limits['contingency']:,.0f} ₫)."
+                ),
+            }
+        )
+
+    breakdown = {
+        "accommodation": {
+            "name": f"Lưu trú ({rooms} phòng · {days} ngày)",
+            "ratio": BUDGET_RATIOS["accommodation"],
+            "limit_vnd": limits["accommodation"],
+            "amount_vnd": actual_room,
+            "exceeded": actual_room > limits["accommodation"],
+        },
+        "dining": {
+            "name": f"Ăn uống ({people} người × {days} ngày)",
+            "ratio": BUDGET_RATIOS["dining"],
+            "limit_vnd": limits["dining"],
+            "amount_vnd": actual_dining,
+            "exceeded": actual_dining > limits["dining"],
+        },
+        "sightseeing": {
+            "name": f"Vé tham quan ({people} người × {days} ngày)",
+            "ratio": BUDGET_RATIOS["sightseeing"],
+            "limit_vnd": limits["sightseeing"],
+            "amount_vnd": actual_ticket,
+            "exceeded": actual_ticket > limits["sightseeing"],
+        },
+        "transportation": {
+            "name": (
+                f"Di chuyển ({people} người × {days} ngày + liên tuyến)"
+                if num_cities >= 2
+                else f"Di chuyển ({people} người × {days} ngày)"
+            ),
+            "ratio": BUDGET_RATIOS["transition"],
+            "limit_vnd": limits["transition"],
+            "amount_vnd": actual_transport,
+            "exceeded": actual_transport > limits["transition"],
+        },
+        "contingency": {
+            "name": "Quỹ dự phòng (Phần còn lại so với ngân sách)",
+            "ratio": BUDGET_RATIOS["contingency"],
+            "limit_vnd": limits["contingency"],
+            "amount_vnd": actual_contingency,
+            "exceeded": actual_contingency < limits["contingency"] or total_spent > budget,
+        },
+    }
+
+    return {
+        "limits_vnd": limits,
+        "breakdown": breakdown,
+        "total_projected_spent": total_spent,
+        "contingency_fund": actual_contingency,
+        "has_budget_warning": len(warnings) > 0,
+        "budget_warnings": warnings,
+    }
+
+
+def score_place(place: Dict[str, Any], user_vibes: List[str], is_rainy: bool) -> float:
+    """Chấm điểm độ tương thích của địa điểm theo Jaccard, rating và điều kiện thời tiết."""
+    sim = jaccard_similarity(place.get("vibes", []), user_vibes)
+    rating = float(place.get("rating", 4.0) or 4.0) / 5.0
+    weather_bonus = 0.0
+    suitability = str(place.get("weather_suitability", "Both"))
+    if is_rainy:
+        if suitability == "Indoor":
+            weather_bonus = 0.35
+        elif suitability == "Both":
+            weather_bonus = 0.15
+        else:
+            weather_bonus = -0.50
+    return (0.55 * sim) + (0.35 * rating) + weather_bonus
+
+
+def pick_hotel(
+    places: List[Dict[str, Any]],
+    user_vibes: List[str],
+    locked_hotel_stt: Optional[int] = None,
+) -> Optional[Dict[str, Any]]:
+    """Chọn khách sạn phù hợp nhất hoặc theo lựa chọn khóa của người dùng."""
+    hotels = [p for p in places if p.get("type") == "Accommodation"]
+    if not hotels:
+        return None
+
+    if locked_hotel_stt is not None:
+        for h in hotels:
+            if int(h.get("stt", -1)) == int(locked_hotel_stt):
+                return h
+
+    ranked = sorted(
+        hotels,
+        key=lambda p: (
+            score_place(p, user_vibes, False),
+            -abs(float(p.get("avg_price", DEFAULT_ROOM_PRICE_PER_DAY)) - DEFAULT_ROOM_PRICE_PER_DAY),
+        ),
+        reverse=True,
+    )
+    return ranked[0]
+
+
+def pick_slot_place(
+    candidates: List[Dict[str, Any]],
+    used_stts: set,
+    user_vibes: List[str],
+    is_rainy: bool,
+    locked_stt: Optional[int] = None,
+    anchor_coord: Optional[Tuple[float, float]] = None,
+) -> Optional[Dict[str, Any]]:
+    """Chọn địa điểm cho một khung giờ trong ngày dựa trên độ tương thích và gom cụm khoảng cách."""
+    if not candidates:
+        return None
+
+    if locked_stt is not None:
+        for p in candidates:
+            if int(p.get("stt", -1)) == int(locked_stt):
+                return p
+
+    pool = [p for p in candidates if int(p.get("stt", -1)) not in used_stts]
+    if not pool:
+        pool = candidates
+
+    if is_rainy:
+        indoor_pool = [
+            p for p in pool if str(p.get("weather_suitability", "Both")) in ("Indoor", "Both")
+        ]
+        if indoor_pool:
+            pool = indoor_pool
+
+    def rank_key(p: Dict[str, Any]) -> float:
+        base = score_place(p, user_vibes, is_rainy)
+        dist_penalty = 0.0
+        if anchor_coord and p.get("lat") and p.get("lng"):
+            km = haversine_km(anchor_coord[0], anchor_coord[1], float(p["lat"]), float(p["lng"]))
+            dist_penalty = min(0.4, km * 0.025)
+        return base - dist_penalty
+
+    ranked = sorted(pool, key=rank_key, reverse=True)
+    return ranked[0]
+
+
+def build_packing_checklist(destination: str, is_rainy: bool) -> List[Dict[str, Any]]:
+    """Tạo danh sách hành lý khuyên dùng theo điểm đến và thời tiết."""
+    items = [
+        {"item": "CCCD / Hộ chiếu & giấy tờ tùy thân", "checked": True, "highlight": False},
+        {"item": "Sạc dự phòng, cáp sạc & tai nghe", "checked": True, "highlight": False},
+        {"item": "Thuốc cá nhân (say xe, đau đầu, tiêu hóa)", "checked": True, "highlight": False},
+        {"item": "Giày thể thao đế êm đi bộ nhiều", "checked": True, "highlight": False},
+    ]
+    if "đà lạt" in destination.lower():
+        items.append({"item": "Áo khoác ấm / len mỏng cho buổi tối se lạnh", "checked": True, "highlight": False})
+    if "nha trang" in destination.lower():
+        items.append({"item": "Đồ bơi, kính râm & kem chống nắng SPF 50+", "checked": True, "highlight": False})
+    if is_rainy:
+        items.insert(0, {"item": "Áo mưa gọn nhẹ / Ô gấp & túi chống nước điện thoại", "checked": True, "highlight": True})
+        items.insert(1, {"item": "Giày dép chống trượt nhanh khô", "checked": True, "highlight": True})
+    return items
+
+
+def generate_itinerary(
+    places_by_city: Optional[Dict[str, List[Dict[str, Any]]]] = None,
+    destination: str = "Đà Lạt",
+    budget_vnd: float = 5_000_000,
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
+    party_size: int = 1,
+    vibes: Optional[List[str]] = None,
+    is_rainy: bool = False,
+    locked_places: Optional[Dict[str, str]] = None,
+    days: Optional[int] = None,
+    global_vibes: Optional[List[str]] = None,
+    start_date_str: Optional[str] = None,
+    end_date_str: Optional[str] = None,
+    special_notes: str = "",
+) -> Dict[str, Any]:
+    """
+    Hàm chính tạo lịch trình tối ưu theo:
+    1. Kiểm tra thời gian & phân bổ thành phố theo ngày.
+    2. Chấm điểm độ tương thích (Jaccard + rating + thời tiết) và chọn ứng viên.
+    3. Tính toán & đối chiếu 5 khoản chi phí theo tỷ lệ (35% / 25% / 15% / 15% / 10%)
+       với các mốc mặc định ban đầu hoặc mức giá thực tế khi người dùng thay đổi địa điểm.
+    4. Sắp xếp 6 khung giờ trong ngày kèm gom cụm khoảng cách.
+    """
+    user_vibes = vibes if vibes is not None else (global_vibes or [])
+    locked_map = locked_places or {}
+    eff_start = start_date or start_date_str
+    eff_end = end_date or end_date_str
+
+    if not eff_start or not eff_end:
+        eff_days = max(1, min(5, int(days or 2)))
+        today = datetime.now().date()
+        eff_start = today.strftime("%Y-%m-%d")
+        eff_end = (today + timedelta(days=eff_days - 1)).strftime("%Y-%m-%d")
+
+    num_days, err = parse_trip_days(eff_start, eff_end, fallback_days=days)
+    if err:
+        return {"status": "error", "message": err, "detail": err}
+
+    if budget_vnd < 1_000_000:
+        return {
+            "status": "warning",
+            "message": "Ngân sách tối thiểu từ 1.000.000 ₫ để đảm bảo các chi phí cơ bản cho chuyến đi.",
+        }
+
+    city_schedule = split_cities_by_days(destination, num_days)
+    num_cities = len(set(city_schedule))
+    rooms_count = math.ceil(max(1, party_size) / 2)
+
+    resolved_places_by_city: Dict[str, List[Dict[str, Any]]] = {}
+    for c in set(city_schedule):
+        provided = (places_by_city or {}).get(c)
+        resolved_places_by_city[c] = provided if provided else load_places_for_city(c)
+
+    initial_budget_eval = evaluate_budget_5_categories(
+        budget_vnd=budget_vnd,
+        num_days=num_days,
+        party_size=party_size,
+        num_cities=num_cities,
+    )
+
+    used_stts_by_city: Dict[str, set] = {c: set() for c in set(city_schedule)}
+    hotel_by_city: Dict[str, Optional[Dict[str, Any]]] = {}
+
+    for day_idx, city in enumerate(city_schedule, start=1):
+        if city not in hotel_by_city:
+            locked_hotel_stt = None
+            hotel_lock_key = f"{day_idx}:5"
+            if hotel_lock_key in locked_map and ":" in str(locked_map[hotel_lock_key]):
+                try:
+                    locked_hotel_stt = int(str(locked_map[hotel_lock_key]).split(":")[1])
+                except ValueError:
+                    locked_hotel_stt = None
+            hotel_by_city[city] = pick_hotel(
+                resolved_places_by_city.get(city, []), user_vibes, locked_hotel_stt
+            )
+
+    daily_itinerary: List[Dict[str, Any]] = []
+    total_distance_km = 0.0
+    unoptimized_distance_km = 0.0
+
+    has_user_locks = len(locked_map) > 0
+    override_room_total = 0.0
+    override_dining_total = 0.0
+    override_ticket_total = 0.0
+
+    for day_idx, city in enumerate(city_schedule, start=1):
+        city_places = resolved_places_by_city.get(city, [])
+        used_stts = used_stts_by_city[city]
+        hotel = hotel_by_city.get(city)
+        anchor: Optional[Tuple[float, float]] = (
+            (float(hotel["lat"]), float(hotel["lng"]))
+            if hotel and hotel.get("lat") and hotel.get("lng")
+            else None
+        )
+
+        activities: List[Dict[str, Any]] = []
+        day_coords: List[Tuple[float, float]] = []
+
+        for act_idx, (time_str, category_label, allowed_types) in enumerate(SLOT_SPECS):
+            lock_key = f"{day_idx}:{act_idx}"
+            locked_stt: Optional[int] = None
+            if lock_key in locked_map and ":" in str(locked_map[lock_key]):
+                try:
+                    locked_stt = int(str(locked_map[lock_key]).split(":")[1])
+                except ValueError:
+                    locked_stt = None
+
+            if "Nghỉ Ngơi" in category_label:
+                chosen = hotel
+                if locked_stt is not None:
+                    chosen = pick_hotel(city_places, user_vibes, locked_stt) or hotel
+                    hotel_by_city[city] = chosen
+                unit_price = float(
+                    (chosen or {}).get("avg_price", DEFAULT_ROOM_PRICE_PER_DAY)
+                    or DEFAULT_ROOM_PRICE_PER_DAY
+                )
+                slot_cost = round(unit_price * rooms_count)
+                override_room_total += slot_cost
+            else:
+                candidates = [p for p in city_places if p.get("type") in allowed_types]
+                chosen = pick_slot_place(
+                    candidates=candidates,
+                    used_stts=used_stts,
+                    user_vibes=user_vibes,
+                    is_rainy=is_rainy,
+                    locked_stt=locked_stt,
+                    anchor_coord=anchor,
+                )
+                if not chosen and city_places:
+                    chosen = city_places[0]
+                if chosen and chosen.get("stt") is not None:
+                    used_stts.add(int(chosen["stt"]))
+
+                unit_price = float((chosen or {}).get("avg_price", 0) or 0)
+                slot_cost = round(unit_price * max(1, party_size))
+
+                if chosen and chosen.get("type") == "Attraction":
+                    override_ticket_total += slot_cost
+                else:
+                    override_dining_total += slot_cost
+
+            if chosen:
+                if chosen.get("lat") and chosen.get("lng"):
+                    coord = (float(chosen["lat"]), float(chosen["lng"]))
+                    day_coords.append(coord)
+                    anchor = coord
+
+                activities.append(
+                    {
+                        "order": act_idx + 1,
+                        "time": time_str,
+                        "category": category_label,
+                        "cost_vnd": slot_cost,
+                        "place": chosen,
+                    }
+                )
+
+        day_dist = 0.0
+        for i in range(len(day_coords) - 1):
+            day_dist += haversine_km(
+                day_coords[i][0], day_coords[i][1], day_coords[i + 1][0], day_coords[i + 1][1]
+            )
+        total_distance_km += day_dist
+        unoptimized_distance_km += day_dist * 1.28
+
+        daily_itinerary.append(
+            {
+                "day_number": day_idx,
+                "day_title": f"Ngày {day_idx} · {city}",
+                "city": city,
+                "hotel": hotel,
+                "activities": activities,
+            }
+        )
+
+    final_budget_eval = evaluate_budget_5_categories(
+        budget_vnd=budget_vnd,
+        num_days=num_days,
+        party_size=party_size,
+        num_cities=num_cities,
+        room_override=override_room_total if has_user_locks else None,
+        dining_override=override_dining_total if has_user_locks else None,
+        ticket_override=override_ticket_total if has_user_locks else None,
+    )
+
+    saved_distance_km = max(0.0, round(unoptimized_distance_km - total_distance_km, 2))
+
+    return {
+        "status": "success",
+        "destination": destination,
+        "days": num_days,
+        "party_size": party_size,
+        "budget_vnd": round(budget_vnd),
+        "is_rainy": is_rainy,
+        "special_notes": special_notes,
+        "total_projected_spent": final_budget_eval["total_projected_spent"],
+        "contingency_fund": final_budget_eval["contingency_fund"],
+        "budget_limits_vnd": final_budget_eval["limits_vnd"],
+        "budget_breakdown_5_categories": final_budget_eval["breakdown"],
+        "initial_budget_check": initial_budget_eval,
+        "has_budget_warning": final_budget_eval["has_budget_warning"],
+        "budget_warnings": final_budget_eval["budget_warnings"],
+        "total_travel_distance_km": round(total_distance_km, 2),
+        "saved_distance_km": saved_distance_km,
+        "packing_checklist": build_packing_checklist(destination, is_rainy),
+        "daily_itinerary": daily_itinerary,
+    }
+
+
+generate_optimized_itinerary = generate_itinerary
