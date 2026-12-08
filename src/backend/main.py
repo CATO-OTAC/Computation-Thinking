@@ -5,7 +5,8 @@ Tích hợp tất cả các phân hệ:
 2. Bộ máy Lập Lịch Trình Tối Ưu Đa Ràng Buộc (F02, F03, F04, F05, F06, F07, F08, F09)
 3. Vòng lặp Khảo sát & Đánh giá chất lượng thuật toán (F10)
 4. Dashboard Quản trị dữ liệu POI cho Quản trị viên (F11 / TC07)
-5. Phục vụ Web Frontend tĩnh (HTML/CSS/JS) tại địa chỉ gốc /
+5. Trợ lý Chatbox Hỏi Đáp Du Lịch Thông Minh (/api/chat)
+6. Phục vụ Web Frontend tĩnh (HTML/CSS/JS) tại địa chỉ gốc /
 """
 
 import os
@@ -29,6 +30,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from src.backend.app.api.auth import router as auth_router
+from src.backend.app.api.chat import router as chat_router
 from src.backend.app.api.itinerary import router as itinerary_router
 from src.backend.app.api.manager import router as manager_router
 from src.backend.app.api.survey import router as survey_router
@@ -36,7 +38,7 @@ from src.backend.app.api.survey import router as survey_router
 app = FastAPI(
     title="Smart Travel Planner Assistant - Group 02",
     description="Hệ thống Trợ lý Ảo Lập Kế hoạch Du lịch Cá nhân hóa dựa trên Tư duy tính toán (Computational Thinking).",
-    version="2.0.0"
+    version="2.0.0",
 )
 
 # Cấu hình CORS để frontend tương tác mượt mà
@@ -54,6 +56,8 @@ app.include_router(auth_router)
 app.include_router(itinerary_router)
 app.include_router(manager_router)
 app.include_router(survey_router)
+app.include_router(chat_router)
+
 
 @app.get("/api/health", tags=["Health Check"])
 def health_check():
@@ -62,8 +66,9 @@ def health_check():
         "status": "healthy",
         "service": "Smart Travel Planner Engine",
         "version": "2.0.0",
-        "course": "CSC10014 - Computational Thinking 2026"
+        "course": "CSC10014 - Computational Thinking 2026",
     }
+
 
 # Phục vụ Frontend tĩnh
 frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
