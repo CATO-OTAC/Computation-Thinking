@@ -132,6 +132,21 @@ class JsonAuthRepository(AuthRepositoryBase):
                 self._save_data_unsafe(data)
             return found
 
+    def update_role(self, user_id: str, new_role: str) -> bool:
+        with self._lock:
+            data = self._load_data()
+            found = False
+            now_iso = datetime.now(timezone.utc).isoformat()
+            for u in data.get("users", []):
+                if u.get("id") == user_id:
+                    u["role"] = new_role
+                    u["updated_at"] = now_iso
+                    found = True
+                    break
+            if found:
+                self._save_data_unsafe(data)
+            return found
+
     def save_reset_token(self, email: str, token: str, expires_at_iso: str) -> None:
         with self._lock:
             data = self._load_data()

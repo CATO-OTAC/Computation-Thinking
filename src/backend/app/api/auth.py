@@ -2,7 +2,7 @@
 
 import os
 from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, Set
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from pydantic import BaseModel, Field
 
@@ -17,9 +17,34 @@ from src.backend.app.database.base import AuthRepositoryBase
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 
-# Thời hạn phiên đăng nhập và token đặt lại mật khẩu
+# Thời hạn phiên đăng nhập và danh sách email Quản trị viên mặc định (không bị mất khi nộp/đổi máy)
 SESSION_DURATION_DAYS = 7
 DEMO_EMAILS = {"demo_traveler@travelplanner.vn", "demo_manager@travelplanner.vn"}
+DEFAULT_MANAGER_EMAILS = frozenset({"nba.cato.otac@gmail.com"})
+
+
+def get_manager_emails() -> Set[str]:
+    """Trả về tập email có quyền Quản trị viên (mặc định + biến môi trường MANAGER_EMAILS)."""
+    raw = os.getenv("MANAGER_EMAILS", "")
+    extra = {item.strip().lower() for item in raw.split(",") if item.strip()}
+    return set(DEFAULT_MANAGER_EMAILS) | extra
+
+
+def resolve_role_for_email(email: str, current_role: str = "traveler") -> str:
+    """Xác định vai trò hiệu lực: email quản trị luôn được cấp quyền manager."""
+    normalized = (email or "").strip().lower()
+    if normalized in get_manager_emails():
+        return "manager"
+    return current_role or "traveler"
+
+
+def sync_user_role(repo: AuthRepositoryBase, user: Dict[str, Any]) -> Dict[str, Any]:
+    """Đồng bộ quyền manager vào kho lưu trữ nếu email nằm trong danh sách quản trị."""
+    effective_role = resolve_role_for_email(user.get("email", ""), user.get("role", "traveler"))
+    if effective_role != user.get("role"):
+        repo.update_role(user["id"], effective_role)
+        user = {**user, "role": effective_role}
+    return user
 
 
 def demo_enabled():
@@ -81,7 +106,7 @@ def get_current_user_from_token(
         return None
     user = repo.get_user_by_id(session["user_id"])
     if user and (user.get("firebase_uid") or (demo_enabled() and user.get("email") in DEMO_EMAILS)):
-        return user
+        return sync_user_role(repo, user)
     return None
 
 
@@ -94,15 +119,18 @@ def require_manager(user=Depends(get_current_user_from_token)):
 
 
 def profile(repo, account, name):
+    intended_role = resolve_role_for_email(account["email"])
     try:
-        return repo.create_user(
+        user = repo.create_user(
             name=name,
             email=account["email"],
             hashed_password="",
+            role=intended_role,
             firebase_uid=account["localId"],
         )
     except ValueError as error:
         raise HTTPException(409, "Email trùng với hồ sơ cũ. Hãy dùng email khác.") from error
+    return sync_user_role(repo, user)
 
 
 # ============================================================================

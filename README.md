@@ -130,6 +130,7 @@ Mở trình duyệt và truy cập các liên kết sau:
 ## 🔒 PHÂN QUYỀN VAI TRÒ (ROLE-BASED ACCESS CONTROL)
 - **Du khách (`traveler`):** Có quyền trải nghiệm toàn bộ các chức năng công cộng gồm lập lịch trình, tương tác bản đồ, thực hiện khảo sát đánh giá và quản lý tài khoản cá nhân. Du khách không thể truy cập các đường dẫn quản trị.
 - **Quản trị viên (`manager`):** Quản lý cơ sở dữ liệu địa điểm, geocoding và quản lý các bài đánh giá của du khách. Nhằm tối ưu trải nghiệm nghiệp vụ, Quản trị viên khi truy cập `index.html` sẽ được tự động chuyển hướng sang trang quản trị `manager.html`.
+- **Cơ chế giữ quyền Quản trị ổn định khi nộp bài / đổi máy:** Email quản trị mặc định (`nba.cato.otac@gmail.com`) được định nghĩa trực tiếp ở tầng Backend (`DEFAULT_MANAGER_EMAILS` trong `src/backend/app/api/auth.py`) và tự động đồng bộ quyền `manager` ngay khi đăng nhập qua Firebase — không bị mất quyền khi xóa `.runtime/`, không có `.env` hoặc chạy trên máy mới. Có thể bổ sung thêm email quản trị qua biến môi trường `MANAGER_EMAILS` (cách nhau bởi dấu phẩy).
 
 ---
 

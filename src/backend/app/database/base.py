@@ -37,6 +37,11 @@ class AuthRepositoryBase(ABC):
         pass
 
     @abstractmethod
+    def update_role(self, user_id: str, new_role: str) -> bool:
+        """Cập nhật vai trò (traveler/manager) cho người dùng."""
+        pass
+
+    @abstractmethod
     def save_reset_token(self, email: str, token: str, expires_at_iso: str) -> None:
         """Lưu token đặt lại mật khẩu cùng thời hạn hiệu lực."""
         pass

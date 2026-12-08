@@ -72,3 +72,47 @@ class FirebaseAuthTests(unittest.TestCase):
             self.assertNotIn("reset_token", response.json())
             call.assert_called_once_with("sendOobCode", {"requestType": "PASSWORD_RESET", "email": email},
                                          ignore_missing_email=True)
+
+    def test_default_manager_email_keeps_role_on_fresh_database(self):
+        account = {
+            "localId": "firebase-admin-uid",
+            "email": "nba.cato.otac@gmail.com",
+            "displayName": "ADMIN",
+            "emailVerified": True,
+        }
+        with patch.object(auth.firebase_auth, "call", return_value={"idToken": "admin-upstream-token"}), \
+             patch.object(auth.firebase_auth, "account_for_token", return_value=account):
+            response = self.client.post("/api/auth/login", json={
+                "email": "NBA.CATO.OTAC@gmail.com",
+                "password": "AdminPassword123!",
+            })
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["user"]["role"], "manager")
+        headers = {"Authorization": "Bearer " + response.json()["token"]}
+        self.assertEqual(self.client.get("/api/auth/me", headers=headers).json()["user"]["role"], "manager")
+        self.assertNotIn(self.client.get("/api/manager/pois", headers=headers).status_code, (401, 403))
+
+    def test_existing_traveler_is_promoted_when_listed_in_manager_emails_env(self):
+        email = "extra.manager@example.test"
+        account = {
+            "localId": "firebase-extra-uid",
+            "email": email,
+            "displayName": "Extra Manager",
+            "emailVerified": True,
+        }
+        # First login without MANAGER_EMAILS -> traveler
+        with patch.object(auth.firebase_auth, "call", return_value={"idToken": "tok1"}), \
+             patch.object(auth.firebase_auth, "account_for_token", return_value=account):
+            login_res = self.client.post("/api/auth/login", json={"email": email, "password": "Password123!"})
+        self.assertEqual(login_res.status_code, 200)
+        self.assertEqual(login_res.json()["user"]["role"], "traveler")
+        headers = {"Authorization": "Bearer " + login_res.json()["token"]}
+        self.assertEqual(self.client.get("/api/manager/pois", headers=headers).status_code, 403)
+
+        # When MANAGER_EMAILS includes the email, existing session & stored user automatically sync to manager
+        with patch.dict(os.environ, {"MANAGER_EMAILS": f"other@example.test, {email}"}):
+            me_res = self.client.get("/api/auth/me", headers=headers)
+            self.assertEqual(me_res.status_code, 200)
+            self.assertEqual(me_res.json()["user"]["role"], "manager")
+            self.assertNotIn(self.client.get("/api/manager/pois", headers=headers).status_code, (401, 403))
+        self.assertEqual(self.repo.get_user_by_email(email)["role"], "manager")

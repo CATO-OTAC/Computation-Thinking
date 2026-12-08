@@ -37,6 +37,9 @@ class SupabaseAuthRepository(AuthRepositoryBase):
     def update_password(self, user_id: str, new_hashed_password: str) -> bool:
         raise NotImplementedError("SupabaseAuthRepository sẽ được kích hoạt khi nhóm cấu hình dự án Supabase.")
 
+    def update_role(self, user_id: str, new_role: str) -> bool:
+        raise NotImplementedError("SupabaseAuthRepository sẽ được kích hoạt khi nhóm cấu hình dự án Supabase.")
+
     def save_reset_token(self, email: str, token: str, expires_at_iso: str) -> None:
         raise NotImplementedError("SupabaseAuthRepository sẽ được kích hoạt khi nhóm cấu hình dự án Supabase.")
 
