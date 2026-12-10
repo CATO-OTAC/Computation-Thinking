@@ -1,14 +1,13 @@
 """Thuật toán Lập Lịch Trình Du Lịch Thông Minh (Computational Thinking Engine).
 
-Tích hợp 4 trụ cột Tư duy tính toán:
-1. Decomposition: Validation (Step 2), Budget Floor & Ceiling (Step 3 - F02/F04 từ pricing_rules.json),
-   Audience Templates (SOLO/COUPLE/FAMILY/FRIENDS từ tour_templates.json),
-   Meal-Role & Opening-Hours Filtering, Spatial Clustering, Weather Contingency.
-2. Pattern Recognition: Jaccard Similarity, Bounded Knapsack (Budget Ceiling),
-   TSPTW (Time-Window + Opening Hours), Spatial Area Clustering.
-3. Abstraction: POI Entity (meal_roles, suitable_audiences, open_time, close_time),
-   Transport Option Entity (từ transport_tickets.json), Audience Profile Templates.
-4. Algorithm Design: Ranked candidate pool per slot so users can browse & skip continuously.
+Tích hợp đầy đủ các quy tắc nghiệp vụ:
+1. Chặn trùng lặp địa điểm tuyệt đối giữa các ngày và khung giờ (kể cả trong danh sách đổi).
+2. Vé xe xuất phát từ TP.HCM:
+   - Chuyến 1 điểm đến: 1 lần chọn vé khứ hồi 2 chiều (TP.HCM ⇄ Đà Lạt hoặc TP.HCM ⇄ Nha Trang).
+   - Chuyến kết hợp 2 điểm đến: 3 lần chọn vé 1 chiều (TP.HCM → Đà Lạt, Đà Lạt → Nha Trang, Nha Trang → TP.HCM).
+3. Sàn chi phí tối thiểu tính từ giá vé xe rẻ nhất thực tế trong transport_tickets.json nhân số người.
+4. Lọc cứng vé xe & nơi cư trú nằm trong tầm ngân sách theo công thức phần trăm.
+5. Gắn cờ rủi ro & đánh dấu vượt ngân sách (is_over_budget / is_high_budget_risk) cho từng ứng viên.
 """
 
 import json
@@ -19,7 +18,6 @@ from typing import Any, Dict, List, Optional, Tuple
 
 CURRENT_FILE = Path(__file__).resolve()
 DATA_DIR = CURRENT_FILE.parents[2] / "data"
-PROJECT_ROOT = CURRENT_FILE.parents[3]
 
 PRESET_TYPES = ["Attraction", "Restaurant", "Café", "Accommodation", "Transport"]
 PRESET_VIBES = [
@@ -52,227 +50,57 @@ DEFAULT_PRICING_RULES: Dict[str, Any] = {
     },
 }
 
-# Khung mẫu lịch trình thực tế theo từng đối tượng (SOLO / COUPLE / FAMILY / FRIENDS)
 DEFAULT_AUDIENCE_TEMPLATES: Dict[str, Dict[str, Any]] = {
     "SOLO": {
         "label": "Đi một mình (Solo Traveler)",
         "pace": "Linh hoạt, ưu tiên trải nghiệm cá nhân, cà phê view & chụp ảnh",
         "slots": [
-            {
-                "order": 1,
-                "time": "08:00 - 09:00",
-                "role": "BREAKFAST",
-                "category": "🍳 Bữa Sáng Địa Phương",
-                "allowed_types": ["Restaurant"],
-                "note": "Thưởng thức món sáng đặc trưng địa phương trước khi khởi hành."
-            },
-            {
-                "order": 2,
-                "time": "09:15 - 11:30",
-                "role": "MORNING_VISIT",
-                "category": "🏞️ Khám Phá & Chụp Ảnh Sáng",
-                "allowed_types": ["Attraction"],
-                "note": "Tham quan điểm check-in nổi bật, tận dụng ánh nắng đẹp buổi sáng."
-            },
-            {
-                "order": 3,
-                "time": "11:45 - 13:30",
-                "role": "LUNCH",
-                "category": "🍲 Bữa Trưa Đặc Sản",
-                "allowed_types": ["Restaurant"],
-                "note": "Dùng bữa trưa gọn nhẹ tại quán ăn bản địa cùng cụm."
-            },
-            {
-                "order": 4,
-                "time": "14:00 - 16:30",
-                "role": "AFTERNOON_CAFE",
-                "category": "☕ Cà Phê Chill & Ngắm Cảnh",
-                "allowed_types": ["Café", "Cafe"],
-                "note": "Thư giãn, đọc sách hoặc ngắm cảnh chiều tại quán cà phê đặc trưng."
-            },
-            {
-                "order": 5,
-                "time": "16:30 - 18:00",
-                "role": "REST",
-                "category": "🛌 Nghỉ Ngơi Tại Nơi Cư Trú",
-                "allowed_types": ["Accommodation"],
-                "note": "Về nơi lưu trú nghỉ ngơi, nạp lại năng lượng trước buổi tối."
-            },
-            {
-                "order": 6,
-                "time": "18:30 - 21:00",
-                "role": "DINNER",
-                "category": "🌙 Bữa Tối & Dạo Phố Đêm",
-                "allowed_types": ["Restaurant"],
-                "note": "Khám phá ẩm thực buổi tối và không khí về đêm."
-            }
+            {"order": 1, "time": "08:00 - 09:00", "role": "BREAKFAST", "category": "🍳 Bữa Sáng Địa Phương", "allowed_types": ["Restaurant"], "note": "Thưởng thức món sáng đặc trưng địa phương trước khi khởi hành."},
+            {"order": 2, "time": "09:15 - 11:30", "role": "MORNING_VISIT", "category": "🏞️ Khám Phá & Chụp Ảnh Sáng", "allowed_types": ["Attraction"], "note": "Tham quan điểm check-in nổi bật, tận dụng ánh nắng đẹp buổi sáng."},
+            {"order": 3, "time": "11:45 - 13:30", "role": "LUNCH", "category": "🍲 Bữa Trưa Đặc Sản", "allowed_types": ["Restaurant"], "note": "Dùng bữa trưa gọn nhẹ tại quán ăn bản địa cùng cụm."},
+            {"order": 4, "time": "14:00 - 16:30", "role": "AFTERNOON_CAFE", "category": "☕ Cà Phê Chill & Ngắm Cảnh", "allowed_types": ["Café", "Cafe"], "note": "Thư giãn, đọc sách hoặc ngắm cảnh chiều tại quán cà phê đặc trưng."},
+            {"order": 5, "time": "16:30 - 18:00", "role": "REST", "category": "🛌 Nghỉ Ngơi Tại Nơi Cư Trú", "allowed_types": ["Accommodation"], "note": "Về nơi lưu trú nghỉ ngơi, nạp lại năng lượng trước buổi tối."},
+            {"order": 6, "time": "18:30 - 21:00", "role": "DINNER", "category": "🌙 Bữa Tối & Dạo Phố Đêm", "allowed_types": ["Restaurant"], "note": "Khám phá ẩm thực buổi tối và không khí về đêm."}
         ]
     },
     "COUPLE": {
         "label": "Cặp đôi (Couple Trip)",
         "pace": "Lãng mạn, riêng tư, kết hợp điểm ngắm cảnh và cà phê view đẹp",
         "slots": [
-            {
-                "order": 1,
-                "time": "08:00 - 09:00",
-                "role": "BREAKFAST",
-                "category": "🍳 Bữa Sáng Nhẹ Nhàng",
-                "allowed_types": ["Restaurant"],
-                "note": "Khởi đầu ngày mới cùng bữa sáng ấm cúng đặc trưng địa phương."
-            },
-            {
-                "order": 2,
-                "time": "09:15 - 11:30",
-                "role": "MORNING_VISIT",
-                "category": "🏞️ Tham Quan & Lưu Giữ Kỷ Niệm",
-                "allowed_types": ["Attraction"],
-                "note": "Dạo cảnh, chụp ảnh kỷ niệm tại điểm tham quan thơ mộng."
-            },
-            {
-                "order": 3,
-                "time": "11:45 - 13:30",
-                "role": "LUNCH",
-                "category": "🍲 Bữa Trưa Đặc Sản Địa Phương",
-                "allowed_types": ["Restaurant"],
-                "note": "Dùng bữa trưa trong không gian yên tĩnh, ấm áp."
-            },
-            {
-                "order": 4,
-                "time": "14:15 - 16:30",
-                "role": "AFTERNOON_CAFE",
-                "category": "☕ Cà Phê Hoàng Hôn & Thư Giãn",
-                "allowed_types": ["Café", "Cafe"],
-                "note": "Ngắm cảnh chiều và thưởng thức đồ uống tại quán view đẹp."
-            },
-            {
-                "order": 5,
-                "time": "16:30 - 18:15",
-                "role": "REST",
-                "category": "🛌 Nghỉ Ngơi Tại Nơi Cư Trú",
-                "allowed_types": ["Accommodation"],
-                "note": "Về nơi lưu trú nghỉ ngơi, chuẩn bị cho buổi tối lãng mạn."
-            },
-            {
-                "order": 6,
-                "time": "18:30 - 21:00",
-                "role": "DINNER",
-                "category": "🌙 Bữa Tối Lãng Mạn & Dạo Đêm",
-                "allowed_types": ["Restaurant"],
-                "note": "Thưởng thức bữa tối đặc sản và dạo mát buổi tối."
-            }
+            {"order": 1, "time": "08:00 - 09:00", "role": "BREAKFAST", "category": "🍳 Bữa Sáng Nhẹ Nhàng", "allowed_types": ["Restaurant"], "note": "Khởi đầu ngày mới cùng bữa sáng ấm cúng đặc trưng địa phương."},
+            {"order": 2, "time": "09:15 - 11:30", "role": "MORNING_VISIT", "category": "🏞️ Tham Quan & Lưu Giữ Kỷ Niệm", "allowed_types": ["Attraction"], "note": "Dạo cảnh, chụp ảnh kỷ niệm tại điểm tham quan thơ mộng."},
+            {"order": 3, "time": "11:45 - 13:30", "role": "LUNCH", "category": "🍲 Bữa Trưa Đặc Sản Địa Phương", "allowed_types": ["Restaurant"], "note": "Dùng bữa trưa trong không gian yên tĩnh, ấm áp."},
+            {"order": 4, "time": "14:15 - 16:30", "role": "AFTERNOON_CAFE", "category": "☕ Cà Phê Hoàng Hôn & Thư Giãn", "allowed_types": ["Café", "Cafe"], "note": "Ngắm cảnh chiều và thưởng thức đồ uống tại quán view đẹp."},
+            {"order": 5, "time": "16:30 - 18:15", "role": "REST", "category": "🛌 Nghỉ Ngơi Tại Nơi Cư Trú", "allowed_types": ["Accommodation"], "note": "Về nơi lưu trú nghỉ ngơi, chuẩn bị cho buổi tối lãng mạn."},
+            {"order": 6, "time": "18:30 - 21:00", "role": "DINNER", "category": "🌙 Bữa Tối Lãng Mạn & Dạo Đêm", "allowed_types": ["Restaurant"], "note": "Thưởng thức bữa tối đặc sản và dạo mát buổi tối."}
         ]
     },
     "FAMILY": {
         "label": "Gia đình (Có trẻ nhỏ / Người lớn tuổi)",
         "pace": "Nhẹ nhàng, an toàn, có khung nghỉ trưa/chiều rõ ràng cho trẻ nhỏ & người lớn tuổi",
         "slots": [
-            {
-                "order": 1,
-                "time": "08:00 - 09:00",
-                "role": "BREAKFAST",
-                "category": "🍳 Bữa Sáng Gia Đình",
-                "allowed_types": ["Restaurant"],
-                "note": "Quán ăn sáng rộng rãi, món dễ ăn phù hợp mọi lứa tuổi."
-            },
-            {
-                "order": 2,
-                "time": "09:15 - 11:30",
-                "role": "MORNING_VISIT",
-                "category": "🏞️ Tham Quan Cảnh Quan Gia Đình",
-                "allowed_types": ["Attraction"],
-                "note": "Điểm tham quan dễ di chuyển, không gian thoáng đãng cho cả nhà."
-            },
-            {
-                "order": 3,
-                "time": "11:30 - 14:00",
-                "role": "LUNCH",
-                "category": "🍲 Bữa Trưa Quây Quần & Nghỉ Trưa",
-                "allowed_types": ["Restaurant"],
-                "note": "Dùng bữa trưa ấm cúng và nghỉ ngơi tránh nắng gắt."
-            },
-            {
-                "order": 4,
-                "time": "14:00 - 16:00",
-                "role": "AFTERNOON_VISIT",
-                "category": "🌿 Tham Quan Nhẹ / Vườn Cà Phê Gia Đình",
-                "allowed_types": ["Attraction", "Café", "Cafe"],
-                "note": "Tham quan nhẹ nhàng hoặc dừng chân thưởng thức đồ uống cùng gia đình."
-            },
-            {
-                "order": 5,
-                "time": "16:00 - 18:00",
-                "role": "REST",
-                "category": "🛌 Về Nơi Cư Trú Nghỉ Ngơi Sớm",
-                "allowed_types": ["Accommodation"],
-                "note": "Quay về nơi lưu trú tắm rửa, nghỉ ngơi hồi phục thể lực."
-            },
-            {
-                "order": 6,
-                "time": "18:00 - 20:15",
-                "role": "DINNER",
-                "category": "🌙 Bữa Tối Sum Họp Gần Nơi Ở",
-                "allowed_types": ["Restaurant"],
-                "note": "Thưởng thức bữa tối đặc sản địa phương ấm cúng."
-            }
+            {"order": 1, "time": "08:00 - 09:00", "role": "BREAKFAST", "category": "🍳 Bữa Sáng Gia Đình", "allowed_types": ["Restaurant"], "note": "Quán ăn sáng rộng rãi, món dễ ăn phù hợp mọi lứa tuổi."},
+            {"order": 2, "time": "09:15 - 11:30", "role": "MORNING_VISIT", "category": "🏞️ Tham Quan Cảnh Quan Gia Đình", "allowed_types": ["Attraction"], "note": "Điểm tham quan dễ di chuyển, không gian thoáng đãng cho cả nhà."},
+            {"order": 3, "time": "11:30 - 14:00", "role": "LUNCH", "category": "🍲 Bữa Trưa Quây Quần & Nghỉ Trưa", "allowed_types": ["Restaurant"], "note": "Dùng bữa trưa ấm cúng và nghỉ ngơi tránh nắng gắt."},
+            {"order": 4, "time": "14:00 - 16:00", "role": "AFTERNOON_VISIT", "category": "🌿 Tham Quan Nhẹ / Vườn Cà Phê Gia Đình", "allowed_types": ["Attraction", "Café", "Cafe"], "note": "Tham quan nhẹ nhàng hoặc dừng chân thưởng thức đồ uống cùng gia đình."},
+            {"order": 5, "time": "16:00 - 18:00", "role": "REST", "category": "🛌 Về Nơi Cư Trú Nghỉ Ngơi Sớm", "allowed_types": ["Accommodation"], "note": "Quay về nơi lưu trú tắm rửa, nghỉ ngơi hồi phục thể lực."},
+            {"order": 6, "time": "18:00 - 20:15", "role": "DINNER", "category": "🌙 Bữa Tối Sum Họp Gần Nơi Ở", "allowed_types": ["Restaurant"], "note": "Thưởng thức bữa tối đặc sản địa phương ấm cúng."}
         ]
     },
     "FRIENDS": {
         "label": "Nhóm bạn (Năng động & Check-in)",
         "pace": "Năng động, nhiều điểm check-in, trải nghiệm & ẩm thực nhóm",
         "slots": [
-            {
-                "order": 1,
-                "time": "07:30 - 08:30",
-                "role": "BREAKFAST",
-                "category": "🍳 Bữa Sáng Nạp Năng Lượng",
-                "allowed_types": ["Restaurant"],
-                "note": "Ăn sáng cùng nhóm tại quán đặc sản nổi tiếng."
-            },
-            {
-                "order": 2,
-                "time": "08:45 - 11:30",
-                "role": "MORNING_VISIT",
-                "category": "🏞️ Khám Phá & Check-in Nhóm",
-                "allowed_types": ["Attraction"],
-                "note": "Điểm tham quan & chụp ảnh tập thể đẹp nhất trong cụm."
-            },
-            {
-                "order": 3,
-                "time": "11:30 - 13:30",
-                "role": "LUNCH",
-                "category": "🍲 Bữa Trưa Đặc Sản Địa Phương",
-                "allowed_types": ["Restaurant"],
-                "note": "Thưởng thức các món đặc sản chia sẻ theo nhóm."
-            },
-            {
-                "order": 4,
-                "time": "13:45 - 16:30",
-                "role": "AFTERNOON_SPOT",
-                "category": "☕ Cà Phê Sống Ảo / Điểm Trải Nghiệm",
-                "allowed_types": ["Café", "Cafe", "Attraction"],
-                "note": "Check-in quán cà phê view đẹp hoặc điểm vui chơi buổi chiều."
-            },
-            {
-                "order": 5,
-                "time": "16:30 - 18:00",
-                "role": "REST",
-                "category": "🛌 Nghỉ Ngơi & Thay Đồ Tối",
-                "allowed_types": ["Accommodation"],
-                "note": "Về nơi cư trú nghỉ ngơi, chuẩn bị cho buổi tối dạo phố."
-            },
-            {
-                "order": 6,
-                "time": "18:30 - 21:30",
-                "role": "DINNER",
-                "category": "🌙 Tiệc Lẩu / Nướng & Khám Phá Đêm",
-                "allowed_types": ["Restaurant"],
-                "note": "Lẩu/nướng hoặc ẩm thực đêm sôi động cùng nhóm bạn."
-            }
+            {"order": 1, "time": "07:30 - 08:30", "role": "BREAKFAST", "category": "🍳 Bữa Sáng Nạp Năng Lượng", "allowed_types": ["Restaurant"], "note": "Ăn sáng cùng nhóm tại quán đặc sản nổi tiếng."},
+            {"order": 2, "time": "08:45 - 11:30", "role": "MORNING_VISIT", "category": "🏞️ Khám Phá & Check-in Nhóm", "allowed_types": ["Attraction"], "note": "Điểm tham quan & chụp ảnh tập thể đẹp nhất trong cụm."},
+            {"order": 3, "time": "11:30 - 13:30", "role": "LUNCH", "category": "🍲 Bữa Trưa Đặc Sản Địa Phương", "allowed_types": ["Restaurant"], "note": "Thưởng thức các món đặc sản chia sẻ theo nhóm."},
+            {"order": 4, "time": "13:45 - 16:30", "role": "AFTERNOON_SPOT", "category": "☕ Cà Phê Sống Ảo / Điểm Trải Nghiệm", "allowed_types": ["Café", "Cafe", "Attraction"], "note": "Check-in quán cà phê view đẹp hoặc điểm vui chơi buổi chiều."},
+            {"order": 5, "time": "16:30 - 18:00", "role": "REST", "category": "🛌 Nghỉ Ngơi & Thay Đồ Tối", "allowed_types": ["Accommodation"], "note": "Về nơi cư trú nghỉ ngơi, chuẩn bị cho buổi tối dạo phố."},
+            {"order": 6, "time": "18:30 - 21:30", "role": "DINNER", "category": "🌙 Tiệc Lẩu / Nướng & Khám Phá Đêm", "allowed_types": ["Restaurant"], "note": "Lẩu/nướng hoặc ẩm thực đêm sôi động cùng nhóm bạn."}
         ]
     }
 }
 
-# Bộ nhớ đệm đọc tệp JSON kèm kiểm tra thời gian chỉnh sửa (mtime)
 _JSON_CACHE: Dict[str, Tuple[float, Any]] = {}
 
 
@@ -304,7 +132,6 @@ def load_pricing_rules() -> Dict[str, Any]:
 
 
 def load_audience_templates() -> Dict[str, Dict[str, Any]]:
-    """Kết hợp khung mẫu từ tour_templates.json với cấu hình slot chuẩn."""
     templates = {k: {**v, "slots": [dict(s) for s in v["slots"]]} for k, v in DEFAULT_AUDIENCE_TEMPLATES.items()}
     raw = _read_json_cached(DATA_DIR / "tour_templates.json", {})
     if not isinstance(raw, dict):
@@ -364,91 +191,177 @@ def load_audience_templates() -> Dict[str, Dict[str, Any]]:
     return templates
 
 
-def load_transport_catalog() -> Dict[str, List[Dict[str, Any]]]:
-    """Đọc dữ liệu vé xe khách / xe dịch vụ thực tế từ transport_tickets.json."""
-    tickets = _read_json_cached(DATA_DIR / "transport_tickets.json", [])
-    catalog: Dict[str, List[Dict[str, Any]]] = {
-        "Đà Lạt": [],
-        "Nha Trang": [],
-        "INTERCITY": [],
+def _build_transport_item(
+    raw: Dict[str, Any],
+    leg_key: str,
+    route_display: str,
+    is_round_trip: bool,
+    party_size: int
+) -> Dict[str, Any]:
+    one_way = float(raw.get("price_per_person") or 0)
+    unit_price = (one_way * 2) if is_round_trip else one_way
+    total_group_price = unit_price * party_size
+    operator = raw.get("operator") or "Nhà xe du lịch"
+    v_type = raw.get("vehicle_type") or "Xe khách / Limousine"
+    amenities = raw.get("amenities") or []
+    dep_slots = raw.get("departure_slots") or []
+    way_label = "Khứ hồi 2 chiều (TP.HCM ⇄ Điểm đến)" if is_round_trip else "Vé 1 chiều"
+
+    vibes = ["Chill"]
+    if one_way <= 300_000:
+        vibes.append("Budget_Friendly")
+    if "limousine" in v_type.lower() or "vip" in v_type.lower():
+        vibes.extend(["Romantic", "Relaxation"])
+    if "riêng" in v_type.lower() or "hợp đồng" in v_type.lower():
+        vibes.extend(["Luxury", "Cozy", "Relaxation"])
+
+    audiences = ["SOLO", "COUPLE", "FRIENDS", "FAMILY"]
+    if "riêng" in v_type.lower():
+        audiences = ["FAMILY", "FRIENDS", "COUPLE"]
+
+    item_id = f"{leg_key}:{raw.get('id')}"
+    return {
+        "stt": item_id,
+        "id": item_id,
+        "raw_id": raw.get("id"),
+        "leg_key": leg_key,
+        "name": f"{operator} · {v_type}",
+        "operator": operator,
+        "mode": v_type,
+        "type": "Transport",
+        "route_display": route_display,
+        "is_round_trip": is_round_trip,
+        "one_way_price": one_way,
+        "avg_price": unit_price,
+        "total_group_price": total_group_price,
+        "price_note": (
+            f"{unit_price:,.0f}đ/người ({way_label}) · "
+            f"Cả đoàn {party_size} người: {total_group_price:,.0f}đ"
+        ),
+        "duration_hours": raw.get("duration_hours", 6.0),
+        "departure_slots": dep_slots,
+        "amenities": amenities,
+        "rating": 4.9 if "limousine" in v_type.lower() else (4.8 if "riêng" in v_type.lower() else 4.6),
+        "new_address": f"Tuyến: {route_display} (~{raw.get('duration_hours', 6)}h)",
+        "vibes": list(dict.fromkeys(vibes)),
+        "suitable_audiences": audiences,
+        "open_time": "00:00",
+        "close_time": "23:59",
+        "weather_suitability": "Both",
+        "services": [
+            {
+                "id": f"{item_id}-srv-1",
+                "name": f"{route_display} ({way_label})",
+                "price_vnd": int(unit_price),
+                "type": "TICKET",
+                "type_label": "Vé xe / khách",
+                "included_in_estimate": True,
+                "note": f"Giờ chạy: {', '.join(dep_slots[:4])}" if dep_slots else "Linh hoạt giờ chạy",
+            }
+        ],
     }
 
-    if isinstance(tickets, list):
-        for idx, t in enumerate(tickets, 1):
-            if not isinstance(t, dict):
-                continue
-            r_key = str(t.get("route_key") or "").lower().strip()
-            unit_price = float(t.get("price_per_person") or 0)
-            operator = t.get("operator") or "Nhà xe du lịch"
-            v_type = t.get("vehicle_type") or "Xe khách / Limousine"
-            amenities = t.get("amenities") or []
-            dep_slots = t.get("departure_slots") or []
 
-            is_intercity = r_key == "dalat_nhatrang"
-            # Tuyến TP.HCM -> Đà Lạt / Nha Trang tính khứ hồi (2 chiều), tuyến liên tỉnh Đà Lạt <-> Nha Trang tính 1 chiều nối tuyến
-            effective_price = unit_price if is_intercity else (unit_price * 2)
-            trip_way_label = "1 chiều nối tuyến" if is_intercity else "Khứ hồi 2 chiều"
+def get_transport_legs_for_trip(destination: str, party_size: int = 1) -> List[Dict[str, Any]]:
+    """Tạo danh sách các chặng vé xe xuất phát từ TP.HCM:
+    - Chuyến 1 điểm đến: 1 chặng khứ hồi 2 chiều (TP.HCM ⇄ Đà Lạt hoặc TP.HCM ⇄ Nha Trang).
+    - Chuyến kết hợp 2 điểm đến: 3 chặng 1 chiều (TP.HCM → Đà Lạt, Đà Lạt → Nha Trang, Nha Trang → TP.HCM).
+    """
+    tickets = _read_json_cached(DATA_DIR / "transport_tickets.json", [])
+    if not isinstance(tickets, list):
+        tickets = []
 
-            vibes = ["Chill"]
-            if unit_price <= 300_000:
-                vibes.append("Budget_Friendly")
-            if "limousine" in v_type.lower() or "vip" in v_type.lower():
-                vibes.extend(["Romantic", "Relaxation"])
-            if "riêng" in v_type.lower() or "hợp đồng" in v_type.lower():
-                vibes.extend(["Luxury", "Cozy", "Relaxation"])
+    by_route: Dict[str, List[Dict[str, Any]]] = {"dalat": [], "nhatrang": [], "dalat_nhatrang": []}
+    for t in tickets:
+        if isinstance(t, dict):
+            rk = str(t.get("route_key") or "").lower().strip()
+            if rk in by_route:
+                by_route[rk].append(t)
 
-            audiences = ["SOLO", "COUPLE", "FRIENDS", "FAMILY"]
-            if "riêng" in v_type.lower():
-                audiences = ["FAMILY", "FRIENDS", "COUPLE"]
+    is_two_city = ("Đà Lạt" in destination and "Nha Trang" in destination)
+    legs: List[Dict[str, Any]] = []
 
-            entry = {
-                "stt": t.get("id") or f"TR-{idx}",
-                "id": t.get("id") or f"TR-{idx}",
-                "name": f"{operator} · {v_type}",
-                "operator": operator,
-                "mode": v_type,
-                "type": "Transport",
-                "from_city": t.get("from_city", ""),
-                "to_city": t.get("to_city", ""),
-                "avg_price": effective_price,
-                "one_way_price": unit_price,
-                "price_note": f"{effective_price:,.0f} VNĐ / khách ({trip_way_label} · {unit_price:,.0f}đ/lượt)",
-                "duration_hours": t.get("duration_hours", 6.0),
-                "departure_slots": dep_slots,
-                "amenities": amenities,
-                "rating": 4.9 if "limousine" in v_type.lower() else (4.8 if "riêng" in v_type.lower() else 4.6),
-                "area": "Intercity Route" if is_intercity else ("Coastal Center" if r_key == "nhatrang" else "City Center"),
-                "new_address": f"{t.get('from_city', '')} → {t.get('to_city', '')} (~{t.get('duration_hours', 6)}h)",
-                "vibes": list(dict.fromkeys(vibes)),
-                "suitable_audiences": audiences,
-                "open_time": "00:00",
-                "close_time": "23:59",
-                "weather_suitability": "Both",
-                "services": [
-                    {
-                        "id": f"{t.get('id')}-srv-1",
-                        "name": f"Vé {v_type} ({trip_way_label})",
-                        "price_vnd": int(effective_price),
-                        "type": "TICKET",
-                        "type_label": "Vé di chuyển",
-                        "included_in_estimate": True,
-                        "note": f"Giờ khởi hành: {', '.join(dep_slots[:4])}" if dep_slots else "Linh hoạt giờ chạy",
-                    }
-                ],
-            }
+    if is_two_city:
+        legs.append({
+            "leg_key": "leg_1_hcm_dalat",
+            "leg_index": 1,
+            "title": "Chặng 1 (Khởi hành): TP.HCM → Đà Lạt (1 chiều)",
+            "route_display": "TP.HCM → Đà Lạt",
+            "is_round_trip": False,
+            "candidates": [
+                _build_transport_item(t, "leg_1_hcm_dalat", "TP.HCM → Đà Lạt", False, party_size)
+                for t in by_route["dalat"]
+            ],
+        })
+        legs.append({
+            "leg_key": "leg_2_dalat_nhatrang",
+            "leg_index": 2,
+            "title": "Chặng 2 (Nối tuyến): Đà Lạt → Nha Trang (1 chiều)",
+            "route_display": "Đà Lạt → Nha Trang",
+            "is_round_trip": False,
+            "candidates": [
+                _build_transport_item(t, "leg_2_dalat_nhatrang", "Đà Lạt → Nha Trang", False, party_size)
+                for t in by_route["dalat_nhatrang"]
+            ],
+        })
+        legs.append({
+            "leg_key": "leg_3_nhatrang_hcm",
+            "leg_index": 3,
+            "title": "Chặng 3 (Chiều về): Nha Trang → TP.HCM (1 chiều)",
+            "route_display": "Nha Trang → TP.HCM",
+            "is_round_trip": False,
+            "candidates": [
+                _build_transport_item(t, "leg_3_nhatrang_hcm", "Nha Trang → TP.HCM", False, party_size)
+                for t in by_route["nhatrang"]
+            ],
+        })
+    elif "Nha Trang" in destination:
+        legs.append({
+            "leg_key": "roundtrip_hcm_nhatrang",
+            "leg_index": 1,
+            "title": "Vé xe Khứ hồi 2 chiều: TP.HCM ⇄ Nha Trang",
+            "route_display": "TP.HCM ⇄ Nha Trang (Khứ hồi 2 chiều)",
+            "is_round_trip": True,
+            "candidates": [
+                _build_transport_item(t, "roundtrip_hcm_nhatrang", "TP.HCM ⇄ Nha Trang", True, party_size)
+                for t in by_route["nhatrang"]
+            ],
+        })
+    else:
+        legs.append({
+            "leg_key": "roundtrip_hcm_dalat",
+            "leg_index": 1,
+            "title": "Vé xe Khứ hồi 2 chiều: TP.HCM ⇄ Đà Lạt",
+            "route_display": "TP.HCM ⇄ Đà Lạt (Khứ hồi 2 chiều)",
+            "is_round_trip": True,
+            "candidates": [
+                _build_transport_item(t, "roundtrip_hcm_dalat", "TP.HCM ⇄ Đà Lạt", True, party_size)
+                for t in by_route["dalat"]
+            ],
+        })
 
-            if is_intercity:
-                catalog["INTERCITY"].append(entry)
-            elif r_key == "nhatrang":
-                catalog["Nha Trang"].append(entry)
-            else:
-                catalog["Đà Lạt"].append(entry)
-
-    return catalog
+    return legs
 
 
-TRANSPORT_CATALOG = load_transport_catalog()
-AUDIENCE_TEMPLATES = load_audience_templates()
+def get_minimum_transport_cost(destination: str, days: int, party_size: int) -> Tuple[float, float, float]:
+    """Tính chi phí di chuyển tối thiểu dựa trên giá vé xe thực tế thấp nhất trong transport_tickets.json."""
+    rules = load_pricing_rules()
+    floor = rules["floor_rates_vnd"]
+    local_rate = float(floor["local_transit_per_person_per_day"])
+    local_total = local_rate * party_size * days
+
+    legs = get_transport_legs_for_trip(destination, party_size)
+    min_ticket_total = 0.0
+    for leg in legs:
+        cands = leg.get("candidates") or []
+        if cands:
+            min_leg_group = min(float(c.get("total_group_price") or 0) for c in cands)
+            min_ticket_total += min_leg_group
+        else:
+            fallback_one_way = float(floor["intercity_transit_per_person"])
+            min_ticket_total += (fallback_one_way if not leg["is_round_trip"] else fallback_one_way * 2) * party_size
+
+    return min_ticket_total + local_total, min_ticket_total, local_total
 
 
 def _parse_hhmm_to_minutes(time_str: Optional[str], default_mins: int) -> int:
@@ -464,7 +377,6 @@ def _parse_hhmm_to_minutes(time_str: Optional[str], default_mins: int) -> int:
 
 
 def is_place_open_during_slot(place: Dict[str, Any], slot_time_range: str) -> bool:
-    """Kiểm tra ràng buộc thời gian mở cửa khớp với khung giờ hoạt động."""
     open_m = _parse_hhmm_to_minutes(place.get("open_time"), 0)
     close_m = _parse_hhmm_to_minutes(place.get("close_time"), 23 * 60 + 59)
     if close_m <= open_m:
@@ -481,7 +393,6 @@ def is_place_open_during_slot(place: Dict[str, Any], slot_time_range: str) -> bo
 
 
 def is_suitable_for_meal_role(place: Dict[str, Any], role: str) -> bool:
-    """Lọc nghiêm ngặt vai trò bữa ăn (khớp chuẩn meal_roles trong places_dalat.json & places_nhatrang.json)."""
     p_type = str(place.get("type") or "").strip()
     orig_type = str(place.get("original_type") or "").lower()
     name_low = str(place.get("name") or "").lower()
@@ -503,10 +414,7 @@ def is_suitable_for_meal_role(place: Dict[str, Any], role: str) -> bool:
         if p_type != "Restaurant":
             return False
         if meal_roles:
-            return any(
-                r in ("lunch", "lunch_dinner", "trưa", "bữa trưa", "all_day", "main")
-                for r in meal_roles
-            )
+            return any(r in ("lunch", "lunch_dinner", "trưa", "bữa trưa", "all_day", "main") for r in meal_roles)
         breakfast_only_kw = ("bánh căn", "bánh mì xíu mại", "phở sáng", "xôi sáng")
         if any(k in name_low for k in breakfast_only_kw) and "cơm" not in name_low:
             return False
@@ -516,10 +424,7 @@ def is_suitable_for_meal_role(place: Dict[str, Any], role: str) -> bool:
         if p_type != "Restaurant":
             return False
         if meal_roles:
-            return any(
-                r in ("dinner", "lunch_dinner", "tối", "bữa tối", "night_food_stroll", "all_day", "main")
-                for r in meal_roles
-            )
+            return any(r in ("dinner", "lunch_dinner", "tối", "bữa tối", "night_food_stroll", "all_day", "main") for r in meal_roles)
         breakfast_only_kw = ("bánh mì xíu mại", "xôi sáng")
         if any(k in name_low for k in breakfast_only_kw):
             return False
@@ -599,7 +504,6 @@ def _infer_area_from_address(address: str, city: str) -> str:
 
 
 def load_places_for_city(city_name: str) -> List[Dict[str, Any]]:
-    """Đọc tệp dữ liệu POI thực tế từ places_dalat.json hoặc places_nhatrang.json."""
     is_nt = ("Nha Trang" in city_name or "nhatrang" in city_name.lower())
     canonical_city = "Nha Trang" if is_nt else "Đà Lạt"
     primary_file = DATA_DIR / ("places_nhatrang.json" if is_nt else "places_dalat.json")
@@ -629,7 +533,7 @@ def load_places_for_city(city_name: str) -> List[Dict[str, Any]]:
         price_note = raw.get("price_note") or ""
         price_label = raw.get("price_label") or get_default_price_label(poi_type, cost)
 
-        place_obj = {
+        matched.append({
             **raw,
             "stt": stt,
             "id": poi_id,
@@ -645,8 +549,7 @@ def load_places_for_city(city_name: str) -> List[Dict[str, Any]]:
             "close_time": raw.get("close_time") or "22:00",
             "avg_duration_minutes": raw.get("avg_duration_minutes") or 90,
             "weather_suitability": raw.get("weather_suitability") or "Both",
-        }
-        matched.append(place_obj)
+        })
 
     return matched
 
@@ -681,7 +584,6 @@ def validate_basic_trip_inputs(
     budget_vnd: Optional[float],
     days: Optional[int] = None
 ) -> Tuple[bool, Optional[str], int]:
-    """Step 2: Kiểm tra tính hợp lệ dữ liệu đầu vào."""
     if not destination or not str(destination).strip():
         return False, "Vui lòng chọn điểm đến hợp lệ.", 0
     if party_size is None or party_size <= 0:
@@ -710,17 +612,13 @@ def validate_basic_trip_inputs(
     return True, None, fallback_days
 
 
-def validate_trip_dates(start_date_str: Optional[str], end_date_str: Optional[str]) -> Tuple[bool, Optional[str], int]:
-    return validate_basic_trip_inputs("Đà Lạt", start_date_str, end_date_str, 1, 1_000_000, 3)
-
-
 def check_budget_feasibility(
     destination: str,
     days: int,
     party_size: int,
     budget_vnd: float
 ) -> Tuple[bool, float, Dict[str, float], Optional[str]]:
-    """Step 3: Kiểm tra sàn chi phí tối thiểu dựa trên pricing_rules.json."""
+    """Tính chi phí sàn tối thiểu có cộng giá vé xe thực tế thấp nhất từ TP.HCM trong hệ thống."""
     rules = load_pricing_rules()
     floor = rules["floor_rates_vnd"]
 
@@ -731,12 +629,7 @@ def check_budget_feasibility(
     room_est = rooms_needed * max(1, days - 1) * room_floor_rate
     meal_est = party_size * days * float(floor["meal_per_person_per_day"])
 
-    local_rate = float(floor["local_transit_per_person_per_day"])
-    intercity_rate = float(floor["intercity_transit_per_person"])
-    if is_two_city:
-        transit_est = (party_size * intercity_rate) + (party_size * days * local_rate)
-    else:
-        transit_est = party_size * days * local_rate
+    transit_est, min_ticket_est, local_transit_est = get_minimum_transport_cost(destination, days, party_size)
 
     ticket_est = party_size * days * float(floor["ticket_per_person_per_day"])
     contingency_est = party_size * float(floor["contingency_per_person"])
@@ -746,6 +639,8 @@ def check_budget_feasibility(
         "room_est": room_est,
         "meal_est": meal_est,
         "transit_est": transit_est,
+        "min_ticket_est": min_ticket_est,
+        "local_transit_est": local_transit_est,
         "ticket_est": ticket_est,
         "contingency_est": contingency_est,
         "min_hotel": room_est,
@@ -757,12 +652,14 @@ def check_budget_feasibility(
     }
 
     if budget_vnd < minimum_floor_budget:
+        legs_note = "3 chặng 1 chiều (TP.HCM → Đà Lạt → Nha Trang → TP.HCM)" if is_two_city else "vé khứ hồi 2 chiều từ TP.HCM"
         msg = (
             f"Ngân sách {budget_vnd:,.0f} VNĐ thấp hơn chi phí tối thiểu ước tính ({minimum_floor_budget:,.0f} VNĐ) "
-            f"cho đoàn {party_size} người đi {days} ngày tại {destination}. "
-            f"Chi tiết mức sàn: Lưu trú {room_est:,.0f}đ ({rooms_needed} phòng x {max(1, days - 1)} đêm), "
-            f"Ăn uống {meal_est:,.0f}đ, Di chuyển {transit_est:,.0f}đ, Tham quan {ticket_est:,.0f}đ, Dự phòng {contingency_est:,.0f}đ. "
-            f"Hệ thống đề xuất nâng ngân sách tối thiểu lên {minimum_floor_budget:,.0f} VNĐ."
+            f"cho đoàn {party_size} người đi {days} ngày ({destination}). "
+            f"Chi tiết sàn tối thiểu: Lưu trú {room_est:,.0f}đ ({rooms_needed} phòng × {max(1, days - 1)} đêm), "
+            f"Vé xe thấp nhất ({legs_note}) {min_ticket_est:,.0f}đ + nội thành {local_transit_est:,.0f}đ, "
+            f"Ăn uống {meal_est:,.0f}đ, Tham quan {ticket_est:,.0f}đ, Dự phòng {contingency_est:,.0f}đ. "
+            f"Vui lòng nâng ngân sách tối thiểu lên {minimum_floor_budget:,.0f} VNĐ."
         )
         return False, minimum_floor_budget, breakdown, msg
 
@@ -776,7 +673,6 @@ def compute_budget_ceilings(
     budget_vnd: float,
     min_breakdown: Dict[str, float]
 ) -> Dict[str, float]:
-    """Tính mức trần (Hard Ceiling) cho 5 nhóm chi phí khớp chuẩn tỷ lệ trong pricing_rules.json."""
     rules = load_pricing_rules()
     ratios = rules["budget_ratios"]
 
@@ -785,8 +681,9 @@ def compute_budget_ceilings(
 
     room_ceiling_total = max(min_breakdown["room_est"], budget_vnd * float(ratios["accommodation_max_ratio"]))
     transit_ceiling_total = max(min_breakdown["transit_est"], budget_vnd * float(ratios["transit_target_ratio"]))
+    ticket_ceiling_total = max(min_breakdown["min_ticket_est"], transit_ceiling_total - min_breakdown["local_transit_est"])
     meal_ceiling_total = max(min_breakdown["meal_est"], budget_vnd * float(ratios["dining_target_ratio"]))
-    ticket_ceiling_total = max(min_breakdown["ticket_est"], budget_vnd * float(ratios["sightseeing_target_ratio"]))
+    sightseeing_ceiling_total = max(min_breakdown["ticket_est"], budget_vnd * float(ratios["sightseeing_target_ratio"]))
     contingency_floor = max(min_breakdown["contingency_est"], budget_vnd * float(ratios["contingency_min_ratio"]))
 
     return {
@@ -795,11 +692,12 @@ def compute_budget_ceilings(
         "room_ceiling_total": room_ceiling_total,
         "room_ceiling_per_night": room_ceiling_total / (nights * rooms_needed),
         "transit_ceiling_total": transit_ceiling_total,
-        "transit_ceiling_per_person": transit_ceiling_total / party_size,
+        "intercity_ticket_ceiling_total": ticket_ceiling_total,
+        "intercity_ticket_ceiling_per_person": ticket_ceiling_total / party_size,
         "meal_ceiling_total": meal_ceiling_total,
         "meal_ceiling_per_person_day": meal_ceiling_total / (party_size * days),
-        "ticket_ceiling_total": ticket_ceiling_total,
-        "ticket_ceiling_per_person_day": ticket_ceiling_total / (party_size * days),
+        "ticket_ceiling_total": sightseeing_ceiling_total,
+        "ticket_ceiling_per_person_day": sightseeing_ceiling_total / (party_size * days),
         "contingency_floor": contingency_floor,
     }
 
@@ -842,8 +740,9 @@ def generate_optimized_itinerary(
     excluded_stay_ids: Optional[List[str]] = None,
     selected_stays_by_city: Optional[Dict[str, str]] = None,
     selected_transport_id: Optional[str] = None,
+    selected_transports_by_leg: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
-    """Tạo lịch trình tối ưu hoàn chỉnh kèm danh sách ứng viên xếp hạng theo từng khung giờ."""
+    """Tạo lịch trình tối ưu hoàn chỉnh kèm theo dõi ngân sách nghiêm ngặt."""
 
     valid_basic, basic_err, calc_days = validate_basic_trip_inputs(
         destination, start_date_str, end_date_str, party_size, budget_vnd, days
@@ -864,7 +763,6 @@ def generate_optimized_itinerary(
         }
 
     templates = load_audience_templates()
-    transport_catalog = load_transport_catalog()
     ceilings = compute_budget_ceilings(destination, days, party_size, budget_vnd, min_breakdown)
     rooms_needed = int(ceilings["rooms_needed"])
 
@@ -899,47 +797,56 @@ def generate_optimized_itinerary(
     excluded_stays = set(excluded_stay_ids or [])
     locked_stays = dict(selected_stays_by_city or {})
     used_poi_ids = set(excluded_stays)
-
-    # Đặt trước toàn bộ địa điểm đã được khóa ở các ngày/khung giờ để tránh ngày trước chọn trùng ngày sau
     pre_locked_ids = {
         v for v in (locked_places or {}).values()
         if v and v != "__SKIPPED__"
     }
 
-    # 1. Chọn Nơi cư trú (Mỗi tỉnh/thành cố định 1 nơi cư trú duy nhất trong tầm trần chi phí)
+    # 1. NƠI CƯ TRÚ: Chỉ gợi ý những nơi cư trú nằm trong tầm trần ngân sách (theo công thức %)
     def rank_stays_for_city(city_name: str, pool: List[Dict[str, Any]]) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
         stays = [p for p in pool if p.get("type") == "Accommodation"]
         max_nightly = ceilings["room_ceiling_per_night"]
 
-        scored_stays = []
+        all_scored = []
         for s in stays:
             s_id = s.get("id") or f"{city_name}:{s.get('stt')}"
             if s_id in excluded_stays:
                 continue
-            price = float(s.get("avg_price") or 0)
-            within_ceiling = price <= max_nightly
+            price_per_room_night = float(s.get("avg_price") or 0)
+            within_ceiling = price_per_room_night <= max_nightly
             jaccard = compute_jaccard_similarity(global_vibes, s.get("vibes", []))
             aud_bonus = 0.35 if audience_code in [a.upper() for a in s.get("suitable_audiences", [])] else 0.0
             rating_score = (float(s.get("rating") or 4.0) / 5.0) * 0.4
-            budget_bonus = 0.4 if within_ceiling else -1.5
-            score = (jaccard * 1.5) + aud_bonus + rating_score + budget_bonus
-            scored_stays.append({**s, "id": s_id, "score": round(score, 3), "within_budget": within_ceiling})
+            score = (jaccard * 1.5) + aud_bonus + rating_score
+            all_scored.append({
+                **s,
+                "id": s_id,
+                "score": round(score, 3),
+                "within_budget": within_ceiling,
+                "rooms_needed": rooms_needed,
+                "group_nightly_cost": price_per_room_night * rooms_needed,
+                "price_note": f"{price_per_room_night:,.0f}đ/phòng/đêm × {rooms_needed} phòng = {price_per_room_night * rooms_needed:,.0f}đ/đêm ({party_size} khách)",
+            })
 
-        scored_stays.sort(key=lambda x: (x["within_budget"], x["score"]), reverse=True)
-        in_budget_stays = [s for s in scored_stays if s["within_budget"]]
-        candidate_list = in_budget_stays if in_budget_stays else scored_stays
+        all_scored.sort(key=lambda x: x["score"], reverse=True)
+        in_budget_stays = [s for s in all_scored if s["within_budget"]]
+        if not in_budget_stays and all_scored:
+            cheapest_stay = min(all_scored, key=lambda x: float(x.get("avg_price") or 0))
+            in_budget_stays = [cheapest_stay]
 
         locked_id = locked_stays.get(city_name)
-        chosen = next((s for s in scored_stays if s["id"] == locked_id), None) if locked_id else None
-        if not chosen and candidate_list:
-            chosen = candidate_list[0]
+        chosen = next((s for s in in_budget_stays if s["id"] == locked_id), None) if locked_id else None
+        if not chosen and in_budget_stays:
+            chosen = in_budget_stays[0]
         if not chosen:
             chosen = {
                 "stt": 999,
                 "id": f"{city_name}:999",
-                "name": f"Khách Sạn Trung Tâm {city_name}",
+                "name": f"Khách Sạn Tiêu Chuẩn {city_name}",
                 "type": "Accommodation",
-                "avg_price": min(350_000, max_nightly),
+                "avg_price": min(250_000, max_nightly),
+                "rooms_needed": rooms_needed,
+                "group_nightly_cost": min(250_000, max_nightly) * rooms_needed,
                 "rating": 4.4,
                 "lat": 11.94 if "Đà Lạt" in city_name else 12.24,
                 "lng": 108.44 if "Đà Lạt" in city_name else 109.19,
@@ -949,7 +856,7 @@ def generate_optimized_itinerary(
             }
 
         used_poi_ids.add(chosen["id"])
-        return chosen, candidate_list
+        return chosen, in_budget_stays
 
     stay_by_city: Dict[str, Dict[str, Any]] = {}
     stay_options_by_city: Dict[str, List[Dict[str, Any]]] = {}
@@ -959,50 +866,99 @@ def generate_optimized_itinerary(
             stay_by_city[c_name] = chosen_stay
             stay_options_by_city[c_name] = stay_cands
 
-    # 2. Chọn Phương thức di chuyển (Đọc từ transport_tickets.json trong tầm trần ngân sách)
-    base_city = "Nha Trang" if ("Nha Trang" in destination and not is_two_city) else "Đà Lạt"
-    raw_trans_pool = list(transport_catalog.get(base_city, []))
-    if is_two_city:
-        raw_trans_pool.extend(transport_catalog.get("INTERCITY", []))
+    # 2. VÉ XE TỪ TP.HCM:
+    raw_legs = get_transport_legs_for_trip(destination, party_size)
+    leg_budget_cap_total = ceilings["intercity_ticket_ceiling_total"]
+    total_min_ticket = max(1.0, min_breakdown["min_ticket_est"])
 
-    max_trans_pp = ceilings["transit_ceiling_per_person"]
-    ranked_transports = []
-    for tr in raw_trans_pool:
-        tr_price = float(tr.get("avg_price") or 0)
-        within_tr = tr_price <= max_trans_pp
-        jaccard = compute_jaccard_similarity(global_vibes, tr.get("vibes", []))
-        aud_bonus = 0.4 if audience_code in tr.get("suitable_audiences", []) else 0.0
-        score = (jaccard * 1.2) + aud_bonus + (float(tr.get("rating") or 4.5) / 5.0) * 0.3 + (0.6 if within_tr else -2.0)
-        ranked_transports.append({**tr, "score": round(score, 3), "within_budget": within_tr})
+    chosen_transports_by_leg: Dict[str, Dict[str, Any]] = {}
+    transport_legs_output: List[Dict[str, Any]] = []
+    legacy_selected_map = dict(selected_transports_by_leg or {})
+    if selected_transport_id and not legacy_selected_map and raw_legs:
+        legacy_selected_map[raw_legs[0]["leg_key"]] = selected_transport_id
 
-    ranked_transports.sort(key=lambda x: (x["within_budget"], x["score"]), reverse=True)
-    in_budget_transports = [t for t in ranked_transports if t["within_budget"]]
-    transport_options = in_budget_transports if in_budget_transports else ranked_transports
+    for leg in raw_legs:
+        l_key = leg["leg_key"]
+        raw_cands = leg["candidates"]
+        min_this_leg = min((float(c["total_group_price"]) for c in raw_cands), default=0.0)
+        leg_share_ratio = (min_this_leg / total_min_ticket) if len(raw_legs) > 1 else 1.0
+        leg_ceiling_group = max(min_this_leg, leg_budget_cap_total * leg_share_ratio)
 
-    chosen_transport = None
-    if selected_transport_id == "__SKIPPED__":
-        chosen_transport = None
-    elif selected_transport_id:
-        chosen_transport = next((t for t in ranked_transports if t["id"] == selected_transport_id), None)
-    elif transport_options:
-        chosen_transport = transport_options[0]
+        scored_cands = []
+        for tr in raw_cands:
+            tr_group_cost = float(tr.get("total_group_price") or 0)
+            within_tr = tr_group_cost <= leg_ceiling_group
+            jaccard = compute_jaccard_similarity(global_vibes, tr.get("vibes", []))
+            aud_bonus = 0.4 if audience_code in tr.get("suitable_audiences", []) else 0.0
+            score = (jaccard * 1.2) + aud_bonus + (float(tr.get("rating") or 4.5) / 5.0) * 0.3
+            scored_cands.append({
+                **tr,
+                "score": round(score, 3),
+                "within_budget": within_tr,
+            })
+
+        scored_cands.sort(key=lambda x: x["score"], reverse=True)
+        in_budget_cands = [t for t in scored_cands if t["within_budget"]]
+        if not in_budget_cands and scored_cands:
+            cheapest_tr = min(scored_cands, key=lambda x: float(x.get("total_group_price") or 0))
+            in_budget_cands = [cheapest_tr]
+
+        picked_id = legacy_selected_map.get(l_key)
+        chosen_tr = next((t for t in in_budget_cands if t["id"] == picked_id), None) if picked_id else None
+        if not chosen_tr and in_budget_cands:
+            chosen_tr = in_budget_cands[0]
+
+        if chosen_tr:
+            chosen_transports_by_leg[l_key] = chosen_tr
+
+        transport_legs_output.append({
+            "leg_key": l_key,
+            "leg_index": leg["leg_index"],
+            "title": leg["title"],
+            "route_display": leg["route_display"],
+            "is_round_trip": leg["is_round_trip"],
+            "selected": chosen_tr,
+            "options": in_budget_cands,
+        })
 
     actual_hotel_cost = sum(
         float(stay_by_city[c_name].get("avg_price") or 0) * rooms_needed
         for d_num, c_name, _ in day_city_map
         if d_num < days
     )
-    local_transit_cost = 50_000 * party_size * days
-    intercity_or_ticket_cost = float(chosen_transport.get("avg_price") or 0) * party_size if chosen_transport else 0.0
-    total_transport_cost = local_transit_cost + intercity_or_ticket_cost
+    local_transit_cost = min_breakdown["local_transit_est"]
+    intercity_ticket_cost = sum(
+        float(tr.get("total_group_price") or 0) for tr in chosen_transports_by_leg.values()
+    )
+    total_transport_cost = local_transit_cost + intercity_ticket_cost
 
-    # 3. Lập lịch chi tiết từng ngày theo khung mẫu đối tượng & ràng buộc thời gian / bữa ăn / cụm địa lý
+    # 3. LỊCH TRÌNH CHI TIẾT TỪNG NGÀY (Quỹ trừ lùi động + Chống trùng tuyệt đối)
     daily_itinerary = []
     total_dining_cost = 0.0
     total_activities_cost = 0.0
     total_travel_distance_km = 0.0
     distance_without_clustering_km = 0.0
     shortage_warnings: List[str] = []
+
+    non_fixed_budget = max(
+        0.0,
+        budget_vnd - actual_hotel_cost - total_transport_cost - ceilings["contingency_floor"]
+    )
+    remaining_dining_pool = min(ceilings["meal_ceiling_total"], non_fixed_budget * 0.65)
+    remaining_activity_pool = min(ceilings["ticket_ceiling_total"], non_fixed_budget * 0.35)
+
+    total_dining_slots = sum(
+        1 for _, _, _ in day_city_map
+        for s in audience_template["slots"]
+        if s["role"] in ("BREAKFAST", "LUNCH", "DINNER", "AFTERNOON_CAFE")
+    )
+    total_activity_slots = sum(
+        1 for _, _, _ in day_city_map
+        for s in audience_template["slots"]
+        if s["role"] not in ("REST", "BREAKFAST", "LUNCH", "DINNER", "AFTERNOON_CAFE")
+    )
+    rem_dining_slots = max(1, total_dining_slots)
+    rem_activity_slots = max(1, total_activity_slots)
 
     area_name_map = {
         "City Center": "Trung tâm Đà Lạt",
@@ -1061,17 +1017,23 @@ def generate_optimized_itinerary(
                     "cost_vnd": 0,
                     "distance_km": d_h,
                     "jaccard_match": 100,
+                    "is_locked": False,
                     "note": slot_cfg["note"],
                 })
                 prev_coords = (float(selected_hotel.get("lat") or 11.94), float(selected_hotel.get("lng") or 108.44))
                 continue
 
-            max_unit_budget = (
-                ceilings["meal_ceiling_per_person_day"] * 0.65
-                if role in ("BREAKFAST", "LUNCH", "DINNER", "AFTERNOON_CAFE")
-                else ceilings["ticket_ceiling_per_person_day"] * 0.85
-            )
+            is_dining_slot = role in ("BREAKFAST", "LUNCH", "DINNER", "AFTERNOON_CAFE")
+            if is_dining_slot:
+                role_weight = 0.6 if role in ("BREAKFAST", "AFTERNOON_CAFE") else 1.35
+                dynamic_slot_cap = (remaining_dining_pool / max(1, rem_dining_slots)) * role_weight
+                max_unit_budget = max(35_000.0, dynamic_slot_cap / party_size)
+            else:
+                dynamic_slot_cap = remaining_activity_pool / max(1, rem_activity_slots)
+                max_unit_budget = max(0.0, dynamic_slot_cap / party_size)
+
             locked_id = (locked_places or {}).get(lock_key)
+            is_slot_locked = bool(locked_id and locked_id != "__SKIPPED__")
 
             def build_ranked_candidates_for_slot() -> List[Dict[str, Any]]:
                 scored_list = []
@@ -1080,7 +1042,6 @@ def generate_optimized_itinerary(
                     p_id = p.get("id") or f"{c_name}:{p.get('stt')}"
                     if p_id in used_poi_ids:
                         continue
-                    # Không để khung giờ chưa khóa lấy mất địa điểm đã được khóa ở ngày/khung giờ khác
                     if p_id in pre_locked_ids and p_id != locked_id:
                         continue
                     if p.get("type") not in allowed_types:
@@ -1092,13 +1053,15 @@ def generate_optimized_itinerary(
 
                     open_ok = is_place_open_during_slot(p, time_range)
                     unit_price = float(p.get("avg_price") or 0)
+                    slot_group_cost = unit_price * party_size
                     budget_ok = unit_price <= max_unit_budget
+                    high_risk = (unit_price > max_unit_budget * 0.85) and (slot_group_cost > 0)
                     area_ok = (p.get("area") == target_area)
 
                     jaccard = compute_jaccard_similarity(combined_vibes, p.get("vibes", []))
                     area_bonus = 0.65 if area_ok else 0.0
                     open_bonus = 0.60 if open_ok else -0.50
-                    budget_bonus = 0.50 if budget_ok else -0.80
+                    budget_bonus = 0.85 if budget_ok else -2.50
                     aud_bonus = 0.35 if audience_code in [a.upper() for a in p.get("suitable_audiences", [])] else 0.0
                     rating_score = (float(p.get("rating") or 4.0) / 5.0) * 0.35
 
@@ -1124,7 +1087,9 @@ def generate_optimized_itinerary(
                         "score": round(total_score, 3),
                         "jaccard_match": int(jaccard * 100),
                         "distance_from_prev_km": dist_from_prev,
+                        "slot_group_cost": slot_group_cost,
                         "within_budget": budget_ok,
+                        "is_high_budget_risk": high_risk,
                         "open_match": open_ok,
                     })
 
@@ -1139,19 +1104,31 @@ def generate_optimized_itinerary(
                 )
 
             chosen_place = None
-            if locked_id and locked_id != "__SKIPPED__":
+            if is_slot_locked:
                 chosen_place = next((c for c in candidates if c["id"] == locked_id), None)
                 if not chosen_place:
                     for p in city_pool:
                         p_id = p.get("id") or f"{c_name}:{p.get('stt')}"
                         if p_id == locked_id and p_id not in used_poi_ids:
-                            chosen_place = {**p, "id": p_id, "jaccard_match": 85}
+                            unit_p = float(p.get("avg_price") or 0)
+                            chosen_place = {
+                                **p,
+                                "id": p_id,
+                                "jaccard_match": 85,
+                                "slot_group_cost": unit_p * party_size,
+                                "within_budget": unit_p <= max_unit_budget,
+                                "is_high_budget_risk": unit_p > max_unit_budget * 0.85,
+                            }
                             break
 
             if not chosen_place and candidates:
                 chosen_place = candidates[0]
 
             if not chosen_place:
+                if is_dining_slot:
+                    rem_dining_slots = max(1, rem_dining_slots - 1)
+                else:
+                    rem_activity_slots = max(1, rem_activity_slots - 1)
                 continue
 
             used_poi_ids.add(chosen_place["id"])
@@ -1162,8 +1139,12 @@ def generate_optimized_itinerary(
 
             if chosen_place.get("type") in ("Restaurant", "Café", "Cafe"):
                 total_dining_cost += c_step
+                remaining_dining_pool = max(0.0, remaining_dining_pool - c_step)
+                rem_dining_slots = max(1, rem_dining_slots - 1)
             else:
                 total_activities_cost += c_step
+                remaining_activity_pool = max(0.0, remaining_activity_pool - c_step)
+                rem_activity_slots = max(1, rem_activity_slots - 1)
 
             total_travel_distance_km += d_step
             distance_without_clustering_km += d_step * 2.7
@@ -1187,6 +1168,7 @@ def generate_optimized_itinerary(
                 "cost_vnd": c_step,
                 "distance_km": d_step,
                 "jaccard_match": chosen_place.get("jaccard_match", 75),
+                "is_locked": is_slot_locked,
                 "note": f"[Cụm {cluster_name_vi} · Mở cửa {chosen_place.get('open_time', '07:00')}-{chosen_place.get('close_time', '22:00')}] {slot_cfg['note']}{rain_tag}",
             })
 
@@ -1201,40 +1183,122 @@ def generate_optimized_itinerary(
             "activities": day_schedule,
         })
 
+    # 4. Knapsack Repair: Hạ cấp các slot CHƯA KHÓA nếu tổng chi phí vẫn vượt ngân sách
     total_projected_spent = total_transport_cost + actual_hotel_cost + total_dining_cost + total_activities_cost
+    auto_adjusted_count = 0
+
+    while total_projected_spent > budget_vnd:
+        best_swap = None
+        for day_obj in daily_itinerary:
+            for act_obj in day_obj["activities"]:
+                if act_obj.get("role") == "REST" or act_obj.get("is_locked"):
+                    continue
+                curr_place = act_obj["place"]
+                curr_unit = float(curr_place.get("avg_price") or 0)
+                if curr_unit <= 0:
+                    continue
+
+                for cand in act_obj.get("ranked_options", []):
+                    cand_id = cand.get("id")
+                    if cand_id == curr_place.get("id") or cand_id in used_poi_ids:
+                        continue
+                    cand_unit = float(cand.get("avg_price") or 0)
+                    saving = (curr_unit - cand_unit) * party_size
+                    if saving > 0 and (best_swap is None or saving > best_swap[0]):
+                        best_swap = (saving, day_obj, act_obj, cand)
+
+        if not best_swap:
+            break
+
+        saving, day_obj, act_obj, new_place = best_swap
+        old_place = act_obj["place"]
+        used_poi_ids.discard(old_place.get("id"))
+        used_poi_ids.add(new_place.get("id"))
+
+        new_cost = float(new_place.get("avg_price") or 0) * party_size
+        act_obj["place"] = new_place
+        act_obj["cost_vnd"] = new_cost
+        act_obj["jaccard_match"] = new_place.get("jaccard_match", 70)
+
+        if old_place.get("type") in ("Restaurant", "Café", "Cafe"):
+            total_dining_cost -= saving
+        else:
+            total_activities_cost -= saving
+
+        total_projected_spent -= saving
+        auto_adjusted_count += 1
+
+    # 5. Hậu xử lý danh sách đổi thủ công (ranked_options):
+    # - Loại bỏ tuyệt đối mọi điểm đã chọn ở các khung giờ khác (used_poi_ids)
+    # - Đánh dấu phương án gây lố ngân sách (is_over_budget) hoặc nguy cơ vượt ngân sách (is_high_budget_risk)
+    for day_obj in daily_itinerary:
+        for act_obj in day_obj["activities"]:
+            if act_obj.get("role") == "REST":
+                continue
+            current_id = act_obj["place"].get("id")
+            current_slot_cost = float(act_obj.get("cost_vnd") or 0)
+            base_without_this_slot = total_projected_spent - current_slot_cost
+
+            filtered_options = []
+            for cand in act_obj.get("ranked_options", []):
+                c_id = cand.get("id")
+                if c_id != current_id and c_id in used_poi_ids:
+                    continue
+                cand_slot_cost = float(cand.get("avg_price") or 0) * party_size
+                projected_if_picked = base_without_this_slot + cand_slot_cost
+                over_amount = max(0.0, projected_if_picked - budget_vnd)
+                is_over = projected_if_picked > budget_vnd
+                is_risk = (not is_over) and (
+                    projected_if_picked > budget_vnd * 0.92 or not cand.get("within_budget", True)
+                )
+                filtered_options.append({
+                    **cand,
+                    "slot_group_cost": cand_slot_cost,
+                    "projected_total_if_selected": projected_if_picked,
+                    "over_budget_amount": over_amount,
+                    "is_over_budget": is_over,
+                    "is_high_budget_risk": is_risk,
+                })
+            act_obj["ranked_options"] = filtered_options
+
     if total_projected_spent > budget_vnd:
         return {
             "status": "warning",
             "message": (
-                f"Tổng chi phí dự kiến ({total_projected_spent:,.0f} VNĐ) vượt trần ngân sách ({budget_vnd:,.0f} VNĐ). "
-                f"Vui lòng chọn phương án lưu trú/di chuyển tiết kiệm hơn hoặc nâng ngân sách tối thiểu lên {math.ceil(total_projected_spent / 10_000) * 10_000:,.0f} VNĐ."
+                f"Tổng chi phí dự kiến ({total_projected_spent:,.0f} VNĐ) vượt trần ngân sách ({budget_vnd:,.0f} VNĐ) "
+                f"do các địa điểm bạn đã khóa có chi phí cao. Vui lòng đổi sang phương án tiết kiệm hơn hoặc nâng ngân sách lên "
+                f"{math.ceil(total_projected_spent / 10_000) * 10_000:,.0f} VNĐ."
             ),
             "min_required_budget": math.ceil(total_projected_spent / 10_000) * 10_000,
             "min_breakdown": min_breakdown,
         }
 
     contingency_fund = max(0.0, budget_vnd - total_projected_spent)
+    legs_summary = " + ".join(
+        f"{tr['route_display']} ({tr['name']})" for tr in chosen_transports_by_leg.values()
+    ) or "Tự túc"
+
     budget_breakdown_5_categories = {
         "transportation": {
-            "name": f"Di chuyển ({chosen_transport['name'] if chosen_transport else 'Tự túc / Nội thành'})",
+            "name": f"Vé xe TP.HCM & Di chuyển ({legs_summary})",
             "amount_vnd": total_transport_cost,
             "ceiling_vnd": ceilings["transit_ceiling_total"],
             "pct": round((total_transport_cost / budget_vnd) * 100, 1),
         },
         "accommodation": {
-            "name": f"Lưu trú ({days - 1} đêm / {rooms_needed} phòng)",
+            "name": f"Lưu trú ({days - 1} đêm × {rooms_needed} phòng · {party_size} khách)",
             "amount_vnd": actual_hotel_cost,
             "ceiling_vnd": ceilings["room_ceiling_total"],
             "pct": round((actual_hotel_cost / budget_vnd) * 100, 1),
         },
         "dining": {
-            "name": f"Ăn uống ({days} ngày x {party_size} người)",
+            "name": f"Ăn uống ({days} ngày × {party_size} người)",
             "amount_vnd": total_dining_cost,
             "ceiling_vnd": ceilings["meal_ceiling_total"],
             "pct": round((total_dining_cost / budget_vnd) * 100, 1),
         },
         "activities": {
-            "name": "Vé tham quan & Trải nghiệm",
+            "name": f"Vé tham quan & Trải nghiệm ({party_size} người)",
             "amount_vnd": total_activities_cost,
             "ceiling_vnd": ceilings["ticket_ceiling_total"],
             "pct": round((total_activities_cost / budget_vnd) * 100, 1),
@@ -1247,6 +1311,9 @@ def generate_optimized_itinerary(
     }
 
     distance_saved_km = max(10.0, round(distance_without_clustering_km - total_travel_distance_km, 1))
+    first_leg_tr = next(iter(chosen_transports_by_leg.values()), None)
+    all_leg_options = [opt for leg in transport_legs_output for opt in leg["options"]]
+
     transparency = {
         "audience_code": audience_code,
         "audience_label": audience_template["label"],
@@ -1258,10 +1325,9 @@ def generate_optimized_itinerary(
         "remaining_buffer_vnd": contingency_fund,
         "shortage_warnings": shortage_warnings,
         "explanation": (
-            f"Lịch trình thiết kế theo khung mẫu {audience_template['label']}, gom cụm theo vùng địa lý "
-            f"({', '.join(dict.fromkeys(d['area_cluster'] for d in daily_itinerary))}) giúp tiết kiệm ~{distance_saved_km} km. "
-            f"Mỗi tỉnh thành cố định 1 nơi lưu trú trong trần {ceilings['room_ceiling_per_night']:,.0f}đ/phòng/đêm và "
-            f"phương tiện di chuyển trong trần {ceilings['transit_ceiling_per_person']:,.0f}đ/khách, giữ an toàn quỹ dự phòng {contingency_fund:,.0f} VNĐ."
+            f"Lịch trình tối ưu theo mẫu {audience_template['label']} cho {party_size} người, gom cụm địa lý "
+            f"({', '.join(dict.fromkeys(d['area_cluster'] for d in daily_itinerary))}) tiết kiệm ~{distance_saved_km} km. "
+            f"Toàn bộ nơi lưu trú, vé xe từ TP.HCM và hoạt động đều được kiểm soát chặt trong ngân sách {budget_vnd:,.0f} VNĐ."
         ),
     }
 
@@ -1272,6 +1338,7 @@ def generate_optimized_itinerary(
             "is_two_city": is_two_city,
             "days": days,
             "party_size": party_size,
+            "rooms_needed": rooms_needed,
             "audience": audience_code,
             "audience_label": audience_template["label"],
             "user_budget_vnd": budget_vnd,
@@ -1285,8 +1352,10 @@ def generate_optimized_itinerary(
         "budget_ceilings": ceilings,
         "stay_options_by_city": stay_options_by_city,
         "selected_stays_by_city": {k: v["id"] for k, v in stay_by_city.items()},
-        "transport_options": transport_options,
-        "selected_transport": chosen_transport,
+        "transport_legs": transport_legs_output,
+        "selected_transports_by_leg": {k: v["id"] for k, v in chosen_transports_by_leg.items()},
+        "transport_options": all_leg_options,
+        "selected_transport": first_leg_tr,
         "budget_breakdown": budget_breakdown_5_categories,
         "algorithm_transparency": transparency,
         "shortage_warnings": shortage_warnings,

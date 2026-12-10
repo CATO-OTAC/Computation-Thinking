@@ -193,6 +193,12 @@
       "user_id": "usr_c96dad57a84e",
       "expires_at": "2026-12-17T13:03:30.843020+00:00",
       "created_at": "2026-12-10T13:03:30.843764+00:00"
+    },
+    {
+      "token": "T1mkisPZqwuTw35PlXpy8Yh8rLLn3xhukZwlBYWxpjg",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T14:17:06.163443+00:00",
+      "created_at": "2026-12-10T14:17:06.163796+00:00"
     }
   ],
   "reset_tokens": []

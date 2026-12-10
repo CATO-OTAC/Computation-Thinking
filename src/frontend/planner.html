@@ -516,7 +516,7 @@
 
     .review-dialog {
       width: min(580px, calc(100vw - 32px));
-      max-height: min(820px, calc(100vh - 32px));
+      max-height: min(860px, calc(100vh - 32px));
       margin: auto;
       padding: 0;
       border: 1px solid var(--border-light);
@@ -527,13 +527,76 @@
     .review-dialog::backdrop { background: rgba(15, 23, 42, .52); backdrop-filter: blur(3px); }
     .review-dialog-header { position: relative; display: block; padding: 25px 64px 17px; border-bottom: 1px solid var(--border-light); text-align: center; }
     .review-dialog-header h2 { margin: 0; color: var(--slate-900); font-size: 21px; }
-    .review-dialog-header p { max-width: 420px; margin: 6px auto 0; color: var(--slate-500); font-size: 12px; line-height: 1.45; }
+    .review-dialog-header p { max-width: 440px; margin: 6px auto 0; color: var(--slate-500); font-size: 12px; line-height: 1.45; }
     .review-dialog-close { position: absolute; top: 17px; right: 18px; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--border-light); border-radius: 50%; background: #fff; color: var(--slate-600); cursor: pointer; font-size: 20px; }
-    .review-dialog-body { display: grid; justify-items: center; padding: 18px 22px 24px; overflow-y: auto; }
-    .review-progress { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 14px; color: var(--slate-500); font-size: 12px; font-weight: 700; }
+    .review-dialog-body { display: grid; justify-items: center; padding: 16px 22px 24px; overflow-y: auto; }
+    .review-progress { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 12px; color: var(--slate-500); font-size: 12px; font-weight: 700; }
     .review-progress-track { grid-column: 1 / -1; height: 5px; overflow: hidden; border-radius: 999px; background: var(--slate-100); }
     .review-progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand-500), #38bdf8); transition: width .25s ease; }
+
+    /* Thanh chi phí trực tiếp trong modal duyệt */
+    .review-live-budget {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid #dbeafe;
+      background: #f8fbff;
+      text-align: center;
+      font-size: 11.5px;
+    }
+    .review-live-budget.over {
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .review-live-budget span {
+      display: block;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+    .review-live-budget strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--slate-900);
+      font-family: var(--font-mono);
+    }
+    .review-live-budget.over strong.spent-val,
+    .review-live-budget.over strong.remain-val {
+      color: #b91c1c;
+    }
+
     .review-card { width: min(100%, 440px); overflow: hidden; border: 1px solid #dbeafe; border-radius: 20px; background: #fff; box-shadow: 0 12px 28px rgba(2,132,199,.10); text-align: center; }
+    .review-card.over-budget {
+      border: 2px solid #ef4444;
+      background: #fef2f2;
+      box-shadow: 0 12px 28px rgba(239, 68, 68, 0.16);
+    }
+    .review-card.high-risk {
+      border: 1.5px solid #f59e0b;
+      background: #fffbeb;
+    }
+    .review-budget-alert {
+      margin: 10px 0 0;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .review-budget-alert.over {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+    }
+    .review-budget-alert.risk {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
     .review-card-image { position: relative; height: 172px; background: var(--slate-100); }
     .review-card-image::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(15,23,42,.50)); content: ""; }
     .review-card-image img { width: 100%; height: 100%; object-fit: cover; }
@@ -622,11 +685,11 @@
         <form id="tripForm" novalidate>
           <section class="wizard-step active" data-step="1" aria-labelledby="step-one-title">
             <h2 id="step-one-title" class="wizard-step-label">Bạn muốn đi đâu?</h2>
-            <p class="wizard-step-help">Chọn điểm đến và khoảng thời gian để bắt đầu.</p>
+            <p class="wizard-step-help">Chọn điểm đến (khởi hành từ TP.HCM) và khoảng thời gian để bắt đầu.</p>
             <div class="form-group-ui">
             <label class="form-label-ui" for="destSelect">
               <span>Điểm đến</span>
-              <span style="color:var(--slate-400); font-weight:500;">Thành phố</span>
+              <span style="color:var(--slate-400); font-weight:500;">Xuất phát TP.HCM</span>
             </label>
             <select id="destSelect" class="select-ui" required>
               <option value="" selected disabled>Chọn điểm đến</option>
@@ -756,7 +819,7 @@
     <div class="review-dialog-header">
       <div>
         <h2 id="review-dialog-title">Duyệt gợi ý lịch trình</h2>
-        <p id="review-dialog-subtitle">Chọn phương tiện, nơi cư trú và duyệt từng khung giờ trước khi chốt hành trình.</p>
+        <p id="review-dialog-subtitle">Chọn vé xe, nơi cư trú và duyệt từng khung giờ trước khi chốt hành trình.</p>
       </div>
       <button type="button" class="review-dialog-close" id="review-dialog-close" aria-label="Đóng">×</button>
     </div>
@@ -1262,6 +1325,7 @@
     let reviewInProgress = false;
     let reviewSelections = {};
     let selectedTransportId = null;
+    let selectedTransportsByLeg = {};
     let selectedStaysByCity = {};
     let reviewRequestPayload = null;
     let finalizationInProgress = false;
@@ -1269,6 +1333,12 @@
     let reviewMode = "full";
     let singleChangeOriginal = null;
     let skipReviewForSampleOnce = false;
+
+    // Theo dõi chi phí trực tiếp trong quá trình duyệt
+    let liveRunningCost = 0;
+    let liveLegCosts = {};
+    let liveStayCostsByCity = {};
+    let liveSlotCostsByKey = {};
 
     document.getElementById("review-dialog-close").addEventListener("click", () => reviewDialog.close());
     reviewDialog.addEventListener("close", () => {
@@ -1306,6 +1376,84 @@
       return images[type] || images.Attraction;
     }
 
+    function initLiveBudgetTracker(data) {
+      const numDays = Math.max(1, Number(data.trip_info?.days || data.days || data.daily_itinerary?.length || 1));
+      const partySize = Math.max(1, Number(data.trip_info?.party_size || data.party_size || partySizeInput.value || 1));
+      const roomsNeeded = Math.ceil(partySize / 2);
+
+      liveLegCosts = {};
+      if (Array.isArray(data.transport_legs) && data.transport_legs.length > 0) {
+        data.transport_legs.forEach(leg => {
+          const sel = leg.selected || leg.options?.[0];
+          liveLegCosts[leg.leg_key] = Number(sel?.total_group_price ?? ((sel?.avg_price || 0) * partySize));
+        });
+      } else if (data.selected_transport) {
+        liveLegCosts["default"] = Number(data.selected_transport.total_group_price ?? ((data.selected_transport.avg_price || 0) * partySize));
+      }
+
+      liveStayCostsByCity = {};
+      const nightsByCity = {};
+      (data.daily_itinerary || []).forEach(d => {
+        if (d.day_number < numDays && d.city) {
+          nightsByCity[d.city] = (nightsByCity[d.city] || 0) + 1;
+        }
+      });
+      Object.keys(nightsByCity).forEach(city => {
+        const stayObj = (data.daily_itinerary || []).find(d => d.city === city)?.hotel;
+        const unitNight = Number(stayObj?.avg_price || 0);
+        liveStayCostsByCity[city] = unitNight * roomsNeeded * nightsByCity[city];
+      });
+
+      liveSlotCostsByKey = {};
+      (data.daily_itinerary || []).forEach((d, dIdx) => {
+        (d.activities || []).forEach((act, aIdx) => {
+          if (act.role === "REST") return;
+          const sk = `${d.day_number}:${act.slot_index ?? aIdx}`;
+          liveSlotCostsByKey[sk] = Number(act.cost_vnd ?? ((act.place?.avg_price || 0) * partySize));
+        });
+      });
+
+      recomputeLiveRunningCost();
+    }
+
+    function recomputeLiveRunningCost() {
+      const numDays = Math.max(1, Number(lastPlannerData?.trip_info?.days || lastPlannerData?.days || 1));
+      const partySize = Math.max(1, Number(lastPlannerData?.trip_info?.party_size || lastPlannerData?.party_size || 1));
+      const localTransit = 50000 * partySize * numDays;
+
+      const legsSum = Object.values(liveLegCosts).reduce((a, b) => a + Number(b || 0), 0);
+      const staysSum = Object.values(liveStayCostsByCity).reduce((a, b) => a + Number(b || 0), 0);
+      const slotsSum = Object.values(liveSlotCostsByKey).reduce((a, b) => a + Number(b || 0), 0);
+
+      liveRunningCost = localTransit + legsSum + staysSum + slotsSum;
+      return liveRunningCost;
+    }
+
+    function getStepBaselineAndCandidateCost(current, candidate) {
+      const numDays = Math.max(1, Number(lastPlannerData?.trip_info?.days || lastPlannerData?.days || 1));
+      const partySize = Math.max(1, Number(lastPlannerData?.trip_info?.party_size || lastPlannerData?.party_size || 1));
+      const roomsNeeded = Math.ceil(partySize / 2);
+
+      if (current.kind === "transport") {
+        const legKey = current.leg?.leg_key || "default";
+        const currentLegCost = Number(liveLegCosts[legKey] || 0);
+        const candLegCost = Number(candidate.total_group_price ?? ((candidate.avg_price || 0) * partySize));
+        return { oldCost: currentLegCost, newCost: candLegCost };
+      }
+      if (current.kind === "stay") {
+        const nightsInCity = (lastPlannerData.daily_itinerary || []).filter(
+          d => d.city === current.city && d.day_number < numDays
+        ).length;
+        const currentStayCost = Number(liveStayCostsByCity[current.city] || 0);
+        const candStayCost = Number(candidate.avg_price || 0) * roomsNeeded * nightsInCity;
+        return { oldCost: currentStayCost, newCost: candStayCost };
+      }
+      const sk = `${current.day.day_number}:${current.activity.slot_index ?? current.activityIndex}`;
+      const currentSlotCost = Number(liveSlotCostsByKey[sk] ?? current.activity.cost_vnd ?? 0);
+      const candSlotCost = Number(candidate.slot_group_cost ?? ((candidate.avg_price || 0) * partySize));
+      return { oldCost: currentSlotCost, newCost: candSlotCost };
+    }
+
     function renderReviewCard() {
       const current = getReviewStep();
       reviewDialogBody.replaceChildren();
@@ -1319,15 +1467,29 @@
       }
 
       const candidate = reviewCandidates[reviewCandidateIndex];
+      const userBudget = Number(lastPlannerData?.budget_vnd ?? lastPlannerData?.trip_info?.user_budget_vnd ?? budgetInput.value ?? 0);
+      const partySize = Math.max(1, Number(lastPlannerData?.trip_info?.party_size || lastPlannerData?.party_size || partySizeInput.value || 1));
+
+      const { oldCost, newCost } = getStepBaselineAndCandidateCost(current, candidate);
+      const projectedTotalIfPicked = Math.max(0, liveRunningCost - oldCost + newCost);
+      const remainingBuffer = userBudget - projectedTotalIfPicked;
+      const isOverBudget = Boolean(candidate.is_over_budget) || (userBudget > 0 && projectedTotalIfPicked > userBudget);
+      const overAmount = Math.max(Number(candidate.over_budget_amount || 0), Math.max(0, projectedTotalIfPicked - userBudget));
+      const isHighRisk = !isOverBudget && (Boolean(candidate.is_high_budget_risk) || (userBudget > 0 && projectedTotalIfPicked > userBudget * 0.92));
+
       const progress = document.createElement("div");
       progress.className = "review-progress";
       const progressCount = document.createElement("span");
       const progressRight = document.createElement("span");
 
       if (current.kind === "transport") {
-        reviewDialogTitle.textContent = "Bước 1/3 · Chọn phương tiện di chuyển";
-        reviewDialogSubtitle.textContent = "Các phương án xe khách / xe dịch vụ nằm trong tầm ngân sách của chuyến đi.";
-        progressCount.textContent = `Mục ${reviewIndex + 1}/${reviewQueue.length} · Di chuyển`;
+        const legIdx = current.leg?.leg_index || 1;
+        const totalLegs = (lastPlannerData.transport_legs || []).length || 1;
+        reviewDialogTitle.textContent = totalLegs > 1
+          ? `Bước 1/3 · Chọn vé xe chặng ${legIdx}/${totalLegs}`
+          : "Bước 1/3 · Chọn vé xe khứ hồi từ TP.HCM";
+        reviewDialogSubtitle.textContent = current.leg?.title || "Các phương án vé xe từ TP.HCM nằm trong tầm ngân sách của chuyến đi.";
+        progressCount.textContent = `Mục ${reviewIndex + 1}/${reviewQueue.length} · ${current.leg?.route_display || "Vé xe"}`;
         progressRight.textContent = `Gợi ý ${reviewCandidateIndex + 1}/${reviewCandidates.length}`;
       } else if (current.kind === "stay") {
         reviewDialogTitle.textContent = `Bước 2/3 · Chọn nơi cư trú (${current.city})`;
@@ -1336,7 +1498,7 @@
         progressRight.textContent = `Gợi ý ${reviewCandidateIndex + 1}/${reviewCandidates.length}`;
       } else {
         reviewDialogTitle.textContent = reviewMode === "single" ? "Đổi địa điểm trong khung giờ" : "Bước 3/3 · Duyệt lịch trình theo khung giờ";
-        reviewDialogSubtitle.textContent = "Địa điểm được lọc đúng khung giờ, vai trò bữa ăn và cụm địa lý.";
+        reviewDialogSubtitle.textContent = "Địa điểm được lọc đúng khung giờ, vai trò bữa ăn và chống trùng tuyệt đối.";
         progressCount.textContent = `Mục ${reviewIndex + 1}/${reviewQueue.length} · ${current.activity.time}`;
         progressRight.textContent = `${current.day.day_title} (${reviewCandidateIndex + 1}/${reviewCandidates.length})`;
       }
@@ -1349,8 +1511,26 @@
       progressTrack.appendChild(progressFill);
       progress.append(progressCount, progressRight, progressTrack);
 
+      // Thanh chi phí trực tiếp trong modal
+      const liveBudgetBar = document.createElement("div");
+      liveBudgetBar.className = `review-live-budget ${isOverBudget ? "over" : ""}`;
+      liveBudgetBar.innerHTML = `
+        <div>
+          <span>Ngân sách tối đa</span>
+          <strong>${userBudget.toLocaleString("vi-VN")} ₫</strong>
+        </div>
+        <div>
+          <span>Tạm tính nếu chọn</span>
+          <strong class="spent-val">${projectedTotalIfPicked.toLocaleString("vi-VN")} ₫</strong>
+        </div>
+        <div>
+          <span>${remainingBuffer >= 0 ? "Quỹ dự phòng còn" : "Vượt ngân sách"}</span>
+          <strong class="remain-val">${Math.abs(remainingBuffer).toLocaleString("vi-VN")} ₫</strong>
+        </div>
+      `;
+
       const card = document.createElement("div");
-      card.className = "review-card";
+      card.className = `review-card ${isOverBudget ? "over-budget" : (isHighRisk ? "high-risk" : "")}`;
 
       const imageWrap = document.createElement("div");
       imageWrap.className = "review-card-image";
@@ -1360,7 +1540,7 @@
       image.loading = "eager";
       const imageLabel = document.createElement("span");
       imageLabel.textContent = current.kind === "transport"
-        ? (candidate.mode || "Phương tiện")
+        ? (candidate.route_display || candidate.mode || "Vé xe TP.HCM")
         : (current.kind === "stay" ? current.city : current.day.city);
       imageWrap.append(image, imageLabel);
 
@@ -1370,7 +1550,7 @@
       const eyebrow = document.createElement("div");
       eyebrow.className = "review-card-eyebrow";
       if (current.kind === "transport") {
-        eyebrow.textContent = `🚌 Phương thức di chuyển · ${candidate.mode || "Xe dịch vụ"}`;
+        eyebrow.textContent = `🚌 ${current.leg?.title || "Vé xe từ TP.HCM"}`;
       } else if (current.kind === "stay") {
         eyebrow.textContent = `🏨 Nơi cư trú cố định tại ${current.city}`;
       } else {
@@ -1401,15 +1581,23 @@
       } else if (current.kind === "transport") {
         const trPill = document.createElement("span");
         trPill.className = "review-slot-pill";
-        trPill.textContent = `🛣️ ${candidate.new_address || "Tuyến du lịch"}`;
+        trPill.textContent = `🛣️ ${candidate.new_address || candidate.route_display || "Tuyến từ TP.HCM"}`;
         slotBanner.appendChild(trPill);
+        if (Array.isArray(candidate.departure_slots) && candidate.departure_slots.length > 0) {
+          const depPill = document.createElement("span");
+          depPill.className = "review-slot-pill";
+          depPill.textContent = `🕒 Giờ chạy: ${candidate.departure_slots.slice(0, 3).join(", ")}`;
+          slotBanner.appendChild(depPill);
+        }
       }
 
       const title = document.createElement("h3");
       title.textContent = candidate.name;
 
       const description = document.createElement("p");
-      description.textContent = `${candidate.area || "Khu vực trung tâm"} · ${Number(candidate.rating || 4.5).toFixed(1)} ★`;
+      description.textContent = current.kind === "transport"
+        ? `${candidate.is_round_trip ? "Vé khứ hồi 2 chiều" : "Vé 1 chiều"} · ${Number(candidate.rating || 4.6).toFixed(1)} ★`
+        : `${candidate.area || "Khu vực trung tâm"} · ${Number(candidate.rating || 4.5).toFixed(1)} ★`;
 
       copy.append(eyebrow, slotBanner, title, description);
 
@@ -1425,12 +1613,14 @@
       const price = document.createElement("span");
       const unitSuffix = current.kind === "stay" ? " ₫/phòng/đêm" : " ₫/người";
       price.textContent = `${Number(candidate.avg_price || 0).toLocaleString("vi-VN")}${unitSuffix}`;
+      const groupPrice = document.createElement("span");
+      groupPrice.textContent = `Đoàn ${partySize} người: ${newCost.toLocaleString("vi-VN")} ₫`;
       const type = document.createElement("span");
       type.textContent = current.kind === "transport"
-        ? (candidate.mode || "Di chuyển")
+        ? (candidate.is_round_trip ? "Khứ hồi 2 chiều" : "Vé 1 chiều")
         : (candidate.type === "Accommodation" ? "Nơi cư trú" : candidate.type === "Restaurant" ? "Ăn uống" : "Trải nghiệm");
-      meta.append(price, type);
-      copy.appendChild(meta);
+      meta.append(price, groupPrice, type);
+      copy.append(meta);
 
       if (candidate.price_note || candidate.price_label) {
         const pLabel = document.createElement("div");
@@ -1438,6 +1628,19 @@
         pLabel.textContent = `📋 ${candidate.price_note || candidate.price_label}`;
         copy.append(pLabel);
       }
+
+      if (isOverBudget) {
+        const alertBox = document.createElement("div");
+        alertBox.className = "review-budget-alert over";
+        alertBox.textContent = `🚨 Lố ngân sách ${overAmount.toLocaleString("vi-VN")} ₫ nếu chọn phương án này cho ${partySize} người`;
+        copy.appendChild(alertBox);
+      } else if (isHighRisk) {
+        const riskBox = document.createElement("div");
+        riskBox.className = "review-budget-alert risk";
+        riskBox.textContent = `⚠️ Chi phí cao — quỹ dự phòng chỉ còn ${remainingBuffer.toLocaleString("vi-VN")} ₫`;
+        copy.appendChild(riskBox);
+      }
+
       if (Array.isArray(candidate.services) && candidate.services.length > 0 && current.kind === "slot") {
         const srvWrap = document.createElement("div");
         srvWrap.className = "review-services-inline";
@@ -1472,23 +1675,32 @@
       const accept = document.createElement("button");
       accept.type = "button";
       accept.className = "btn btn-primary";
+      if (isOverBudget) {
+        accept.style.background = "#dc2626";
+        accept.style.borderColor = "#dc2626";
+      }
       if (current.kind === "transport") {
-        accept.textContent = "Chọn phương tiện này";
+        accept.textContent = isOverBudget ? "Vẫn chọn vé này" : "Chọn vé chặng này";
       } else if (current.kind === "stay") {
-        accept.textContent = "Chọn nơi cư trú này";
+        accept.textContent = isOverBudget ? "Vẫn chọn nơi này" : "Chọn nơi cư trú này";
       } else {
-        accept.textContent = reviewMode === "single" ? "Áp dụng thay đổi" : "Chọn địa điểm này";
+        accept.textContent = isOverBudget
+          ? "Vẫn chọn (Lố ngân sách)"
+          : (reviewMode === "single" ? "Áp dụng thay đổi" : "Chọn địa điểm này");
       }
 
       accept.addEventListener("click", () => {
         const daysCount = Math.max(1, Number(lastPlannerData.trip_info?.days || lastPlannerData.days || lastPlannerData.daily_itinerary?.length || 1));
         const peopleCount = Math.max(1, Number(lastPlannerData.trip_info?.party_size || lastPlannerData.party_size || partySizeInput.value || 1));
-        const roomsCount = Math.ceil(peopleCount / 2);
-        const candPrice = Number(candidate.avg_price || 0);
 
         if (current.kind === "transport") {
-          selectedTransportId = candidate.id;
-          customOverrides.transportTotal = (50000 * peopleCount * daysCount) + (candPrice * peopleCount);
+          const legKey = current.leg?.leg_key || "default";
+          selectedTransportsByLeg[legKey] = candidate.id;
+          if (!selectedTransportId) selectedTransportId = candidate.id;
+          liveLegCosts[legKey] = newCost;
+          recomputeLiveRunningCost();
+          const legsTotal = Object.values(liveLegCosts).reduce((a, b) => a + Number(b || 0), 0);
+          customOverrides.transportTotal = (50000 * peopleCount * daysCount) + legsTotal;
           reviewIndex += 1;
           loadReviewCandidates();
           return;
@@ -1497,6 +1709,8 @@
         if (current.kind === "stay") {
           selectedStaysByCity[current.city] = candidate.id;
           reviewUsedPlaceIds.add(candidate.id);
+          liveStayCostsByCity[current.city] = newCost;
+          recomputeLiveRunningCost();
           lastPlannerData.daily_itinerary.forEach(d => {
             if (d.city === current.city) {
               d.hotel = candidate;
@@ -1507,7 +1721,7 @@
               });
             }
           });
-          customOverrides.roomTotal = candPrice * roomsCount * Math.max(1, daysCount - 1);
+          customOverrides.roomTotal = Object.values(liveStayCostsByCity).reduce((a, b) => a + Number(b || 0), 0);
           reviewIndex += 1;
           loadReviewCandidates();
           return;
@@ -1515,6 +1729,8 @@
 
         const slotKey = `${current.day.day_number}:${current.activity.slot_index ?? current.activityIndex}`;
         reviewSelections[slotKey] = candidate.id;
+        liveSlotCostsByKey[slotKey] = newCost;
+        recomputeLiveRunningCost();
         if (candidate.type !== "Accommodation") {
           reviewUsedPlaceIds.add(candidate.id);
         }
@@ -1524,7 +1740,7 @@
       });
 
       actions.append(skip, accept);
-      reviewDialogBody.append(progress, card);
+      reviewDialogBody.append(progress, liveBudgetBar, card);
       if (reviewLoopMessage) {
         const notice = document.createElement("div");
         notice.className = "review-loop-notice";
@@ -1544,7 +1760,9 @@
       reviewLoopMessage = "";
 
       if (current.kind === "transport") {
-        const list = Array.isArray(lastPlannerData.transport_options) ? lastPlannerData.transport_options : [];
+        const list = Array.isArray(current.leg?.options)
+          ? current.leg.options
+          : (Array.isArray(lastPlannerData.transport_options) ? lastPlannerData.transport_options : []);
         if (!list.length) {
           reviewIndex += 1;
           await loadReviewCandidates();
@@ -1553,7 +1771,7 @@
         reviewCandidates = list;
         reviewCandidateIndex = 0;
         if (list.length < 2) {
-          reviewLoopMessage = "Hiện có 1 phương án di chuyển phù hợp trong ngân sách — hãy báo nếu cần soạn thêm.";
+          reviewLoopMessage = "Hiện có 1 phương án vé xe phù hợp trong ngân sách — hãy báo nếu cần soạn thêm.";
         }
         renderReviewCard();
         return;
@@ -1626,25 +1844,34 @@
         const allowedTypes = getReplacementTypes(current.activity);
         const isRainyTrip = Boolean(lastPlannerData.is_rainy ?? lastPlannerData.trip_info?.is_rainy);
         const partySize = Number(lastPlannerData.party_size ?? lastPlannerData.trip_info?.party_size ?? 1);
-        const totalProjectedSpent = Number(lastPlannerData.total_projected_spent ?? lastPlannerData.trip_info?.total_projected_spent_vnd ?? 0);
         const userBudget = Number(lastPlannerData.budget_vnd ?? lastPlannerData.trip_info?.user_budget_vnd ?? Infinity);
+        const sk = `${current.day.day_number}:${current.activity.slot_index ?? current.activityIndex}`;
+        const existingCost = Number(liveSlotCostsByKey[sk] ?? current.activity.cost_vnd ?? 0);
 
         const alternatives = (data.places || []).filter(place => {
           if (place.id === currentPlaceId) return false;
           if (!allowedTypes.includes(place.type)) return false;
           if (place.type !== "Accommodation" && reviewUsedPlaceIds.has(place.id)) return false;
           if (isRainyTrip && allowedTypes.includes("Attraction") && !["Indoor", "Both"].includes(place.weather_suitability)) return false;
+          return true;
+        }).map(place => {
           const proposedCost = Number(place.avg_price || 0) * partySize;
-          const existingCost = Number(current.activity.cost_vnd || 0);
-          return totalProjectedSpent - existingCost + proposedCost <= userBudget;
+          const projected = liveRunningCost - existingCost + proposedCost;
+          return {
+            ...place,
+            slot_group_cost: proposedCost,
+            is_over_budget: projected > userBudget,
+            over_budget_amount: Math.max(0, projected - userBudget),
+            is_high_budget_risk: projected <= userBudget && projected > userBudget * 0.92
+          };
         });
+
         reviewCandidates = [
           ...(currentPlace && !reviewUsedPlaceIds.has(currentPlaceId) ? [{ ...currentPlace, id: currentPlaceId }] : []),
           ...alternatives
         ];
         if (!reviewCandidates.length) {
-          const slotKey = `${current.day.day_number}:${current.activity.slot_index ?? current.activityIndex}`;
-          reviewSelections[slotKey] = currentPlaceId;
+          reviewSelections[sk] = currentPlaceId;
           if (currentPlace?.type !== "Accommodation") reviewUsedPlaceIds.add(currentPlaceId);
           reviewIndex += 1;
           await loadReviewCandidates();
@@ -1664,12 +1891,21 @@
       lastPlannerData = data;
       customOverrides = { roomTotal: null, diningTotal: null, ticketTotal: null, transportTotal: null };
       selectedTransportId = data.selected_transport?.id || null;
+      selectedTransportsByLeg = { ...(data.selected_transports_by_leg || {}) };
       selectedStaysByCity = { ...(data.selected_stays_by_city || {}) };
+      initLiveBudgetTracker(data);
 
       const queue = [];
-      if (Array.isArray(data.transport_options) && data.transport_options.length > 0) {
-        queue.push({ kind: "transport" });
+      if (Array.isArray(data.transport_legs) && data.transport_legs.length > 0) {
+        data.transport_legs.forEach(leg => {
+          if (Array.isArray(leg.options) && leg.options.length > 0) {
+            queue.push({ kind: "transport", leg });
+          }
+        });
+      } else if (Array.isArray(data.transport_options) && data.transport_options.length > 0) {
+        queue.push({ kind: "transport", leg: { leg_key: "default", title: "Vé xe từ TP.HCM", options: data.transport_options } });
       }
+
       const distinctCities = [...new Set((data.daily_itinerary || []).map(d => d.city).filter(Boolean))];
       distinctCities.forEach(city => {
         if (data.stay_options_by_city?.[city]?.length) {
@@ -1711,6 +1947,7 @@
 
     window.changeItineraryPlace = function(dayIndex, activityIndex) {
       if (!lastPlannerData?.daily_itinerary?.[dayIndex]?.activities?.[activityIndex]) return;
+      initLiveBudgetTracker(lastPlannerData);
       reviewMode = "single";
       reviewQueue = [{ kind: "slot", dayIndex, activityIndex }];
       reviewIndex = 0;
@@ -1752,7 +1989,8 @@
             ...reviewRequestPayload,
             locked_places: reviewSelections,
             selected_stays_by_city: selectedStaysByCity,
-            selected_transport_id: selectedTransportId
+            selected_transport_id: selectedTransportId,
+            selected_transports_by_leg: selectedTransportsByLeg
           })
         });
         const data = await response.json();
@@ -2018,7 +2256,10 @@
       const dateRangeText = (formattedStartDate && formattedEndDate)
         ? `${formattedStartDate} – ${formattedEndDate} · `
         : "";
-      const transportSummary = data.selected_transport ? ` · 🚌 ${data.selected_transport.name}` : "";
+      const legsText = Array.isArray(data.transport_legs) && data.transport_legs.length > 0
+        ? data.transport_legs.map(l => `${l.route_display} (${l.selected?.name || "Xe khách"})`).join(" + ")
+        : (data.selected_transport?.name || "");
+      const transportSummary = legsText ? ` · 🚌 ${legsText}` : "";
 
       const dayColors = ["#0284c7", "#059669", "#7c3aed", "#d97706", "#db2777"];
 
@@ -2204,10 +2445,6 @@
         return `Khám phá và trải nghiệm ${placeName || ''} trong hành trình của bạn.`;
       }
 
-      function isIllustrative(category) {
-        return ['Food & Drink', 'Dining', 'Cafe', 'Shopping'].includes(category);
-      }
-
       function renderPoiServicesAccordion(place) {
         if (!place) return '';
         const services = place.services || [];
@@ -2265,7 +2502,6 @@
                 const costDisplay = act.cost_vnd > 0 ? Number(act.cost_vnd).toLocaleString('vi-VN') + ' ₫' : 'Miễn phí';
                 const imgUrl = getPoiImageUrl(act.place.name, act.category);
                 const desc = getPoiDescription(act.place.name, act.note);
-                const illustrative = isIllustrative(act.category);
 
                 return `
                 <div class="poi-card">
@@ -2273,31 +2509,43 @@
                     <img src="${imgUrl}"
                          alt="${act.place.name}"
                          loading="lazy"
-                         onerror="this.parentElement.style.display='none';this.closest('.poi-card').querySelector('.poi-card-body').style.flex='1'">
-                    ${illustrative ? `<div class="poi-card-img-caption">Ảnh minh họa</div>` : ''}
+                         onerror="this.parentElement.style.display='none';this.closest('.poi-card').querySelector('.poi-card-body').style.flex='1 1 100%';">
                   </div>
                   <div class="poi-card-body">
-                    <div class="poi-time-label" style="color:${color};">⏰ ${act.time}</div>
-                    <div class="poi-name-row">
-                      <span class="poi-name">${act.place.name}</span>
-                      <span class="act-badge">${act.category}</span>
-                      ${act.place.weather_suitability === 'Indoor' ? `<span class="feat-tag rain">🏛️ Trong nhà</span>` : ''}
+                    <div class="poi-card-top">
+                      <div>
+                        <div class="poi-time-badge">${act.time} · ${act.category}</div>
+                        <div class="poi-title">${act.place.name}</div>
+                        <div class="poi-address">📌 ${act.place.new_address || act.place.old_address || day.city}</div>
+                      </div>
+                      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                        <div class="poi-price-badge">${costDisplay}</div>
+                        ${act.role !== "REST" ? `
+                          <button type="button" class="change-place-btn" onclick="window.changeItineraryPlace(${idx}, ${activityIndex})">
+                            🔄 Đổi địa điểm
+                          </button>
+                        ` : ""}
+                      </div>
                     </div>
-                    <p class="poi-desc">${desc}</p>
+
+                    <p class="poi-note">${desc}</p>
+
+                    <div class="poi-meta-row">
+                      <span>⭐ ${Number(act.place.rating || 4.5).toFixed(1)}</span>
+                      <span>🧭 Cách điểm trước: ${act.distance_km} km</span>
+                      <span>🎯 Độ khớp sở thích: ${act.jaccard_match}%</span>
+                    </div>
+
+                    ${cleanTags.length > 0 ? `
+                      <div class="poi-vibe-tags">
+                        ${cleanTags.slice(0, 5).map(t => `<span class="poi-vibe-pill">${t}</span>`).join('')}
+                      </div>
+                    ` : ''}
+
                     ${renderPoiServicesAccordion(act.place)}
-                    <div class="poi-footer-row">
-                      <div class="poi-tags-group">
-                        ${cleanTags.slice(0,3).map(t => `<span class="feat-tag">${t}</span>`).join('')}
-                      </div>
-                      <div class="poi-actions">
-                        <span class="poi-cost">${costDisplay}</span>
-                        <button type="button" class="change-place-btn" onclick="window.changeItineraryPlace(${idx}, ${activityIndex})" aria-label="Đổi địa điểm ${act.place.name}">⇄ Đổi địa điểm</button>
-                        ${act.place.link ? `<a href="${act.place.link}" target="_blank" rel="noopener noreferrer" class="map-link-btn">Xem Google Maps ↗</a>` : ''}
-                      </div>
-                    </div>
                   </div>
                 </div>
-              `;
+                `;
               }).join('')}
             </div>
           </div>
@@ -2305,41 +2553,96 @@
       });
 
       html += `
-        <div class="action-footer-bar" style="display:flex; gap:12px; margin-top:28px; flex-wrap:wrap;">
-          <a href="survey.html" class="btn btn-primary btn-lg" style="flex:1; min-width:200px;">
-            Đánh giá lịch trình này
-          </a>
+        <div class="action-footer-bar">
+          <button type="button" class="btn btn-primary btn-lg" id="btnSaveItinerary">
+            💾 Lưu lịch trình vào tài khoản
+          </button>
+          <button type="button" class="btn btn-secondary btn-lg" onclick="window.openFullReviewModal()">
+            🔄 Duyệt & tùy chỉnh lại
+          </button>
+          <button type="button" class="btn btn-secondary btn-lg" onclick="window.print()">
+            🖨️ In / Xuất PDF
+          </button>
         </div>
       `;
 
       container.innerHTML = html;
-      container.querySelector("#downloadTripCalendar").addEventListener("click", () => {
+
+      document.getElementById("downloadTripCalendar")?.addEventListener("click", () => {
         try {
-          const tripMeta = {
+          const icsContent = buildTripCalendar({
             destination,
-            start_date: startRaw || formatYMD(new Date()),
-            days: numDays,
-            party_size: partySize
-          };
-          const calendar = buildTripCalendar(tripMeta, days);
-          const url = URL.createObjectURL(new Blob([calendar], { type: "text/calendar;charset=utf-8" }));
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = `lich-chuyen-di-${tripMeta.start_date}.ics`;
-          document.body.append(link);
-          link.click();
-          link.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-        } catch (error) {
-          alert(error.message || "Không thể tải lịch chuyến đi.");
+            startDate: startRaw || formatYMD(new Date()),
+            days
+          });
+          const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `lich-trinh-${destination.toLowerCase().replace(/\s+/g, "-")}.ics`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        } catch (err) {
+          alert("Không thể xuất tệp lịch (.ics) lúc này.");
         }
       });
+
+      document.getElementById("btnSaveItinerary")?.addEventListener("click", async () => {
+        const currentUser = SessionStorage.getUser();
+        if (!currentUser || !currentUser.id) {
+          if (confirm("Bạn cần đăng nhập để lưu lịch trình. Chuyển đến trang đăng nhập ngay?")) {
+            window.location.href = "login.html";
+          }
+          return;
+        }
+        const saveBtn = document.getElementById("btnSaveItinerary");
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Đang lưu lịch trình...";
+        try {
+          const res = await fetch("/api/itinerary/save", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              user_id: String(currentUser.id),
+              user_name: currentUser.full_name || currentUser.username || "Khách du lịch",
+              title: `${destination} (${numDays} ngày · ${partySize} người)`,
+              itinerary_data: {
+                ...data,
+                summary: {
+                  cities: [...new Set(days.map(d => d.city).filter(Boolean))],
+                  start_date: startRaw || "",
+                  end_date: endRaw || "",
+                  days: numDays,
+                  party_size: partySize,
+                  audience_label: tripInfo.audience_label || "",
+                  total_budget: userBudgetVnd,
+                  estimated_total_cost: totalProjectedSpentVnd
+                }
+              }
+            })
+          });
+          const savedRes = await res.json();
+          if (res.ok && savedRes.success) {
+            saveBtn.textContent = "✓ Đã lưu vào tài khoản";
+            alert(`Đã lưu lịch trình thành công! Mã chia sẻ: ${savedRes.itinerary?.share_code || ""}`);
+          } else {
+            throw new Error(savedRes.detail || "Lỗi lưu lịch trình");
+          }
+        } catch (err) {
+          alert("Không thể lưu lịch trình: " + err.message);
+          saveBtn.disabled = false;
+          saveBtn.textContent = "💾 Lưu lịch trình vào tài khoản";
+        }
+      });
+
       initLeafletMap(days, dayColors);
     }
 
     function initLeafletMap(days, dayColors) {
-      const mapDiv = document.getElementById("map");
-      if (!mapDiv) return;
+      const mapEl = document.getElementById("map");
+      if (!mapEl || typeof L === "undefined") return;
 
       if (leafletMap) {
         leafletMap.remove();
@@ -2348,114 +2651,91 @@
       mapMarkers = [];
       mapPolylines = [];
 
-      let allCoords = [];
-      days.forEach(day => {
-        day.activities.forEach(act => {
-          if (act.place && act.place.lat && act.place.lng) {
-            allCoords.push([act.place.lat, act.place.lng]);
-          }
-        });
-      });
+      const firstAct = days[0]?.activities?.[0]?.place;
+      const centerLat = Number(firstAct?.lat || 11.9404);
+      const centerLng = Number(firstAct?.lng || 108.4583);
 
-      if (allCoords.length === 0) return;
-
-      leafletMap = L.map('map', { zoomControl: true }).setView(allCoords[0], 13);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        attribution: '© OpenStreetMap'
+      leafletMap = L.map("map").setView([centerLat, centerLng], 13);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors"
       }).addTo(leafletMap);
 
-      setTimeout(() => {
-        if (leafletMap) leafletMap.invalidateSize();
-      }, 200);
-
-      window.addEventListener('resize', () => {
-        if (leafletMap) leafletMap.invalidateSize();
-      });
+      const allBounds = [];
 
       days.forEach((day, dayIdx) => {
         const color = dayColors[dayIdx % dayColors.length];
-        const dayPoints = [];
-        const dayMarkersList = [];
+        const coords = [];
 
-        day.activities.forEach(act => {
-          if (act.place && act.place.lat && act.place.lng) {
-            const pt = [act.place.lat, act.place.lng];
-            dayPoints.push(pt);
+        (day.activities || []).forEach((act, actIdx) => {
+          const lat = Number(act.place?.lat);
+          const lng = Number(act.place?.lng);
+          if (!lat || !lng || isNaN(lat) || isNaN(lng)) return;
 
-            const customIcon = L.divIcon({
-              className: 'custom-map-marker',
-              html: `<div style="background:${color}; color:#fff; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:12px; border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,0.25);">${act.order}</div>`,
-              iconSize: [26, 26],
-              iconAnchor: [13, 13]
-            });
+          coords.push([lat, lng]);
+          allBounds.push([lat, lng]);
 
-            const m = L.marker(pt, { icon: customIcon })
-              .addTo(leafletMap)
-              .bindPopup(`
-                <div style="font-family:system-ui; font-size:13px; line-height:1.4;">
-                  <b style="font-size:13.5px; color:${color};">${act.order}. ${act.place.name}</b><br>
-                  <span>⏰ ${act.time} · ${act.category}</span><br>
-                  <small style="color:#64748b;">${act.place.new_address || ''}</small>
-                </div>
-              `);
-            dayMarkersList.push(m);
-          }
+          const markerHtml = `<div style="background:${color}; color:#fff; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,0.28);">${actIdx + 1}</div>`;
+          const icon = L.divIcon({
+            html: markerHtml,
+            className: "",
+            iconSize: [26, 26],
+            iconAnchor: [13, 13]
+          });
+
+          const marker = L.marker([lat, lng], { icon }).addTo(leafletMap);
+          marker.bindPopup(`
+            <div style="font-family:sans-serif; min-width:180px;">
+              <div style="font-size:11px; font-weight:700; color:${color};">Ngày ${day.day_number} · ${act.time}</div>
+              <div style="font-size:13.5px; font-weight:800; margin:3px 0;">${act.place.name}</div>
+              <div style="font-size:11.5px; color:#64748b;">${act.place.new_address || day.city}</div>
+            </div>
+          `);
+          mapMarkers.push({ dayIdx, marker });
         });
 
-        let line = null;
-        if (dayPoints.length > 1) {
-          line = L.polyline(dayPoints, {
-            color: color,
+        if (coords.length > 1) {
+          const polyline = L.polyline(coords, {
+            color,
             weight: 3.5,
             opacity: 0.85,
-            dashArray: '6, 6'
+            dashArray: "6, 6"
           }).addTo(leafletMap);
+          mapPolylines.push({ dayIdx, polyline });
         }
-
-        mapMarkers.push(dayMarkersList);
-        mapPolylines.push(line);
       });
 
-      leafletMap.fitBounds(allCoords, { padding: [36, 36] });
+      if (allBounds.length > 0) {
+        leafletMap.fitBounds(allBounds, { padding: [36, 36] });
+      }
     }
 
-    window.filterMapDay = function(targetIdx) {
-      const pills = document.querySelectorAll("#mapPills button");
-      pills.forEach((p, idx) => p.classList.toggle("active", idx === (targetIdx + 1)));
-
+    window.filterMapDay = function(targetDayIdx) {
       if (!leafletMap) return;
+      document.querySelectorAll("#mapPills .map-filter-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx - 1 === targetDayIdx);
+      });
 
-      let boundsCoords = [];
-      cachedDaysData.forEach((day, dIdx) => {
-        const isVisible = (targetIdx === -1 || targetIdx === dIdx);
-        
-        if (mapMarkers[dIdx]) {
-          mapMarkers[dIdx].forEach(m => {
-            if (isVisible) {
-              m.addTo(leafletMap);
-              boundsCoords.push(m.getLatLng());
-            } else {
-              leafletMap.removeLayer(m);
-            }
-          });
-        }
-
-        if (mapPolylines[dIdx]) {
-          if (isVisible) {
-            mapPolylines[dIdx].addTo(leafletMap);
-          } else {
-            leafletMap.removeLayer(mapPolylines[dIdx]);
-          }
+      const visibleBounds = [];
+      mapMarkers.forEach(({ dayIdx, marker }) => {
+        if (targetDayIdx === -1 || dayIdx === targetDayIdx) {
+          if (!leafletMap.hasLayer(marker)) marker.addTo(leafletMap);
+          visibleBounds.push(marker.getLatLng());
+        } else {
+          if (leafletMap.hasLayer(marker)) leafletMap.removeLayer(marker);
         }
       });
 
-      if (boundsCoords.length > 0) {
-        leafletMap.fitBounds(boundsCoords, { padding: [36, 36] });
+      mapPolylines.forEach(({ dayIdx, polyline }) => {
+        if (targetDayIdx === -1 || dayIdx === targetDayIdx) {
+          if (!leafletMap.hasLayer(polyline)) polyline.addTo(leafletMap);
+        } else {
+          if (leafletMap.hasLayer(polyline)) leafletMap.removeLayer(polyline);
+        }
+      });
+
+      if (visibleBounds.length > 0) {
+        leafletMap.fitBounds(visibleBounds, { padding: [36, 36] });
       }
-      setTimeout(() => {
-        if (leafletMap) leafletMap.invalidateSize();
-      }, 100);
     };
   </script>
 </body>
