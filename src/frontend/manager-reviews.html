@@ -596,7 +596,7 @@
         <div id="nav-user-badge" class="user-badge-pill manager" style="display:inline-flex;"
           title="Tài khoản Quản trị viên">
           <span aria-hidden="true">👤</span>
-          <span id="nav-username" class="user-name-text">Quản Trị Viên (Manager)</span>
+          <span id="nav-username" class="user-name-text">Tài khoản</span>
         </div>
         <a href="login.html" id="manager-logout"
           class="btn btn-secondary btn-sm"
@@ -744,21 +744,6 @@
     </div>
   </div>
 
-  <!-- UNIFIED FOOTER -->
-  <footer class="app-footer">
-    <div class="footer-content">
-      <div>
-        <strong>Travel Planner</strong> · Đề tài Tư duy tính toán (CSC10014) · Nhóm 02
-      </div>
-      <div style="display:flex; gap:16px;">
-        <a href="manager.html">Quản lý địa điểm</a>
-        <a href="manager-reviews.html">Quản lý đánh giá</a>
-        <a href="dashboard.html">Tài khoản</a>
-        <a href="terms.html">Điều khoản</a>
-      </div>
-    </div>
-  </footer>
-
   <!-- SCRIPT LOGIC -->
   <script type="module">
     import { AuthAPI, SessionStorage } from "./js/api.js?v=9";
@@ -773,7 +758,7 @@
     // Hiển thị tên Admin trên thanh điều hướng
     const usernameSpan = document.getElementById("nav-username");
     if (usernameSpan && user) {
-      usernameSpan.textContent = `${user.name} (Quản trị viên)`;
+      usernameSpan.textContent = user.name;
       usernameSpan.title = `${user.name} (${user.email})`;
     }
 

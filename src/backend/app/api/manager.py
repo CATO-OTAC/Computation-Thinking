@@ -13,6 +13,7 @@ import json
 import re
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -22,8 +23,11 @@ DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
 SURVEY_JSON_FILE = DATA_DIR / "survey_responses.json"
 SURVEY_CSV_FILE = DATA_DIR / "survey_responses.csv"
 
-from src.backend.app.api.auth import require_manager
+from src.backend.app.api.auth import require_manager, resolve_role_for_email
+from src.backend.app.database import get_auth_repository
+from src.backend.app.database.base import AuthRepositoryBase
 from src.backend.app.algorithms.planner import get_default_price_label, build_default_services
+from src.backend.app.core.poi_submissions import load_submissions, save_submissions
 
 router = APIRouter(prefix="/api/manager", tags=["Manager Operations"], dependencies=[Depends(require_manager)])
 
@@ -365,11 +369,8 @@ def geocode_address(address: str, city: str) -> Optional[Tuple[float, float]]:
     return None
 
 
-@router.post("/pois")
-def create_poi(payload: POICreateUpdateModel) -> Dict[str, Any]:
-    """Thêm một địa điểm mới vào cơ sở dữ liệu với tính năng Smart Defaults (TC07).
-    Người quản trị nhập địa chỉ bằng tay, hệ thống tự động suy luận hoặc geocode ngầm tọa độ.
-    """
+def insert_poi_record(payload: POICreateUpdateModel) -> Dict[str, Any]:
+    """Tạo và lưu một địa điểm mới vào cơ sở dữ liệu thành phố tương ứng."""
     filepath = get_file_for_city(payload.city)
     data = []
     if filepath.exists():
@@ -424,10 +425,223 @@ def create_poi(payload: POICreateUpdateModel) -> Dict[str, Any]:
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
+    return new_poi
+
+
+@router.post("/pois")
+def create_poi(payload: POICreateUpdateModel) -> Dict[str, Any]:
+    """Thêm một địa điểm mới vào cơ sở dữ liệu với tính năng Smart Defaults (TC07).
+    Người quản trị nhập địa chỉ bằng tay, hệ thống tự động suy luận hoặc geocode ngầm tọa độ.
+    """
+    new_poi = insert_poi_record(payload)
     return {
         "success": True,
         "message": f"Đã thêm thành công địa điểm '{new_poi['name']}' vào cơ sở dữ liệu {payload.city}!",
         "poi": new_poi
+    }
+
+
+class SubmissionReviewModel(BaseModel):
+    review_note: Optional[str] = Field("", description="Ghi chú duyệt / lý do từ chối")
+
+
+@router.get("/poi-submissions")
+def list_poi_submissions(
+    status: str = Query("all", description="pending, approved, rejected, hoặc all"),
+) -> Dict[str, Any]:
+    """Lấy danh sách đề xuất địa điểm từ người dùng để Quản trị viên xét duyệt."""
+    items = load_submissions()
+    counts = {
+        "pending": sum(1 for i in items if i.get("status") == "pending"),
+        "approved": sum(1 for i in items if i.get("status") == "approved"),
+        "rejected": sum(1 for i in items if i.get("status") == "rejected"),
+        "all": len(items),
+    }
+    if status != "all":
+        filtered = [i for i in items if i.get("status") == status]
+    else:
+        filtered = items
+    return {"submissions": filtered, "counts": counts}
+
+
+@router.post("/poi-submissions/{submission_id}/approve")
+def approve_poi_submission(
+    submission_id: str,
+    payload: Optional[SubmissionReviewModel] = None,
+    manager_user: Dict[str, Any] = Depends(require_manager),
+) -> Dict[str, Any]:
+    """Duyệt đề xuất địa điểm của người dùng và thêm chính thức vào cơ sở dữ liệu."""
+    items = load_submissions()
+    target = next((i for i in items if i.get("id") == submission_id), None)
+    if not target:
+        raise HTTPException(status_code=404, detail="Không tìm thấy đề xuất địa điểm này.")
+    if target.get("status") != "pending":
+        raise HTTPException(status_code=400, detail="Đề xuất này đã được xử lý trước đó.")
+
+    poi_payload = POICreateUpdateModel(
+        city=target.get("city", "Đà Lạt"),
+        name=target.get("name", ""),
+        type=target.get("type", "Attraction"),
+        area=target.get("area", "Trung tâm & Chợ Đêm"),
+        weather_suitability=target.get("weather_suitability", "Both"),
+        vibes=target.get("vibes") or ["Chill", "Sightseeing"],
+        avg_price=float(target.get("avg_price", 0) or 0),
+        open_time=target.get("open_time", "08:00"),
+        close_time=target.get("close_time", "18:00"),
+        rating=float(target.get("rating", 4.5) or 4.5),
+        new_address=target.get("new_address", ""),
+        link=target.get("link", ""),
+    )
+    created_poi = insert_poi_record(poi_payload)
+
+    target["status"] = "approved"
+    target["reviewed_by"] = manager_user.get("email", "manager")
+    target["reviewed_at"] = datetime.now(timezone.utc).isoformat()
+    target["review_note"] = (payload.review_note if payload else "") or ""
+    target["approved_poi_stt"] = created_poi["stt"]
+    save_submissions(items)
+
+    return {
+        "success": True,
+        "message": f"Đã duyệt và thêm '{created_poi['name']}' vào danh sách {target.get('city')}!",
+        "poi": created_poi,
+        "submission": target,
+    }
+
+
+@router.post("/poi-submissions/{submission_id}/reject")
+def reject_poi_submission(
+    submission_id: str,
+    payload: Optional[SubmissionReviewModel] = None,
+    manager_user: Dict[str, Any] = Depends(require_manager),
+) -> Dict[str, Any]:
+    """Từ chối đề xuất địa điểm của người dùng."""
+    items = load_submissions()
+    target = next((i for i in items if i.get("id") == submission_id), None)
+    if not target:
+        raise HTTPException(status_code=404, detail="Không tìm thấy đề xuất địa điểm này.")
+    if target.get("status") != "pending":
+        raise HTTPException(status_code=400, detail="Đề xuất này đã được xử lý trước đó.")
+
+    target["status"] = "rejected"
+    target["reviewed_by"] = manager_user.get("email", "manager")
+    target["reviewed_at"] = datetime.now(timezone.utc).isoformat()
+    target["review_note"] = (payload.review_note if payload else "") or "Không đạt tiêu chuẩn dữ liệu"
+    save_submissions(items)
+
+    return {
+        "success": True,
+        "message": f"Đã từ chối đề xuất '{target.get('name')}'.",
+        "submission": target,
+    }
+
+
+class UserRoleUpdateModel(BaseModel):
+    role: str = Field(..., pattern="^(traveler|manager)$", description="traveler hoặc manager")
+
+
+@router.get("/users")
+def list_users_for_manager(
+    repo: AuthRepositoryBase = Depends(get_auth_repository),
+) -> Dict[str, Any]:
+    """Lấy danh sách tài khoản người dùng trong hệ thống (đã ẩn thông tin nhạy cảm)."""
+    raw_users = repo.list_users()
+    users = []
+    for u in raw_users:
+        effective_role = resolve_role_for_email(u.get("email", ""), u.get("role", "traveler"))
+        users.append({
+            "id": u.get("id"),
+            "name": u.get("name"),
+            "email": u.get("email"),
+            "role": effective_role,
+            "created_at": u.get("created_at"),
+        })
+    return {
+        "users": users,
+        "counts": {
+            "total": len(users),
+            "managers": sum(1 for u in users if u["role"] == "manager"),
+            "travelers": sum(1 for u in users if u["role"] == "traveler"),
+        },
+    }
+
+
+@router.patch("/users/{user_id}/role")
+def update_user_role_by_manager(
+    user_id: str,
+    payload: UserRoleUpdateModel,
+    manager_user: Dict[str, Any] = Depends(require_manager),
+    repo: AuthRepositoryBase = Depends(get_auth_repository),
+) -> Dict[str, Any]:
+    """Cấp hoặc thu hồi quyền Quản trị viên cho tài khoản người dùng."""
+    target = repo.get_user_by_id(user_id)
+    if not target:
+        raise HTTPException(status_code=404, detail="Không tìm thấy tài khoản người dùng.")
+    if target.get("id") == manager_user.get("id") and payload.role != "manager":
+        raise HTTPException(status_code=400, detail="Không thể tự hạ quyền của chính mình.")
+
+    repo.update_role(user_id, payload.role)
+    return {
+        "success": True,
+        "message": f"Đã cập nhật quyền '{payload.role}' cho {target.get('email')}.",
+        "user": {
+            "id": target.get("id"),
+            "name": target.get("name"),
+            "email": target.get("email"),
+            "role": payload.role,
+        },
+    }
+
+
+@router.put("/pois/{city}/{stt}")
+def update_poi(city: str, stt: int, payload: POICreateUpdateModel) -> Dict[str, Any]:
+    """Cập nhật thông tin địa điểm hiện có theo thành phố và số thứ tự."""
+    filepath = get_file_for_city(city)
+    if not filepath.exists():
+        raise HTTPException(status_code=404, detail="Không tìm thấy dữ liệu thành phố.")
+
+    with open(filepath, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    target = next((p for p in data if p.get("stt") == stt), None)
+    if not target:
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy địa điểm STT {stt} tại {city}.")
+
+    city_norm = city.strip().lower()
+    city_key = "Đà Lạt" if ("đà lạt" in city_norm or "dalat" in city_norm or "da lat" in city_norm) else "Nha Trang"
+    new_address = (payload.new_address or "").strip()
+    old_address = (target.get("new_address") or "").strip()
+
+    final_lat = float(payload.lat) if payload.lat is not None and payload.lat != 0 else target.get("lat")
+    final_lng = float(payload.lng) if payload.lng is not None and payload.lng != 0 else target.get("lng")
+    if new_address and new_address != old_address and (payload.lat is None or payload.lat == 0):
+        coords = geocode_address(new_address, city_key)
+        if coords:
+            final_lat, final_lng = coords
+
+    target["name"] = payload.name.strip()
+    target["type"] = payload.type
+    target["area"] = (payload.area or target.get("area") or "Trung tâm & Chợ Đêm").strip()
+    target["weather_suitability"] = payload.weather_suitability or target.get("weather_suitability") or "Both"
+    target["vibes"] = payload.vibes if payload.vibes else target.get("vibes", ["Chill"])
+    target["avg_price"] = payload.avg_price
+    target["price_label"] = get_default_price_label(payload.type, payload.avg_price)
+    target["open_time"] = payload.open_time or target.get("open_time", "08:00")
+    target["close_time"] = payload.close_time or target.get("close_time", "18:00")
+    target["rating"] = round(float(payload.rating), 1) if payload.rating is not None else target.get("rating", 4.5)
+    target["new_address"] = new_address or old_address
+    target["lat"] = final_lat
+    target["lng"] = final_lng
+    if payload.link is not None and payload.link.strip():
+        target["link"] = payload.link.strip()
+
+    with open(filepath, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+    return {
+        "success": True,
+        "message": f"Đã cập nhật thành công địa điểm '{target['name']}'!",
+        "poi": target,
     }
 
 

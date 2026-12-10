@@ -10,7 +10,7 @@ mà không cần thay đổi tầng Business Logic hay API routes.
 """
 
 from abc import ABC, abstractmethod
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 
 
 class AuthRepositoryBase(ABC):
@@ -39,6 +39,11 @@ class AuthRepositoryBase(ABC):
     @abstractmethod
     def update_role(self, user_id: str, new_role: str) -> bool:
         """Cập nhật vai trò (traveler/manager) cho người dùng."""
+        pass
+
+    @abstractmethod
+    def list_users(self) -> List[Dict[str, Any]]:
+        """Lấy danh sách tất cả người dùng trong hệ thống."""
         pass
 
     @abstractmethod

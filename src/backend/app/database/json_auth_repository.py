@@ -14,7 +14,7 @@ import threading
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 from src.backend.app.database.base import AuthRepositoryBase
 
@@ -146,6 +146,10 @@ class JsonAuthRepository(AuthRepositoryBase):
             if found:
                 self._save_data_unsafe(data)
             return found
+
+    def list_users(self) -> List[Dict[str, Any]]:
+        data = self._load_data()
+        return [dict(u) for u in data.get("users", [])]
 
     def save_reset_token(self, email: str, token: str, expires_at_iso: str) -> None:
         with self._lock:

@@ -1065,6 +1065,370 @@
       }
     }
   </style>
+  <!-- ENTERPRISE ADMIN CONSOLE OVERRIDES -->
+  <style>
+    body {
+      background: #f4f6f8 !important;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-header {
+      background: #ffffff !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      box-shadow: none !important;
+    }
+
+    .manager-layout {
+      max-width: 1360px !important;
+      margin: 24px auto 48px !important;
+      padding: 0 24px !important;
+    }
+
+    /* Clean Enterprise Header */
+    .admin-hero {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 10px !important;
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    }
+
+    .admin-kicker {
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.08em !important;
+      color: #64748b !important;
+      margin-bottom: 4px !important;
+    }
+
+    .admin-hero h1 {
+      font-size: 20px !important;
+      font-weight: 700 !important;
+      color: #0f172a !important;
+      letter-spacing: -0.01em !important;
+      margin: 0 0 4px !important;
+    }
+
+    .admin-hero p {
+      font-size: 13px !important;
+      color: #64748b !important;
+      margin: 0 !important;
+    }
+
+    .admin-add-btn {
+      background: #0284c7 !important;
+      border-color: #0284c7 !important;
+      color: #ffffff !important;
+      border-radius: 8px !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      padding: 9px 16px !important;
+      box-shadow: 0 1px 2px rgba(2, 132, 199, 0.18) !important;
+    }
+
+    .admin-add-btn:hover {
+      background: #0369a1 !important;
+      border-color: #0369a1 !important;
+    }
+
+    input:focus, select:focus, button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18) !important;
+      border-color: #0284c7 !important;
+    }
+
+    /* Crisp KPI Strip */
+    .metric-grid-4 {
+      gap: 12px !important;
+      margin-bottom: 16px !important;
+    }
+
+    .metric-card-modern {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 10px !important;
+      padding: 16px 18px !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+      transition: border-color 0.15s ease !important;
+    }
+
+    .metric-card-modern:hover {
+      transform: none !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+    }
+
+    .metric-label-modern {
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      color: #64748b !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.03em !important;
+    }
+
+    .metric-icon-box {
+      width: 28px !important;
+      height: 28px !important;
+      border-radius: 6px !important;
+      background: #f1f5f9 !important;
+      color: #475569 !important;
+      font-size: 14px !important;
+    }
+
+    .metric-val-modern {
+      font-size: 24px !important;
+      font-weight: 700 !important;
+      color: #0f172a !important;
+      font-variant-numeric: tabular-nums !important;
+      margin: 6px 0 4px !important;
+    }
+
+    .metric-subtext {
+      font-size: 12px !important;
+      color: #64748b !important;
+    }
+
+    /* Section Heading */
+    .admin-data-heading {
+      margin: 20px 0 10px !important;
+    }
+
+    .admin-data-heading h2 {
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      color: #0f172a !important;
+      margin: 0 !important;
+    }
+
+    .admin-data-heading p {
+      font-size: 12.5px !important;
+      color: #64748b !important;
+      margin: 2px 0 0 !important;
+    }
+
+    /* Unified Toolbar */
+    .controls-panel-modern {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 10px !important;
+      padding: 14px 16px !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+      margin-bottom: 14px !important;
+    }
+
+    .city-segmented {
+      background: #f1f5f9 !important;
+      padding: 3px !important;
+      border-radius: 8px !important;
+      gap: 2px !important;
+    }
+
+    .city-seg-btn {
+      border-radius: 6px !important;
+      padding: 6px 12px !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      color: #475569 !important;
+    }
+
+    .city-seg-btn.active {
+      background: #ffffff !important;
+      color: #0284c7 !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    .city-count-badge {
+      background: #e2e8f0 !important;
+      color: #334155 !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      padding: 1px 6px !important;
+      border-radius: 999px !important;
+    }
+
+    .city-seg-btn.active .city-count-badge {
+      background: #0284c7 !important;
+      color: #ffffff !important;
+    }
+
+    .status-queue-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .status-queue-btn:hover {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .status-queue-btn.active {
+      border-color: #0284c7;
+      background: #f0f9ff;
+      color: #0284c7;
+    }
+
+    /* Crisp Data Table */
+    .table-card-modern {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 10px !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+      overflow: hidden !important;
+    }
+
+    .poi-table th {
+      background: #f8fafc !important;
+      color: #64748b !important;
+      font-size: 11.5px !important;
+      font-weight: 700 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.04em !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      padding: 12px 14px !important;
+      white-space: nowrap !important;
+    }
+
+    .poi-table td {
+      padding: 12px 14px !important;
+      font-size: 13px !important;
+      border-bottom: 1px solid #f1f5f9 !important;
+      color: #1e293b !important;
+      vertical-align: middle !important;
+    }
+
+    .poi-table td:nth-child(4),
+    .poi-table td:nth-child(5),
+    .poi-table td:nth-child(6) {
+      white-space: nowrap !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+
+    .poi-table tbody tr:hover {
+      background: #f8fafc !important;
+    }
+
+    /* Manager theme and responsive data layout */
+    .manager-page {
+      --manager-primary: #003A8C;
+      --manager-hover: #002B69;
+      --manager-accent: #1D5EC4;
+      --manager-tint: #EEF4FC;
+      --manager-border: #C7D8F0;
+      --brand-50: var(--manager-tint);
+      --brand-300: var(--manager-border);
+      --brand-500: var(--manager-accent);
+      --brand-600: var(--manager-primary);
+      --brand-700: var(--manager-primary);
+      --border-light: var(--manager-border);
+      background: #F6F8FB !important;
+      color: #0F172A;
+    }
+
+    .manager-page .app-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--manager-border);
+    }
+
+    .manager-page .nav-brand,
+    .manager-page .admin-hero h1 { color: var(--manager-primary) !important; }
+    .manager-page .brand-icon-box { background: var(--manager-primary); }
+    .manager-page .admin-hero,
+    .manager-page .controls-panel-modern,
+    .manager-page .metric-card-modern { border-color: var(--manager-border) !important; }
+
+    .manager-page .admin-add-btn,
+    .manager-page .btn-primary,
+    .manager-page .city-seg-btn.active,
+    .manager-page .status-queue-btn.active,
+    .manager-page .view-mode-btn.active,
+    .manager-page .chip-filter-btn.active,
+    .manager-page .segment-btn.selected {
+      background: var(--manager-primary) !important;
+      border-color: var(--manager-primary) !important;
+      color: #fff !important;
+      box-shadow: none !important;
+    }
+
+    .manager-page .admin-add-btn:hover,
+    .manager-page .btn-primary:hover {
+      background: var(--manager-hover) !important;
+      border-color: var(--manager-hover) !important;
+    }
+
+    .manager-page :is(input, select, textarea):focus,
+    .manager-page :is(button, a, .table-responsive-box):focus-visible {
+      outline: 2px solid var(--manager-primary);
+      outline-offset: 2px;
+      border-color: var(--manager-primary) !important;
+      box-shadow: none !important;
+    }
+
+    .manager-page .metric-grid-4 { align-items: stretch; gap: 16px !important; }
+    .manager-page .metric-card-modern {
+      display: grid;
+      grid-template-rows: minmax(2.5em, auto) minmax(2.25rem, auto) 1fr;
+      align-content: start;
+      gap: 4px;
+      border-top: 3px solid var(--manager-accent) !important;
+    }
+    .manager-page .metric-card-modern::after { display: none; }
+    .manager-page .metric-label-modern { color: #334155 !important; }
+    .manager-page .metric-val-modern { color: var(--manager-primary) !important; margin: 0 !important; }
+    .manager-page #stat-weather-indoor { font-size: 18px !important; }
+
+    .manager-page .city-segmented,
+    .manager-page .view-mode-wrap { background: var(--manager-tint) !important; }
+    .manager-page .city-count-badge { background: var(--manager-primary) !important; color: #fff !important; }
+    .manager-page :is(.city-seg-btn, .status-queue-btn).active .city-count-badge {
+      background: #fff !important;
+      color: var(--manager-primary) !important;
+    }
+    .manager-page .controls-top-row { gap: 12px; flex-wrap: wrap; }
+    .manager-page .filter-row-modern { justify-content: flex-start; gap: 12px 20px; }
+    .manager-page .search-input-wrap { flex: 1 1 250px; min-width: 0; }
+    .manager-page .filter-chips-group { gap: 8px 16px; }
+    .manager-page .filter-group { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .manager-page .filter-label { color: #334155; font-size: 12px; font-weight: 700; }
+    .manager-page :is(.city-seg-btn, .status-queue-btn, .view-mode-btn, .chip-filter-btn) {
+      min-height: 34px;
+      white-space: nowrap;
+    }
+    .manager-page .chip-filter-btn { border-color: var(--manager-border); }
+
+    .manager-page .table-container-modern { background: #fff; border-color: var(--manager-border); }
+    .manager-page .modern-poi-table { min-width: 1040px; }
+    .manager-page .modern-poi-table thead th { background: var(--manager-tint); color: var(--manager-primary); }
+    .manager-page .modern-poi-table tbody td { color: #0F172A; }
+    .manager-page .modern-poi-table tbody tr:hover { background: var(--manager-tint); }
+    .manager-page .modern-poi-table :is(th, td):is(:nth-child(1), :nth-child(6), :nth-child(7), :nth-child(9)) {
+      white-space: nowrap;
+      word-break: normal;
+      overflow-wrap: normal;
+      font-variant-numeric: tabular-nums;
+    }
+    .manager-page .modern-poi-table td:nth-child(4) { min-width: 108px; word-break: normal; }
+    .manager-page .area-detail { display: block; white-space: nowrap; color: #475569; font-weight: 500; }
+    .manager-page .modern-poi-table .badge-pill-ui { white-space: nowrap; }
+
+    @media (max-width: 600px) {
+      .manager-page .manager-layout { padding-inline: 14px !important; }
+      .manager-page .search-input-wrap { max-width: none; }
+      .manager-page .view-mode-wrap { flex-wrap: wrap; }
+    }
+  </style>
 </head>
 
 <body class="manager-page">
@@ -1083,7 +1447,8 @@
           <span style="font-weight:700; color:var(--slate-900);">Travel Planner</span>
         </div>
         <nav class="admin-nav-links" aria-label="Điều hướng quản trị">
-          <a href="manager.html" aria-current="page">Quản lý địa điểm</a>
+          <a href="manager.html" id="nav-pois-link" aria-current="page">Quản lý địa điểm</a>
+          <a href="#users" id="nav-users-link" onclick="event.preventDefault(); switchToUsers();">Quản lý người dùng</a>
           <a href="manager-reviews.html">Quản lý đánh giá</a>
           <a href="dashboard.html">Tài khoản</a>
         </nav>
@@ -1093,8 +1458,7 @@
       <div style="display:flex; align-items:center; gap:12px;">
         <div id="nav-user-badge" class="user-badge-pill manager" style="display:inline-flex;"
           title="Tài khoản Quản trị viên">
-          <span aria-hidden="true">👤</span>
-          <span id="nav-username" class="user-name-text">Quản Trị Viên Demo (Quản trị viên)</span>
+          <span id="nav-username" class="user-name-text">Tài khoản</span>
         </div>
         <a href="login.html" id="manager-logout" class="btn btn-secondary btn-sm"
           style="font-size:12px; padding:5px 12px; color:var(--slate-600); font-weight:600;"
@@ -1110,7 +1474,7 @@
     <!-- HEADER / OPERATIONS HERO -->
     <section class="admin-hero" aria-labelledby="manager-title">
       <div class="admin-hero-copy">
-        <div class="admin-kicker">Operations workspace</div>
+        <div class="admin-kicker">Quản trị danh mục</div>
         <h1 id="manager-title">Quản lý dữ liệu địa điểm</h1>
         <p>Kiểm soát danh mục POI, dữ liệu không gian và khả năng thích ứng thời tiết cho hành trình Đà Lạt và Nha
           Trang.</p>
@@ -1134,7 +1498,6 @@
       <div class="metric-card-modern">
         <div class="metric-card-header">
           <span class="metric-label-modern">Tổng số địa điểm</span>
-          <div class="metric-icon-box" style="background:#e0f2fe; color:#0284c7;">📍</div>
         </div>
         <div class="metric-val-modern" id="stat-total-pois">--</div>
         <div class="metric-subtext" id="stat-pois-split">
@@ -1146,9 +1509,8 @@
       <div class="metric-card-modern">
         <div class="metric-card-header">
           <span class="metric-label-modern">Đánh giá POI trung bình</span>
-          <div class="metric-icon-box" style="background:#fef3c7; color:#d97706;">⭐</div>
         </div>
-        <div class="metric-val-modern" id="stat-avg-rating" style="color:#b45309;">--</div>
+        <div class="metric-val-modern" id="stat-avg-rating">--</div>
         <div class="metric-subtext" id="stat-city-ratings">
           <span>Tính toán từ toàn bộ POI trong database</span>
         </div>
@@ -1158,9 +1520,8 @@
       <div class="metric-card-modern">
         <div class="metric-card-header">
           <span class="metric-label-modern">Độ phủ thời tiết</span>
-          <div class="metric-icon-box" style="background:#f3e8ff; color:#7c3aed;">🌤️</div>
         </div>
-        <div class="metric-val-modern" id="stat-weather-indoor" style="color:#6d28d9; font-size:20px;">--</div>
+        <div class="metric-val-modern" id="stat-weather-indoor">--</div>
         <div class="metric-subtext" id="stat-weather-breakdown">
           <span>Sẵn sàng cho chế độ trời mưa</span>
         </div>
@@ -1170,9 +1531,8 @@
       <div class="metric-card-modern">
         <div class="metric-card-header">
           <span class="metric-label-modern">Hài lòng khách hàng</span>
-          <div class="metric-icon-box" style="background:#dcfce7; color:#16a34a;">🏆</div>
         </div>
-        <div class="metric-val-modern" id="stat-satisfaction" style="color:#15803d;">--</div>
+        <div class="metric-val-modern" id="stat-satisfaction">--</div>
         <div class="metric-subtext" id="stat-survey-count">
           <span>Dữ liệu khảo sát Likert thực</span>
         </div>
@@ -1190,30 +1550,39 @@
     <div class="controls-panel-modern">
       <!-- TOP CONTROLS ROW -->
       <div class="controls-top-row">
-        <!-- City Segmented Tabs -->
-        <div class="city-segmented" role="tablist" aria-label="Chọn thành phố">
-          <button class="city-seg-btn active" id="tab-dalat" role="tab" aria-selected="true"
-            onclick="switchCity('Đà Lạt')">
-            <span>🌸 Đà Lạt</span>
-            <span class="city-count-badge" id="badge-count-dalat">--</span>
-          </button>
-          <button class="city-seg-btn" id="tab-nhatrang" role="tab" aria-selected="false"
-            onclick="switchCity('Nha Trang')">
-            <span>🏖️ Nha Trang</span>
-            <span class="city-count-badge" id="badge-count-nhatrang">--</span>
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <!-- City Segmented Tabs -->
+          <div class="city-segmented" role="tablist" aria-label="Chọn thành phố">
+            <button class="city-seg-btn active" id="tab-dalat" role="tab" aria-selected="true"
+              onclick="switchCity('Đà Lạt')">
+              <span>Đà Lạt</span>
+              <span class="city-count-badge" id="badge-count-dalat">--</span>
+            </button>
+            <button class="city-seg-btn" id="tab-nhatrang" role="tab" aria-selected="false"
+              onclick="switchCity('Nha Trang')">
+              <span>Nha Trang</span>
+              <span class="city-count-badge" id="badge-count-nhatrang">--</span>
+            </button>
+          </div>
+
+          <!-- Separate Approval Queue Control -->
+          <button class="status-queue-btn" id="tab-pending" role="tab" aria-selected="false"
+            onclick="switchToSubmissions()">
+            <span>Chờ duyệt</span>
+            <span class="city-count-badge" id="badge-count-pending">0</span>
           </button>
         </div>
 
         <!-- View Mode Switcher -->
         <div class="view-mode-wrap" role="group" aria-label="Chế độ xem">
           <button class="view-mode-btn active" id="view-mode-table" onclick="setViewMode('table')">
-            <span>📋 Bảng</span>
+            <span>Bảng</span>
           </button>
           <button class="view-mode-btn" id="view-mode-cards" onclick="setViewMode('cards')">
-            <span>🗂️ Thẻ</span>
+            <span>Thẻ</span>
           </button>
           <button class="view-mode-btn" id="view-mode-map" onclick="setViewMode('map')">
-            <span>🗺️ Bản đồ số</span>
+            <span>Bản đồ số</span>
           </button>
         </div>
       </div>
@@ -1234,31 +1603,29 @@
 
         <!-- Quick Filter Chips -->
         <div class="filter-chips-group">
-          <span style="font-size:12px; font-weight:700; color:var(--slate-400); margin-right:4px;">LOẠI HÌNH:</span>
-          <button class="chip-filter-btn active" data-type="ALL" onclick="setTypeFilter('ALL', this)">Tất cả</button>
-          <button class="chip-filter-btn" data-type="Attraction" onclick="setTypeFilter('Attraction', this)">🏞️ Tham
-            quan</button>
-          <button class="chip-filter-btn" data-type="Restaurant" onclick="setTypeFilter('Restaurant', this)">🍜 Ăn
-            uống</button>
-          <button class="chip-filter-btn" data-type="Café" onclick="setTypeFilter('Café', this)">☕ Cà phê</button>
-          <button class="chip-filter-btn" data-type="Accommodation" onclick="setTypeFilter('Accommodation', this)">🏨
-            Lưu trú</button>
+          <div class="filter-group" role="group" aria-label="Loại hình">
+            <span class="filter-label">Loại hình</span>
+            <button class="chip-filter-btn active" data-type="ALL" onclick="setTypeFilter('ALL', this)">Tất cả</button>
+            <button class="chip-filter-btn" data-type="Attraction" onclick="setTypeFilter('Attraction', this)">Tham quan</button>
+            <button class="chip-filter-btn" data-type="Restaurant" onclick="setTypeFilter('Restaurant', this)">Ăn uống</button>
+            <button class="chip-filter-btn" data-type="Café" onclick="setTypeFilter('Café', this)">Cà phê</button>
+            <button class="chip-filter-btn" data-type="Accommodation" onclick="setTypeFilter('Accommodation', this)">Lưu trú</button>
 
-          <span style="font-size:12px; font-weight:700; color:var(--slate-400); margin-left:8px; margin-right:4px;">THỜI
-            TIẾT:</span>
-          <button class="chip-filter-btn" data-weather="ALL" onclick="setWeatherFilter('ALL', this)"
-            id="btn-weather-all">Tất cả</button>
-          <button class="chip-filter-btn" data-weather="Indoor" onclick="setWeatherFilter('Indoor', this)">🏛️ Trong
-            nhà</button>
-          <button class="chip-filter-btn" data-weather="Outdoor" onclick="setWeatherFilter('Outdoor', this)">🏞️ Ngoài
-            trời</button>
+          </div>
+          <div class="filter-group" role="group" aria-label="Thời tiết">
+            <span class="filter-label">Thời tiết</span>
+            <button class="chip-filter-btn" data-weather="ALL" onclick="setWeatherFilter('ALL', this)"
+              id="btn-weather-all">Tất cả</button>
+            <button class="chip-filter-btn" data-weather="Indoor" onclick="setWeatherFilter('Indoor', this)">Trong nhà</button>
+            <button class="chip-filter-btn" data-weather="Outdoor" onclick="setWeatherFilter('Outdoor', this)">Ngoài trời</button>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- VIEW 1: DATA TABLE -->
     <div class="table-container-modern" id="tableViewContainer">
-      <div class="table-responsive-box">
+      <div class="table-responsive-box" tabindex="0" role="region" aria-label="Bảng địa điểm có thể cuộn ngang">
         <table class="modern-poi-table" aria-label="Danh sách điểm tham quan">
           <thead>
             <tr>
@@ -1266,7 +1633,7 @@
               <th style="min-width:220px;">Tên địa điểm</th>
               <th style="width:120px;">Loại hình</th>
               <th style="width:140px;">Khu vực</th>
-              <th style="width:130px;">Thời tiết (Weather)</th>
+              <th style="width:130px;">Thời tiết</th>
               <th style="width:130px; text-align:right;">Chi phí TB</th>
               <th style="width:90px; text-align:center;">Đánh giá</th>
               <th style="min-width:200px;">Địa chỉ</th>
@@ -1376,19 +1743,19 @@
             <div class="segmented-control">
               <button type="button" class="segment-btn type-btn-item selected" data-type="Attraction"
                 onclick="selectModalType('Attraction')">
-                🏞️ Tham quan
+                Tham quan
               </button>
               <button type="button" class="segment-btn type-btn-item" data-type="Café"
                 onclick="selectModalType('Café')">
-                ☕ Cà phê
+                Cà phê
               </button>
               <button type="button" class="segment-btn type-btn-item" data-type="Restaurant"
                 onclick="selectModalType('Restaurant')">
-                🍜 Ăn uống
+                Ăn uống
               </button>
               <button type="button" class="segment-btn type-btn-item" data-type="Accommodation"
                 onclick="selectModalType('Accommodation')">
-                🏨 Lưu trú
+                Lưu trú
               </button>
             </div>
           </div>
@@ -1401,7 +1768,7 @@
             <div class="segmented-control">
               <button type="button" class="segment-btn weather-btn-item" data-weather="Indoor"
                 onclick="selectModalWeather('Indoor')">
-                🏛️ Trong nhà
+                Trong nhà
               </button>
               <button type="button" class="segment-btn weather-btn-item" data-weather="Outdoor"
                 onclick="selectModalWeather('Outdoor')">
@@ -1506,21 +1873,6 @@
     <span id="toastMsg">Thao tác thành công</span>
   </div>
 
-  <!-- UNIFIED FOOTER -->
-  <footer class="app-footer">
-    <div class="footer-content">
-      <div>
-        <strong>Travel Planner</strong> · Đề tài Tư duy tính toán (CSC10014) · Nhóm 02
-      </div>
-      <div style="display:flex; gap:16px;">
-        <a href="manager.html">Quản lý địa điểm</a>
-        <a href="manager-reviews.html">Quản lý đánh giá</a>
-        <a href="dashboard.html">Tài khoản</a>
-        <a href="terms.html">Điều khoản</a>
-      </div>
-    </div>
-  </footer>
-
   <!-- SCRIPT LOGIC QUẢN TRỊ VIÊN -->
   <script>
     const managerAuth = import("./js/api.js");
@@ -1528,7 +1880,7 @@
       try {
         const { user } = await AuthAPI.getMe();
         if (user?.role !== "manager") throw new Error("Manager access required");
-        document.getElementById("nav-username").textContent = `${user.name} (Quản trị viên)`;
+        document.getElementById("nav-username").textContent = user.name;
         return SessionStorage.getToken();
       } catch {
         window.location.replace("login.html");
@@ -1661,6 +2013,21 @@
       document.getElementById("tab-dalat").setAttribute("aria-selected", String(city === "Đà Lạt"));
       document.getElementById("tab-nhatrang").classList.toggle("active", city === "Nha Trang");
       document.getElementById("tab-nhatrang").setAttribute("aria-selected", String(city === "Nha Trang"));
+      const tabPending = document.getElementById("tab-pending");
+      if (tabPending) {
+        tabPending.classList.remove("active");
+        tabPending.setAttribute("aria-selected", "false");
+      }
+      const tabUsers = document.getElementById("tab-users");
+      if (tabUsers) {
+        tabUsers.classList.remove("active");
+        tabUsers.setAttribute("aria-selected", "false");
+      }
+      const subPanel = document.getElementById("submissionsPanel");
+      if (subPanel) subPanel.style.display = "none";
+      const usersPanel = document.getElementById("usersPanel");
+      if (usersPanel) usersPanel.style.display = "none";
+      setViewMode(currentViewMode);
 
       loadPois();
     };
@@ -1776,9 +2143,9 @@
         if (p.type === "Accommodation") { badgeClass = "badge-hotel"; typeName = "Lưu trú"; }
 
         let weatherClass = "weather-pill-both";
-        let weatherLabel = "🌤️ Cả hai";
-        if (p.weather_suitability === "Indoor") { weatherClass = "weather-pill-indoor"; weatherLabel = "🏛️ Trong nhà"; }
-        if (p.weather_suitability === "Outdoor") { weatherClass = "weather-pill-outdoor"; weatherLabel = "🏞️ Ngoài trời"; }
+        let weatherLabel = "Cả hai";
+        if (p.weather_suitability === "Indoor") { weatherClass = "weather-pill-indoor"; weatherLabel = "Trong nhà"; }
+        if (p.weather_suitability === "Outdoor") { weatherClass = "weather-pill-outdoor"; weatherLabel = "Ngoài trời"; }
 
         const priceText = (p.avg_price || 0) > 0 ? Number(p.avg_price).toLocaleString('vi-VN') + " ₫" : "Miễn phí";
         const tags = (p.vibes || []).slice(0, 2).join(', ');
@@ -1791,12 +2158,13 @@
               ${tags ? `<div style="font-size:11.5px; color:var(--slate-400); margin-top:2px;">Tags: ${tags}</div>` : ''}
             </td>
             <td><span class="badge-pill-ui ${badgeClass}">${typeName}</span></td>
-            <td><span style="font-weight:600; font-size:13px; color:var(--slate-700);">${formatAreaDisplay(p.area)}</span></td>
+            <td><span style="font-weight:600; font-size:13px; color:var(--slate-700);">${formatAreaDisplay(p.area).replace(/ (\([^()]+\))$/, '<span class="area-detail">$1</span>')}</span></td>
             <td><span class="badge-pill-ui ${weatherClass}">${weatherLabel}</span></td>
             <td style="text-align:right; font-family:var(--font-mono); font-weight:700; color:var(--slate-900);">${priceText}</td>
             <td style="text-align:center; font-weight:700; color:#d97706; font-size:13px;">⭐ ${p.rating || '4.5'}</td>
             <td style="font-size:12px; color:var(--slate-500); max-width:240px; line-height:1.4;">${p.new_address || p.old_address || '—'}</td>
             <td style="text-align:center;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openEditPoiModal(${p.stt})" style="font-size:12px; padding:4px 10px; margin-right:4px;">Sửa</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="handleDeletePoi('${currentCity}', ${p.stt}, '${p.name.replace(/'/g, "\\'")}')" style="font-size:12px; padding:4px 10px;">
                 Xóa
               </button>
@@ -1826,10 +2194,10 @@
         if (p.type === "Café") { badgeClass = "badge-cafe"; typeName = "Cà phê"; }
         if (p.type === "Accommodation") { badgeClass = "badge-hotel"; typeName = "Lưu trú"; }
 
-        let weatherLabel = "🌤️ Cả hai";
+        let weatherLabel = "Cả hai";
         let weatherClass = "weather-pill-both";
-        if (p.weather_suitability === "Indoor") { weatherLabel = "🏛️ Trong nhà"; weatherClass = "weather-pill-indoor"; }
-        if (p.weather_suitability === "Outdoor") { weatherLabel = "🏞️ Ngoài trời"; weatherClass = "weather-pill-outdoor"; }
+        if (p.weather_suitability === "Indoor") { weatherLabel = "Trong nhà"; weatherClass = "weather-pill-indoor"; }
+        if (p.weather_suitability === "Outdoor") { weatherLabel = "Ngoài trời"; weatherClass = "weather-pill-outdoor"; }
 
         const priceText = (p.avg_price || 0) > 0 ? Number(p.avg_price).toLocaleString('vi-VN') + " ₫" : "Miễn phí";
 
@@ -1854,6 +2222,7 @@
               <span style="font-family:var(--font-mono); font-weight:700; color:var(--slate-900); font-size:14px;">${priceText}</span>
               <div style="display:flex; gap:8px;">
                 ${p.link ? `<a href="${p.link}" target="_blank" class="btn btn-secondary btn-sm" style="font-size:11.5px; padding:3px 8px;">Bản đồ ↗</a>` : ''}
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openEditPoiModal(${p.stt})" style="font-size:11.5px; padding:3px 8px; margin-right:4px;">Sửa</button>
                 <button type="button" class="btn btn-danger btn-sm" onclick="handleDeletePoi('${currentCity}', ${p.stt}, '${p.name.replace(/'/g, "\\'")}')" style="font-size:11.5px; padding:3px 8px;">Xóa</button>
               </div>
             </div>
@@ -1924,8 +2293,13 @@
       }
     };
 
+    let editingPoiStt = null;
+
     window.openSmartAddModal = function () {
+      editingPoiStt = null;
       const modal = document.getElementById("addPoiModal");
+      const titleEl = document.getElementById("modalTitle");
+      if (titleEl) titleEl.textContent = "✨ Thêm địa điểm mới";
       document.getElementById("modal-city").value = currentCity;
       document.getElementById("modal-name").value = "";
       const addrInput = document.getElementById("modal-address");
@@ -1936,6 +2310,29 @@
       populateAreaOptions(currentCity);
       const priceInput = document.getElementById("modal-price");
       if (priceInput) updatePricePreview(priceInput.value);
+      modal.style.display = "grid";
+    };
+
+    window.openEditPoiModal = function (stt) {
+      const p = currentPois.find(item => item.stt === stt);
+      if (!p) return;
+      editingPoiStt = stt;
+      const modal = document.getElementById("addPoiModal");
+      const titleEl = document.getElementById("modalTitle");
+      if (titleEl) titleEl.textContent = `✏️ Chỉnh sửa: ${p.name}`;
+      document.getElementById("modal-city").value = currentCity;
+      document.getElementById("modal-name").value = p.name || "";
+      document.getElementById("modal-address").value = p.new_address || "";
+      populateAreaOptions(currentCity);
+      const areaEl = document.getElementById("modal-area");
+      if (areaEl && p.area) areaEl.value = p.area;
+      const priceInput = document.getElementById("modal-price");
+      if (priceInput) {
+        priceInput.value = Number(p.avg_price || 0);
+        updatePricePreview(priceInput.value);
+      }
+      const ratingEl = document.getElementById("modal-rating");
+      if (ratingEl) ratingEl.value = p.rating || 4.5;
       modal.style.display = "grid";
     };
 
@@ -2066,14 +2463,19 @@
       btn.textContent = "Đang lưu địa điểm...";
 
       try {
-        const res = await managerFetch("/api/manager/pois", {
-          method: "POST",
+        const isEdit = editingPoiStt !== null;
+        const url = isEdit
+          ? `/api/manager/pois/${encodeURIComponent(city)}/${editingPoiStt}`
+          : "/api/manager/pois";
+        const res = await managerFetch(url, {
+          method: isEdit ? "PUT" : "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
         const data = await res.json();
         if (res.ok) {
-          showToast(`Đã thêm thành công '${name}' vào ${city}!`, "success");
+          showToast(data.message || (isEdit ? `Đã cập nhật '${name}'!` : `Đã thêm thành công '${name}' vào ${city}!`), "success");
+          editingPoiStt = null;
           closeSmartAddModal();
           document.getElementById("addPoiForm").reset();
           updatePricePreview(50000);
@@ -2081,7 +2483,7 @@
           else loadPois();
           loadAnalytics();
         } else {
-          showToast(data.detail || "Không thể thêm địa điểm", "error");
+          showToast(data.detail || "Không thể lưu địa điểm", "error");
         }
       } catch (err) {
         showToast("Lỗi kết nối máy chủ", "error");
@@ -2119,6 +2521,263 @@
     // Khởi chạy ban đầu
     loadAnalytics();
     loadPois();
+    loadPoiSubmissions("pending", true);
+  </script>
+
+  <script>
+    let currentSubStatus = "pending";
+
+    function ensureSubmissionsPanel() {
+      let panel = document.getElementById("submissionsPanel");
+      if (panel) return panel;
+      panel = document.createElement("div");
+      panel.id = "submissionsPanel";
+      panel.style.display = "none";
+      panel.style.marginTop = "18px";
+      panel.innerHTML = `
+        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:20px; box-shadow:0 4px 16px rgba(15,23,42,0.04);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+            <div>
+              <h3 style="margin:0; font-size:17px; font-weight:800; color:#0f172a;">📥 Địa điểm do người dùng đề xuất</h3>
+              <p style="margin:4px 0 0; font-size:13px; color:#64748b;">Duyệt để thêm chính thức vào cơ sở dữ liệu hoặc từ chối nếu chưa đạt chuẩn.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-primary sub-filter-btn" data-status="pending" onclick="loadPoiSubmissions('pending')">Chờ duyệt</button>
+              <button type="button" class="btn btn-sm btn-secondary sub-filter-btn" data-status="approved" onclick="loadPoiSubmissions('approved')">Đã duyệt</button>
+              <button type="button" class="btn btn-sm btn-secondary sub-filter-btn" data-status="rejected" onclick="loadPoiSubmissions('rejected')">Từ chối</button>
+              <button type="button" class="btn btn-sm btn-secondary sub-filter-btn" data-status="all" onclick="loadPoiSubmissions('all')">Tất cả</button>
+            </div>
+          </div>
+          <div id="submissionsList" style="display:grid; gap:12px;"></div>
+        </div>
+      `;
+      const tableWrap = document.getElementById("tableViewContainer");
+      if (tableWrap && tableWrap.parentNode) {
+        tableWrap.parentNode.insertBefore(panel, tableWrap);
+      }
+      return panel;
+    }
+
+    window.switchToSubmissions = function () {
+      document.getElementById("tab-dalat").classList.remove("active");
+      document.getElementById("tab-dalat").setAttribute("aria-selected", "false");
+      document.getElementById("tab-nhatrang").classList.remove("active");
+      document.getElementById("tab-nhatrang").setAttribute("aria-selected", "false");
+      const tabPending = document.getElementById("tab-pending");
+      if (tabPending) {
+        tabPending.classList.add("active");
+        tabPending.setAttribute("aria-selected", "true");
+      }
+
+      document.getElementById("tableViewContainer").style.display = "none";
+      document.getElementById("cardViewContainer").style.display = "none";
+      document.getElementById("mapViewContainer").style.display = "none";
+
+      const panel = ensureSubmissionsPanel();
+      panel.style.display = "block";
+      loadPoiSubmissions(currentSubStatus);
+    };
+
+    window.loadPoiSubmissions = async function (status = "pending", badgeOnly = false) {
+      currentSubStatus = status;
+      try {
+        const res = await fetch(`/api/manager/poi-submissions?status=${encodeURIComponent(status)}`, {
+          headers: authHeaders()
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const badge = document.getElementById("badge-count-pending");
+        if (badge && data.counts) badge.textContent = String(data.counts.pending || 0);
+        if (badgeOnly) return;
+
+        document.querySelectorAll(".sub-filter-btn").forEach(btn => {
+          const active = btn.dataset.status === status;
+          btn.className = `btn btn-sm sub-filter-btn ${active ? "btn-primary" : "btn-secondary"}`;
+        });
+
+        const listEl = document.getElementById("submissionsList");
+        if (!listEl) return;
+        const items = data.submissions || [];
+        if (items.length === 0) {
+          listEl.innerHTML = `<div style="text-align:center; padding:32px; color:#64748b; font-size:14px;">Không có đề xuất nào trong mục này.</div>`;
+          return;
+        }
+
+        const statusBadge = {
+          pending: `<span style="background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:700;">Chờ duyệt</span>`,
+          approved: `<span style="background:#dcfce7; color:#166534; padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:700;">Đã duyệt</span>`,
+          rejected: `<span style="background:#fee2e2; color:#991b1b; padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:700;">Từ chối</span>`
+        };
+
+        listEl.innerHTML = items.map(item => `
+          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; background:#f8fafc;">
+            <div style="min-width:260px; flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <strong style="font-size:15px; color:#0f172a;">${item.name}</strong>
+                ${statusBadge[item.status] || statusBadge.pending}
+              </div>
+              <div style="font-size:13px; color:#475569;">
+                📍 <strong>${item.city}</strong> · ${item.type} · Khu vực: ${item.area || "Trung tâm"} · Chi phí: ${Number(item.avg_price || 0).toLocaleString("vi-VN")} đ
+              </div>
+              <div style="font-size:12.5px; color:#64748b; margin-top:3px;">
+                Địa chỉ: ${item.new_address || "Chưa cung cấp"} · Người gửi: <strong>${item.submitted_by_name || item.submitted_by}</strong>
+              </div>
+              ${item.review_note ? `<div style="font-size:12px; color:#0369a1; margin-top:3px;">Ghi chú duyệt: ${item.review_note}</div>` : ""}
+            </div>
+            ${item.status === "pending" ? `
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-sm btn-primary" onclick="approveSubmission('${item.id}')">Duyệt & Thêm</button>
+                <button type="button" class="btn btn-sm btn-secondary" style="color:#b91c1c; border-color:#fecaca;" onclick="rejectSubmission('${item.id}')">Từ chối</button>
+              </div>
+            ` : ""}
+          </div>
+        `).join("");
+      } catch (e) {}
+    };
+
+    window.approveSubmission = async function (id) {
+      if (!confirm("Xác nhận duyệt và thêm địa điểm này vào danh sách chính thức?")) return;
+      const res = await fetch(`/api/manager/poi-submissions/${encodeURIComponent(id)}/approve`, {
+        method: "POST",
+        headers: { ...authHeaders(), "Content-Type": "application/json" },
+        body: JSON.stringify({ review_note: "Đã duyệt bởi Quản trị viên" })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.detail || "Không thể duyệt đề xuất.");
+        return;
+      }
+      alert(data.message || "Đã duyệt thành công!");
+      loadPoiSubmissions(currentSubStatus);
+      loadAnalytics();
+    };
+
+    window.rejectSubmission = async function (id) {
+      const reason = prompt("Nhập lý do từ chối (tùy chọn):", "Thông tin chưa đầy đủ hoặc trùng lặp");
+      if (reason === null) return;
+      const res = await fetch(`/api/manager/poi-submissions/${encodeURIComponent(id)}/reject`, {
+        method: "POST",
+        headers: { ...authHeaders(), "Content-Type": "application/json" },
+        body: JSON.stringify({ review_note: reason })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.detail || "Không thể từ chối đề xuất.");
+        return;
+      }
+      loadPoiSubmissions(currentSubStatus);
+    };
+
+    // =========================================================================
+    // QUẢN LÝ NGƯỜI DÙNG & PHÂN QUYỀN
+    // =========================================================================
+    function ensureUsersPanel() {
+      let panel = document.getElementById("usersPanel");
+      if (panel) return panel;
+      panel = document.createElement("div");
+      panel.id = "usersPanel";
+      panel.style.display = "none";
+      panel.style.marginTop = "18px";
+      panel.innerHTML = `
+        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:20px; box-shadow:0 4px 16px rgba(15,23,42,0.04);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+            <div>
+              <h3 style="margin:0; font-size:17px; font-weight:800; color:#0f172a;">Quản lý người dùng & Phân quyền</h3>
+              <p style="margin:4px 0 0; font-size:13px; color:#64748b;">Xem danh sách tài khoản và cấp/thu hồi quyền Quản trị viên.</p>
+            </div>
+            <input type="text" id="userSearchInput" class="input-ui" placeholder="Tìm theo tên hoặc email..." style="max-width:260px;" oninput="renderUsersList()">
+          </div>
+          <div id="usersListContainer" style="display:grid; gap:10px;"></div>
+        </div>
+      `;
+      const tableWrap = document.getElementById("tableViewContainer");
+      if (tableWrap && tableWrap.parentNode) {
+        tableWrap.parentNode.insertBefore(panel, tableWrap);
+      }
+      return panel;
+    }
+
+    let cachedUsersList = [];
+
+    window.switchToUsers = function () {
+      ["tab-dalat", "tab-nhatrang", "tab-pending"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.classList.remove("active"); el.setAttribute("aria-selected", "false"); }
+      });
+      const tabUsers = document.getElementById("tab-users");
+      if (tabUsers) { tabUsers.classList.add("active"); tabUsers.setAttribute("aria-selected", "true"); }
+
+      document.getElementById("tableViewContainer").style.display = "none";
+      document.getElementById("cardViewContainer").style.display = "none";
+      document.getElementById("mapViewContainer").style.display = "none";
+      const subPanel = document.getElementById("submissionsPanel");
+      if (subPanel) subPanel.style.display = "none";
+
+      const panel = ensureUsersPanel();
+      panel.style.display = "block";
+      loadManagerUsers();
+    };
+
+    window.loadManagerUsers = async function (badgeOnly = false) {
+      try {
+        const res = await fetch("/api/manager/users", { headers: authHeaders() });
+        if (!res.ok) return;
+        const data = await res.json();
+        cachedUsersList = data.users || [];
+        const badge = document.getElementById("badge-count-users");
+        if (badge && data.counts) badge.textContent = String(data.counts.total || 0);
+        if (!badgeOnly) renderUsersList();
+      } catch (e) {}
+    };
+
+    window.renderUsersList = function () {
+      const container = document.getElementById("usersListContainer");
+      if (!container) return;
+      const q = (document.getElementById("userSearchInput")?.value || "").trim().toLowerCase();
+      const filtered = cachedUsersList.filter(u =>
+        !q || (u.name || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q)
+      );
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:24px; color:#64748b;">Không tìm thấy người dùng nào.</div>`;
+        return;
+      }
+      container.innerHTML = filtered.map(u => {
+        const isMgr = u.role === "manager";
+        const badge = isMgr
+          ? `<span style="background:#dbeafe; color:#1d4ed8; padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:700;">👑 Quản trị viên</span>`
+          : `<span style="background:#f1f5f9; color:#475569; padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:700;">🎒 Du khách</span>`;
+        const nextRole = isMgr ? "traveler" : "manager";
+        const btnLabel = isMgr ? "Chuyển về Du khách" : "Cấp quyền Quản trị";
+        return `
+          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px 16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; background:#f8fafc;">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="font-size:14.5px; color:#0f172a;">${u.name || "Người dùng"}</strong>
+                ${badge}
+              </div>
+              <div style="font-size:12.5px; color:#64748b; margin-top:2px;">${u.email}</div>
+            </div>
+            <button type="button" class="btn btn-sm ${isMgr ? "btn-secondary" : "btn-primary"}" onclick="toggleUserRole('${u.id}', '${nextRole}')">${btnLabel}</button>
+          </div>
+        `;
+      }).join("");
+    };
+
+    window.toggleUserRole = async function (userId, newRole) {
+      const res = await fetch(`/api/manager/users/${encodeURIComponent(userId)}/role`, {
+        method: "PATCH",
+        headers: { ...authHeaders(), "Content-Type": "application/json" },
+        body: JSON.stringify({ role: newRole })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.detail || "Không thể cập nhật quyền.");
+        return;
+      }
+      loadManagerUsers();
+    };
+
+    loadManagerUsers(true);
   </script>
 </body>
 
