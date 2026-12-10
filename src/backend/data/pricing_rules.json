@@ -1,0 +1,22 @@
+{
+  "budget_ratios": {
+    "accommodation_max_ratio": 0.35,
+    "dining_target_ratio": 0.25,
+    "sightseeing_target_ratio": 0.15,
+    "transit_target_ratio": 0.15,
+    "contingency_min_ratio": 0.1
+  },
+  "floor_rates_vnd": {
+    "room_per_night_1_city": 250000,
+    "room_per_night_2_cities": 300000,
+    "meal_per_person_per_day": 150000,
+    "local_transit_per_person_per_day": 50000,
+    "intercity_transit_per_person": 200000,
+    "ticket_per_person_per_day": 50000,
+    "contingency_per_person": 100000
+  },
+  "city_travel_speed_kmh": {
+    "Đà Lạt": 25.0,
+    "Nha Trang": 35.0
+  }
+}

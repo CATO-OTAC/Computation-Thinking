@@ -1,0 +1,316 @@
+{
+  "SOLO": {
+    "audience_type": "SOLO",
+    "label": "Đi một mình (Solo Traveler)",
+    "description": "Nhịp độ linh hoạt, khởi hành nhẹ nhàng lúc 08:00, ưu tiên quán cà phê đẹp, bảo tàng, góc chụp ảnh nghệ thuật và ẩm thực bản địa.",
+    "pacing_rules": {
+      "max_daily_travel_minutes": 35,
+      "prefer_quiet_chill": true,
+      "accommodation_budget_ratio": 0.3
+    },
+    "slots": [
+      {
+        "slot_index": 1,
+        "start_time": "08:00",
+        "end_time": "09:00",
+        "activity_label": "Bữa Sáng Địa Phương",
+        "allowed_types": [
+          "Restaurant"
+        ],
+        "required_meal_role": "BREAKFAST",
+        "preferred_vibes": [
+          "Local_Food",
+          "Traditional",
+          "Budget_Friendly"
+        ]
+      },
+      {
+        "slot_index": 2,
+        "start_time": "09:15",
+        "end_time": "11:30",
+        "activity_label": "Khám Phá Văn Hóa & Cảnh Quan Sáng",
+        "allowed_types": [
+          "Attraction"
+        ],
+        "required_meal_role": null,
+        "preferred_vibes": [
+          "Cultural",
+          "Nature",
+          "Photography",
+          "Sightseeing"
+        ]
+      },
+      {
+        "slot_index": 3,
+        "start_time": "11:45",
+        "end_time": "13:30",
+        "activity_label": "Bữa Trưa Đặc Sản",
+        "allowed_types": [
+          "Restaurant"
+        ],
+        "required_meal_role": "LUNCH_DINNER",
+        "preferred_vibes": [
+          "Culinary",
+          "Local_Food",
+          "Cozy"
+        ]
+      },
+      {
+        "slot_index": 4,
+        "start_time": "14:00",
+        "end_time": "16:30",
+        "activity_label": "Cà Phê Chill & Góc Đọc Sách / Săn Ảnh",
+        "allowed_types": [
+          "Café",
+          "Attraction"
+        ],
+        "required_meal_role": "CAFE_CHILL",
+        "preferred_vibes": [
+          "Chill",
+          "Healing",
+          "Photography",
+          "View_Hunting"
+        ]
+      },
+      {
+        "slot_index": 5,
+        "start_time": "16:30",
+        "end_time": "18:00",
+        "activity_label": "Nghỉ Ngơi Tại Nơi Lưu Trú",
+        "allowed_types": [
+          "Accommodation"
+        ],
+        "required_meal_role": null,
+        "preferred_vibes": []
+      },
+      {
+        "slot_index": 6,
+        "start_time": "18:30",
+        "end_time": "21:00",
+        "activity_label": "Bữa Tối & Dạo Phố Đêm Tự Do",
+        "allowed_types": [
+          "Restaurant",
+          "Café",
+          "Attraction"
+        ],
+        "required_meal_role": "LUNCH_DINNER",
+        "fallback_meal_roles": [
+          "NIGHT_FOOD_STROLL",
+          "CAFE_CHILL"
+        ],
+        "preferred_vibes": [
+          "Local_Food",
+          "Chill",
+          "Trending"
+        ]
+      }
+    ]
+  },
+  "FAMILY": {
+    "audience_type": "FAMILY",
+    "label": "Gia đình (Có trẻ nhỏ / Người lớn tuổi)",
+    "description": "Lịch trình thong thả, hạn chế leo dốc xa, nghỉ trưa dài và về khách sạn nghỉ sớm lúc 16:00, ưu tiên nhà hàng rộng rãi và điểm tham quan an toàn.",
+    "pacing_rules": {
+      "max_daily_travel_minutes": 25,
+      "prefer_quiet_chill": true,
+      "accommodation_budget_ratio": 0.35
+    },
+    "slots": [
+      {
+        "slot_index": 1,
+        "start_time": "08:00",
+        "end_time": "09:00",
+        "activity_label": "Bữa Sáng Gia Đình Thoải Mái",
+        "allowed_types": [
+          "Restaurant"
+        ],
+        "required_meal_role": "BREAKFAST",
+        "preferred_vibes": [
+          "Traditional",
+          "Cozy",
+          "Local_Food"
+        ]
+      },
+      {
+        "slot_index": 2,
+        "start_time": "09:15",
+        "end_time": "11:30",
+        "activity_label": "Tham Quan Thiên Nhiên & Kiến Trúc Nhẹ Nhàng",
+        "allowed_types": [
+          "Attraction"
+        ],
+        "required_meal_role": null,
+        "preferred_vibes": [
+          "Nature",
+          "Sightseeing",
+          "Cultural",
+          "Relaxation"
+        ]
+      },
+      {
+        "slot_index": 3,
+        "start_time": "11:30",
+        "end_time": "14:00",
+        "activity_label": "Bữa Trưa Quây Quần & Nghỉ Trưa",
+        "allowed_types": [
+          "Restaurant"
+        ],
+        "required_meal_role": "LUNCH_DINNER",
+        "preferred_vibes": [
+          "Cozy",
+          "Traditional",
+          "Culinary"
+        ]
+      },
+      {
+        "slot_index": 4,
+        "start_time": "14:00",
+        "end_time": "16:00",
+        "activity_label": "Tham Quan Nhẹ / Vườn Cà Phê Gia Đình",
+        "allowed_types": [
+          "Attraction",
+          "Café"
+        ],
+        "required_meal_role": "CAFE_CHILL",
+        "preferred_vibes": [
+          "Nature",
+          "Relaxation",
+          "Cozy"
+        ]
+      },
+      {
+        "slot_index": 5,
+        "start_time": "16:00",
+        "end_time": "18:00",
+        "activity_label": "Về Nơi Lưu Trú Nghỉ Ngơi Sớm",
+        "allowed_types": [
+          "Accommodation"
+        ],
+        "required_meal_role": null,
+        "preferred_vibes": []
+      },
+      {
+        "slot_index": 6,
+        "start_time": "18:00",
+        "end_time": "20:15",
+        "activity_label": "Bữa Tối Ấm Cúng Gần Nơi Ở",
+        "allowed_types": [
+          "Restaurant"
+        ],
+        "required_meal_role": "LUNCH_DINNER",
+        "preferred_vibes": [
+          "Cozy",
+          "Culinary",
+          "Traditional"
+        ]
+      }
+    ]
+  },
+  "FRIENDS": {
+    "audience_type": "FRIENDS",
+    "label": "Nhóm bạn (Năng động & Check-in)",
+    "description": "Khởi hành sớm lúc 07:30 để tối đa trải nghiệm, ưu tiên điểm check-in hot, hoạt động ngoài trời, lẩu/nướng tụ tập và khám phá phố đêm.",
+    "pacing_rules": {
+      "max_daily_travel_minutes": 40,
+      "prefer_quiet_chill": false,
+      "accommodation_budget_ratio": 0.3
+    },
+    "slots": [
+      {
+        "slot_index": 1,
+        "start_time": "07:30",
+        "end_time": "08:30",
+        "activity_label": "Bữa Sáng Nạp Năng Lượng",
+        "allowed_types": [
+          "Restaurant"
+        ],
+        "required_meal_role": "BREAKFAST",
+        "preferred_vibes": [
+          "Local_Food",
+          "Culinary",
+          "Budget_Friendly"
+        ]
+      },
+      {
+        "slot_index": 2,
+        "start_time": "08:45",
+        "end_time": "11:30",
+        "activity_label": "Khám Phá & Trải Nghiệm Năng Động",
+        "allowed_types": [
+          "Attraction"
+        ],
+        "required_meal_role": null,
+        "preferred_vibes": [
+          "Adventure",
+          "View_Hunting",
+          "Photography",
+          "Trending"
+        ]
+      },
+      {
+        "slot_index": 3,
+        "start_time": "11:30",
+        "end_time": "13:30",
+        "activity_label": "Bữa Trưa Đặc Sản Địa Phương",
+        "allowed_types": [
+          "Restaurant"
+        ],
+        "required_meal_role": "LUNCH_DINNER",
+        "preferred_vibes": [
+          "Local_Food",
+          "Culinary",
+          "Casual"
+        ]
+      },
+      {
+        "slot_index": 4,
+        "start_time": "13:45",
+        "end_time": "16:30",
+        "activity_label": "Check-in Điểm Hot / Cà Phê Săn Mây - Hoàng Hôn",
+        "allowed_types": [
+          "Attraction",
+          "Café"
+        ],
+        "required_meal_role": "CAFE_CHILL",
+        "preferred_vibes": [
+          "Trending",
+          "Photography",
+          "View_Hunting",
+          "Chill"
+        ]
+      },
+      {
+        "slot_index": 5,
+        "start_time": "16:30",
+        "end_time": "18:00",
+        "activity_label": "Nghỉ Ngơi & Thay Đồ Tại Nơi Lưu Trú",
+        "allowed_types": [
+          "Accommodation"
+        ],
+        "required_meal_role": null,
+        "preferred_vibes": []
+      },
+      {
+        "slot_index": 6,
+        "start_time": "18:30",
+        "end_time": "21:30",
+        "activity_label": "Tiệc Lẩu / Nướng Tụ Tập & Chợ Đêm",
+        "allowed_types": [
+          "Restaurant",
+          "Attraction",
+          "Café"
+        ],
+        "required_meal_role": "LUNCH_DINNER",
+        "fallback_meal_roles": [
+          "NIGHT_FOOD_STROLL"
+        ],
+        "preferred_vibes": [
+          "Culinary",
+          "Local_Food",
+          "Vibrant",
+          "Trending"
+        ]
+      }
+    ]
+  }
+}

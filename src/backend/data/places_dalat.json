@@ -1,586 +1,3151 @@
 [
   {
     "stt": 1,
-    "name": "Dalat Wonder Resort",
-    "type": "Accommodation",
-    "area": "Tuyen Lam",
-    "weather_suitability": "Both",
+    "name": "Tuyen Lam Lake",
+    "new_address": "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 4, Đà Lạt, Lâm Đồng",
+    "original_type": "Natural Lake / Ecotourism Site",
+    "type": "Attraction",
     "vibes": [
-      "Relaxation",
-      "Luxury",
+      "Natural",
       "Nature",
-      "Romantic"
+      "Romantic",
+      "Healing",
+      "Relaxation",
+      "Chill",
+      "Sightseeing"
     ],
-    "avg_price": 1200000,
+    "avg_price": 0,
+    "price_note": "Free for general entry",
     "open_time": "00:00",
     "close_time": "23:59",
-    "rating": 4.5,
-    "lat": 11.8973,
-    "lng": 108.4168,
-    "new_address": "Hoa Hồng, Phường 4, Hồ Tuyền Lâm, Đà Lạt",
-    "link": "https://maps.google.com/?q=Dalat+Wonder+Resort"
+    "rating": 4.6,
+    "lat": 11.9038,
+    "lng": 108.4352,
+    "link": "https://maps.app.goo.gl/XwGRwfr5i2hueQMV6",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
   },
   {
     "stt": 2,
-    "name": "Khách Sạn Mường Thanh Holiday Đà Lạt",
-    "type": "Accommodation",
-    "area": "City Center",
-    "weather_suitability": "Both",
+    "name": "Datanla Waterfalls",
+    "new_address": "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "QL20 Đèo Prenn, Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Natural Waterfall / Adventure Park",
+    "type": "Attraction",
     "vibes": [
-      "Luxury",
-      "Comfort",
+      "Natural",
+      "Nature",
+      "Vibrant",
+      "Adventure",
       "Sightseeing"
     ],
-    "avg_price": 850000,
-    "open_time": "00:00",
-    "close_time": "23:59",
+    "avg_price": 80000,
+    "price_note": "80,000 VND per adult; 50,000 VND per child",
+    "open_time": "07:30",
+    "close_time": "17:00",
     "rating": 4.4,
-    "lat": 11.9429,
-    "lng": 108.4418,
-    "new_address": "42 Đường Phan Bội Châu, Phường 1, Đà Lạt",
-    "link": "https://maps.google.com/?q=Muong+Thanh+Dalat"
+    "lat": 11.9016,
+    "lng": 108.4494,
+    "link": "https://maps.app.goo.gl/wMiA51wwvhZepEDA7",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
   },
   {
     "stt": 3,
-    "name": "Khách Sạn Phố Núi Đà Lạt",
-    "type": "Accommodation",
-    "area": "City Center",
-    "weather_suitability": "Both",
+    "name": "Dalat Wonderland Theme Park",
+    "new_address": "Khu du lịch Quốc gia Hồ Tuyền Lâm, 19 Đ. Hoa Hồng, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Khu du lịch Quốc gia Hồ Tuyền Lâm, 19 Đ. Hoa Hồng, Phường 4, Đà Lạt, Lâm Đồng",
+    "original_type": "Amusement Park / Theme Park",
+    "type": "Attraction",
     "vibes": [
-      "Budget_Friendly",
-      "Sightseeing",
-      "Chill"
+      "Vibrant",
+      "Playful",
+      "Adventure",
+      "Trending",
+      "Photography"
     ],
-    "avg_price": 450000,
-    "open_time": "00:00",
-    "close_time": "23:59",
-    "rating": 4.2,
-    "lat": 11.9392,
-    "lng": 108.4375,
-    "new_address": "46 Đường Nguyễn Chí Thanh, Phường 1, Đà Lạt",
-    "link": "https://maps.google.com/?q=Pho+Nui+Hotel+Dalat"
+    "avg_price": 300000,
+    "price_note": "300.000 VND per person",
+    "open_time": "08:00",
+    "close_time": "17:00",
+    "rating": 3.9,
+    "lat": 11.8942,
+    "lng": 108.4235,
+    "link": "https://maps.app.goo.gl/mrqoiq4rdqFhsy536",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 180,
+    "weather_suitability": "Outdoor"
   },
   {
     "stt": 4,
-    "name": "Homestay Nhà Của Gió",
-    "type": "Accommodation",
-    "area": "Cau Dat / Trai Mat",
-    "weather_suitability": "Both",
+    "name": "Cau Dat Tea Hill",
+    "new_address": "Xuân Trường, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Xuân Trường, Phường 4, Đà Lạt, Lâm Đồng",
+    "original_type": "Plantation / Scenic Nature Site",
+    "type": "Attraction",
     "vibes": [
-      "Chill",
+      "Natural",
       "Nature",
       "Romantic",
-      "Budget_Friendly"
+      "View_Hunting",
+      "Sunrise-view",
+      "Photography"
     ],
-    "avg_price": 350000,
-    "open_time": "00:00",
-    "close_time": "23:59",
-    "rating": 4.6,
-    "lat": 11.9388,
-    "lng": 108.4901,
-    "new_address": "Hẻm 66 Hùng Vương, Trại Mát, Đà Lạt",
-    "link": "https://maps.google.com/?q=Nha+Cua+Gio+Homestay+Dalat"
+    "avg_price": 0,
+    "price_note": "Free for general entry",
+    "open_time": "06:00",
+    "close_time": "18:00",
+    "rating": 4.4,
+    "lat": 11.8895,
+    "lng": 108.5553,
+    "link": "https://maps.app.goo.gl/VKpMqTfUNowsyDoX9",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
   },
   {
     "stt": 5,
-    "name": "Quảng Trường Lâm Viên & Nụ Hoa Atiso",
+    "name": "Langbiang Mountain",
+    "new_address": "Phường Lang Biang - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Thị trấn Lạc Dương, Huyện Lạc Dương, Lâm Đồng",
+    "original_type": "Mountain Peak / Nature Reserve",
     "type": "Attraction",
-    "area": "City Center",
-    "weather_suitability": "Both",
     "vibes": [
-      "Trending",
-      "Photography",
+      "Natural",
+      "Nature",
+      "Adventure",
+      "View_Hunting",
       "Sightseeing"
     ],
-    "avg_price": 0,
-    "open_time": "06:00",
-    "close_time": "23:00",
-    "rating": 4.6,
-    "lat": 11.9382,
-    "lng": 108.4448,
-    "new_address": "Trần Quốc Toản, Phường 10, Đà Lạt",
-    "link": "https://maps.google.com/?q=Quảng+Trường+Lâm+Viên+Đà+Lạt"
+    "avg_price": 50000,
+    "price_note": "50.000 VND per person",
+    "open_time": "07:30",
+    "close_time": "17:00",
+    "rating": 4.1,
+    "lat": 12.0468,
+    "lng": 108.4384,
+    "link": "https://maps.app.goo.gl/tcmcy6obySrh5fee9",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 180,
+    "weather_suitability": "Outdoor"
   },
   {
     "stt": 6,
-    "name": "Ga Đà Lạt (Di Tích Lịch Sử)",
+    "name": "Clay Tunnel Dalat",
+    "new_address": "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 4, Đà Lạt, Lâm Đồng",
+    "original_type": "Art Exhibition / Tourist Attraction",
     "type": "Attraction",
-    "area": "City Center",
-    "weather_suitability": "Both",
     "vibes": [
-      "Cultural",
+      "Artistic",
       "Photography",
-      "Sightseeing"
+      "Trending",
+      "Sightseeing",
+      "Cultural"
     ],
-    "avg_price": 10000,
-    "open_time": "07:00",
-    "close_time": "17:30",
-    "rating": 4.4,
-    "lat": 11.9416,
-    "lng": 108.4551,
-    "new_address": "1 Đường Quang Trung, Phường 10, Đà Lạt",
-    "link": "https://maps.google.com/?q=Ga+Đà+Lạt"
+    "avg_price": 120000,
+    "price_note": "120.000 VND per person",
+    "open_time": "07:30",
+    "close_time": "17:00",
+    "rating": 4.2,
+    "lat": 11.8878,
+    "lng": 108.4145,
+    "link": "https://maps.app.goo.gl/QTu84eQrznujBxABA",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
   },
   {
     "stt": 7,
-    "name": "Dinh III Bảo Đại (Biệt Điện Mùa Hè)",
+    "name": "Xuan Huong Lake",
+    "new_address": "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 1 trung tâm thành phố Đà Lạt, tỉnh Lâm Đồng",
+    "original_type": "City Center Lake / Public Park",
     "type": "Attraction",
-    "area": "City Center",
-    "weather_suitability": "Indoor",
     "vibes": [
-      "Cultural",
-      "Sightseeing",
-      "Photography"
+      "Romantic",
+      "Natural",
+      "Nature",
+      "Chill",
+      "Sightseeing"
     ],
-    "avg_price": 40000,
-    "open_time": "07:30",
-    "close_time": "17:00",
-    "rating": 4.3,
-    "lat": 11.9304,
-    "lng": 108.4299,
-    "new_address": "1 Đường Triệu Việt Vương, Phường 4, Đà Lạt",
-    "link": "https://maps.google.com/?q=Dinh+3+Bảo+Đại+Đà+Lạt"
+    "avg_price": 0,
+    "price_note": "Free for general entry",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.7,
+    "lat": 11.9436,
+    "lng": 108.4426,
+    "link": "https://maps.app.goo.gl/wMiA51wwvhZepEDA7",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
   },
   {
     "stt": 8,
-    "name": "Bảo Tàng Lâm Đồng & Cung Nam Phương",
+    "name": "Dalat Station",
+    "new_address": "7a Nguyễn Trãi, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "7a Nguyễn Trãi, Phường 10, Đà Lạt, Lâm Đồng",
+    "original_type": "Historical Landmark / Heritage Train Station",
     "type": "Attraction",
-    "area": "City Center",
-    "weather_suitability": "Indoor",
     "vibes": [
+      "Historical",
+      "Vintage",
       "Cultural",
-      "Sightseeing",
-      "Chill"
+      "Photography",
+      "Sightseeing"
     ],
-    "avg_price": 30000,
-    "open_time": "07:30",
-    "close_time": "17:00",
-    "rating": 4.3,
-    "lat": 11.9366,
-    "lng": 108.4633,
-    "new_address": "4 Đường Hùng Vương, Phường 10, Đà Lạt",
-    "link": "https://maps.google.com/?q=Bảo+Tàng+Lâm+Đồng"
+    "avg_price": 50000,
+    "price_note": "50.000 VND per person",
+    "open_time": "07:00",
+    "close_time": "18:00",
+    "rating": 4.1,
+    "lat": 11.9421,
+    "lng": 108.4547,
+    "link": "https://maps.app.goo.gl/S2NYeZ7Lv3ytQbPx9",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
   },
   {
     "stt": 9,
-    "name": "Vườn Hoa Thành Phố Đà Lạt",
+    "name": "Pongour Waterfalls",
+    "new_address": "Thôn Tân Nghĩa, Xã Ninh Gia, Tỉnh Lâm Đồng",
+    "old_address": "Thôn Tân Nghĩa, xã Ninh Gia, huyện Đức Trọng, tỉnh Lâm Đồng",
+    "original_type": "Natural Waterfall / Scenic Landscape",
     "type": "Attraction",
-    "area": "City Center",
-    "weather_suitability": "Outdoor",
     "vibes": [
+      "Natural",
       "Nature",
-      "Sightseeing",
+      "Healing",
+      "Relaxation",
       "Photography"
     ],
-    "avg_price": 100000,
+    "avg_price": 20000,
+    "price_note": "20.000 VND per person",
     "open_time": "07:00",
-    "close_time": "18:00",
-    "rating": 4.2,
-    "lat": 11.9507,
-    "lng": 108.4519,
-    "new_address": "Đường Trần Nhân Tông, Phường 8, Đà Lạt",
-    "link": "https://maps.google.com/?q=Vườn+Hoa+Thành+Phố+Đà+Lạt"
+    "close_time": "17:30",
+    "rating": 4.4,
+    "lat": 11.6889,
+    "lng": 108.2683,
+    "link": "https://maps.app.goo.gl/YsWmsoX1osbdPN3H9",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
   },
   {
     "stt": 10,
-    "name": "Chợ Đêm Đà Lạt (Chợ Âm Phủ)",
+    "name": "Dalat Market",
+    "new_address": "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Đường Nguyễn Thị Minh Khai, Phường 1, Đà Lạt, Lâm Đồng",
+    "original_type": "Central Market / Commercial Hub",
     "type": "Attraction",
-    "area": "City Center",
-    "weather_suitability": "Both",
     "vibes": [
+      "Vibrant",
+      "Vintage",
       "Local_Food",
       "Culinary",
-      "Trending",
-      "Sightseeing"
+      "Cultural",
+      "Budget_Friendly"
     ],
     "avg_price": 0,
-    "open_time": "17:00",
-    "close_time": "23:30",
-    "rating": 4.3,
-    "lat": 11.9424,
-    "lng": 108.4371,
-    "new_address": "Đường Nguyễn Thị Minh Khai, Phường 1, Đà Lạt",
-    "link": "https://maps.google.com/?q=Chợ+Đêm+Đà+Lạt"
+    "price_note": "Free for general entry",
+    "open_time": "06:00",
+    "close_time": "22:00",
+    "rating": 4.5,
+    "lat": 11.9427,
+    "lng": 108.4375,
+    "link": "https://maps.app.goo.gl/gim7DwApDgeSVyUT8",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
   },
   {
     "stt": 11,
-    "name": "Biệt Thự Hằng Nga (Crazy House)",
-    "type": "Attraction",
-    "area": "City Center",
-    "weather_suitability": "Both",
+    "name": "Lẩu gà lá é Tao Ngộ",
+    "new_address": "10Bis Ba Tháng Tư, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "10Bis Ba Tháng Tư, Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Local Eatery / Specialty Restaurant",
+    "type": "Restaurant",
     "vibes": [
-      "Trending",
-      "Photography",
-      "Adventure"
+      "Cozy",
+      "Culinary",
+      "Local_Food",
+      "Casual"
     ],
-    "avg_price": 80000,
-    "open_time": "08:30",
-    "close_time": "19:00",
-    "rating": 4.4,
-    "lat": 11.9348,
-    "lng": 108.4309,
-    "new_address": "3 Đường Huỳnh Thúc Kháng, Phường 4, Đà Lạt",
-    "link": "https://maps.google.com/?q=Crazy+House+Dalat"
+    "avg_price": 140000,
+    "price_note": "200.000 VND - 350.000 VND / nồi",
+    "open_time": "08:00",
+    "close_time": "22:00",
+    "rating": 4.1,
+    "lat": 11.9331,
+    "lng": 108.4452,
+    "link": "https://maps.app.goo.gl/Bhxws8o6oCTvD2AF9",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
   },
   {
     "stt": 12,
-    "name": "Thiền Viện Trúc Lâm Đà Lạt",
-    "type": "Attraction",
-    "area": "Tuyen Lam",
-    "weather_suitability": "Outdoor",
+    "name": "Bánh căn Lệ Yersin",
+    "new_address": "27/44 Đường Yersin, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "27/44 Đường Yersin, Phường 10, Thành phố Đà Lạt, Tỉnh Lâm Đồng",
+    "original_type": "Local Street Food Stall",
+    "type": "Restaurant",
     "vibes": [
-      "Cultural",
-      "Relaxation",
-      "Nature"
+      "Traditional",
+      "Cozy",
+      "Local_Food",
+      "Culinary",
+      "Budget_Friendly"
     ],
-    "avg_price": 0,
-    "open_time": "07:00",
-    "close_time": "17:00",
-    "rating": 4.6,
-    "lat": 11.9044,
-    "lng": 108.4357,
-    "new_address": "Đường Trúc Lâm Yên Tử, Phường 3, Đà Lạt",
-    "link": "https://maps.google.com/?q=Thuyền+Viện+Trúc+Lâm+Đà+Lạt"
+    "avg_price": 40000,
+    "price_note": "20.000 - 60.000 VNĐ/phần (nghỉ tối Chủ Nhật)",
+    "open_time": "06:30",
+    "close_time": "15:30",
+    "rating": 4.3,
+    "lat": 11.9404,
+    "lng": 108.4519,
+    "link": "https://maps.app.goo.gl/h4WAQxRx35YEP25S6",
+    "meal_roles": [
+      "BREAKFAST"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 45,
+    "weather_suitability": "Indoor"
   },
   {
     "stt": 13,
-    "name": "Hồ Tuyền Lâm & Bến Thuyền Kayak",
-    "type": "Attraction",
-    "area": "Tuyen Lam",
-    "weather_suitability": "Outdoor",
+    "name": "Bánh mì xíu mại Hồng",
+    "new_address": "72 Đường Yersin, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "72 Đường Yersin, Phường 10, Thành phố Đà Lạt, Tỉnh Lâm Đồng",
+    "original_type": "Local Breakfast / Street Food",
+    "type": "Restaurant",
     "vibes": [
-      "Nature",
-      "Relaxation",
-      "Adventure",
-      "Romantic"
+      "Traditional",
+      "Local_Food",
+      "Culinary",
+      "Budget_Friendly"
     ],
-    "avg_price": 50000,
-    "open_time": "07:00",
-    "close_time": "17:30",
-    "rating": 4.7,
-    "lat": 11.8988,
-    "lng": 108.4274,
-    "new_address": "Khu du lịch Hồ Tuyền Lâm, Phường 4, Đà Lạt",
-    "link": "https://maps.google.com/?q=Hồ+Tuyền+Lâm+Đà+Lạt"
+    "avg_price": 20000,
+    "price_note": "10.000 VND - 20.000 VND",
+    "open_time": "06:00",
+    "close_time": "12:00",
+    "rating": 4.3,
+    "lat": 11.9398,
+    "lng": 108.4526,
+    "link": "https://maps.app.goo.gl/EMHFAEG2odZ6gnuTA",
+    "meal_roles": [
+      "BREAKFAST"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 45,
+    "weather_suitability": "Indoor"
   },
   {
     "stt": 14,
-    "name": "Đường Hầm Điêu Khắc (Đất Sét)",
-    "type": "Attraction",
-    "area": "Tuyen Lam",
-    "weather_suitability": "Outdoor",
+    "name": "Bánh ướt lòng gà Long",
+    "new_address": "202/2/5 Phan Đình Phùng, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "202/2/5 Phan Đình Phùng, Phường 2, Đà Lạt, Lâm Đồng",
+    "original_type": "Local Specialty Eatery",
+    "type": "Restaurant",
     "vibes": [
-      "Photography",
-      "Sightseeing",
-      "Trending"
+      "Casual",
+      "Local_Food",
+      "Culinary",
+      "Budget_Friendly"
     ],
-    "avg_price": 90000,
-    "open_time": "07:30",
-    "close_time": "17:00",
-    "rating": 4.2,
-    "lat": 11.8841,
-    "lng": 108.4116,
-    "new_address": "Khu du lịch Hồ Tuyền Lâm, Phường 4, Đà Lạt",
-    "link": "https://maps.google.com/?q=Đường+Hầm+Điêu+Khắc+Đà+Lạt"
+    "avg_price": 35000,
+    "price_note": "25.000 VNĐ - 45.000 VNĐ/suất",
+    "open_time": "06:30",
+    "close_time": "18:00",
+    "rating": 4.0,
+    "lat": 11.9482,
+    "lng": 108.4368,
+    "link": "https://maps.app.goo.gl/psdUVMWdBTuqg9KD6",
+    "meal_roles": [
+      "BREAKFAST",
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
   },
   {
     "stt": 15,
-    "name": "Khu Du Lịch Thác Datanla & Máng Trượt",
-    "type": "Attraction",
-    "area": "Tuyen Lam",
-    "weather_suitability": "Outdoor",
+    "name": "Chạm Kem Bơ",
+    "new_address": "Số 27 Nguyễn Trãi, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Số 27 Nguyễn Trãi, Phường 9, Đà Lạt (Đối diện Ga Đà Lạt)",
+    "original_type": "Dessert / Cafe Shop",
+    "type": "Café",
     "vibes": [
-      "Adventure",
-      "Nature",
-      "Trending"
+      "Sweet",
+      "Relaxing",
+      "Chill",
+      "Culinary",
+      "Budget_Friendly"
     ],
-    "avg_price": 220000,
-    "open_time": "07:00",
-    "close_time": "17:00",
-    "rating": 4.5,
-    "lat": 11.9029,
-    "lng": 108.4478,
-    "new_address": "Quốc lộ 20 Đèo Prenn, Phường 3, Đà Lạt",
-    "link": "https://maps.google.com/?q=Thác+Datanla+Đà+Lạt"
+    "avg_price": 30000,
+    "price_note": "25.000 VNĐ - 35.000 VNĐ/món",
+    "open_time": "09:00",
+    "close_time": "22:30",
+    "rating": 4.7,
+    "lat": 11.9426,
+    "lng": 108.4541,
+    "link": "https://maps.app.goo.gl/iZiycQVwdu6o3hVk7",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
   },
   {
     "stt": 16,
-    "name": "Đồi Chè Cầu Đất & Tuabin Gió",
-    "type": "Attraction",
-    "area": "Cau Dat / Trai Mat",
-    "weather_suitability": "Outdoor",
+    "name": "Lài Cafe",
+    "new_address": "Hẻm 12 Phù Đổng Thiên Vương, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Hẻm 12 Phù Đổng Thiên Vương, Phường 8, Thành phố Đà Lạt",
+    "original_type": "Specialty Coffee / Hidden Cafe",
+    "type": "Café",
     "vibes": [
-      "Nature",
+      "Cozy",
+      "Chill",
+      "Relaxation",
+      "Photography"
+    ],
+    "avg_price": 32000,
+    "price_note": "29.000 - 35.000 VND",
+    "open_time": "08:00",
+    "close_time": "20:00",
+    "rating": 4.8,
+    "lat": 11.9585,
+    "lng": 108.4439,
+    "link": "https://maps.app.goo.gl/DgFmXkEQgKw1Xt3D8",
+    "meal_roles": [
+      "CAFE_CHILL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 17,
+    "name": "Góc của Tùng",
+    "new_address": "Hẻm 32 Đường 3/4, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Hẻm 32 Đường 3/4, Phường 3, Thành phố Đà Lạt",
+    "original_type": "Acoustic Cafe / Vintage Bar",
+    "type": "Café",
+    "vibes": [
+      "Vintage",
+      "Chill",
+      "Romantic",
+      "Cozy"
+    ],
+    "avg_price": 50000,
+    "price_note": "35.000 - 68.000 VND",
+    "open_time": "07:00",
+    "close_time": "22:00",
+    "rating": 4.7,
+    "lat": 11.9308,
+    "lng": 108.4458,
+    "link": "https://maps.app.goo.gl/KSEFZSfEDKBMJAQYA",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 18,
+    "name": "Êm Cà Phê",
+    "new_address": "14 Đường Nguyễn Viết Xuân, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "14 Đường Nguyễn Viết Xuân, Phường 4, Thành phố Đà Lạt",
+    "original_type": "Neighborhood Cafe",
+    "type": "Café",
+    "vibes": [
+      "Cozy",
+      "Chill",
+      "Relaxation",
+      "Budget_Friendly"
+    ],
+    "avg_price": 25000,
+    "price_note": "18.000 - 28.000 VND",
+    "open_time": "07:00",
+    "close_time": "17:00",
+    "rating": 4.6,
+    "lat": 11.9369,
+    "lng": 108.4292,
+    "link": "https://maps.app.goo.gl/uCfc7bENfamPae4V7",
+    "meal_roles": [
+      "CAFE_CHILL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 19,
+    "name": "Fong Cafe",
+    "new_address": "20D/1 Đường 3/4, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "20D/1 Đường 3/4, Phường 3, Thành phố Đà Lạt",
+    "original_type": "Specialty Coffee / Workspace Cafe",
+    "type": "Café",
+    "vibes": [
+      "Cozy",
+      "Chill",
+      "Relaxation",
+      "Trending"
+    ],
+    "avg_price": 50000,
+    "price_note": "39.000 - 65.000 VND",
+    "open_time": "07:00",
+    "close_time": "02:00",
+    "rating": 4.9,
+    "lat": 11.9324,
+    "lng": 108.4455,
+    "link": "https://maps.app.goo.gl/wKikXdgFUpQfGDLF7",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 20,
+    "name": "Bình Minh Ơi Cafe",
+    "new_address": "89 Đường Hoàng Hoa Thám, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "89 Đường Hoàng Hoa Thám, Phường 10, Thành phố Đà Lạt",
+    "original_type": "Scenic Cafe / Breakfast Spot",
+    "type": "Café",
+    "vibes": [
+      "Romantic",
+      "Sunrise-view",
       "View_Hunting",
       "Photography",
       "Chill"
     ],
-    "avg_price": 0,
-    "open_time": "06:00",
-    "close_time": "17:30",
-    "rating": 4.6,
-    "lat": 11.8549,
-    "lng": 108.5638,
-    "new_address": "Thôn Cầu Đất, Xã Xuân Trường, Đà Lạt",
-    "link": "https://maps.google.com/?q=Đồi+Chè+Cầu+Đất"
+    "avg_price": 75000,
+    "price_note": "70.000 VND - 80.000 VND",
+    "open_time": "04:30",
+    "close_time": "22:00",
+    "rating": 4.4,
+    "lat": 11.9317,
+    "lng": 108.4631,
+    "link": "https://maps.app.goo.gl/ZpCdsvJ76gSJvEPr8",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
   },
   {
-    "stt": 17,
-    "name": "Thiên Đường Săn Mây Cầu Đất Panorama",
+    "stt": 21,
+    "name": "Valley of Love (Thung Lũng Tình Yêu)",
+    "new_address": "7 Đường Mai Anh Đào, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "7 Đường Mai Anh Đào, Phường 8, Đà Lạt, Lâm Đồng",
+    "original_type": "Scenic Park / Tourist Attraction",
     "type": "Attraction",
-    "area": "Cau Dat / Trai Mat",
-    "weather_suitability": "Outdoor",
+    "vibes": [
+      "Romantic",
+      "Natural",
+      "Nature",
+      "Photography",
+      "Sightseeing"
+    ],
+    "avg_price": 250000,
+    "price_note": "250.000 VND",
+    "open_time": "07:00",
+    "close_time": "17:00",
+    "rating": 4.2,
+    "lat": 11.9765,
+    "lng": 108.4491,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9765,108.4491",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 22,
+    "name": "Crazy House (Biệt thự Hằng Nga)",
+    "new_address": "03 Đường Huỳnh Thúc Kháng, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "03 Đường Huỳnh Thúc Kháng, Phường 4, Đà Lạt, Lâm Đồng",
+    "original_type": "Architectural Landmark / Museum",
+    "type": "Attraction",
+    "vibes": [
+      "Artistic",
+      "Photography",
+      "Cultural",
+      "Trending",
+      "Sightseeing"
+    ],
+    "avg_price": 80000,
+    "price_note": "80.000 VND",
+    "open_time": "08:30",
+    "close_time": "18:00",
+    "rating": 4.3,
+    "lat": 11.9347,
+    "lng": 108.4307,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9347,108.4307",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Both"
+  },
+  {
+    "stt": 23,
+    "name": "Bao Dai's Summer Palace (Dinh III)",
+    "new_address": "1 Đường Triệu Việt Vương, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "1 Đường Triệu Việt Vương, Phường 4, Đà Lạt, Lâm Đồng",
+    "original_type": "Historical Palace / Museum",
+    "type": "Attraction",
+    "vibes": [
+      "Historical",
+      "Vintage",
+      "Cultural",
+      "Sightseeing"
+    ],
+    "avg_price": 40000,
+    "price_note": "40.000 VND",
+    "open_time": "07:30",
+    "close_time": "17:30",
+    "rating": 4.1,
+    "lat": 11.9301,
+    "lng": 108.4297,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9301,108.4297",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Both"
+  },
+  {
+    "stt": 24,
+    "name": "Dinh I Bảo Đại (King Palace I)",
+    "new_address": "01 Đường Trần Quang Diệu, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "01 Đường Trần Quang Diệu, Phường 10, Đà Lạt, Lâm Đồng",
+    "original_type": "Historical Palace / Heritage Site",
+    "type": "Attraction",
+    "vibes": [
+      "Historical",
+      "Vintage",
+      "Cultural",
+      "Photography",
+      "Sightseeing"
+    ],
+    "avg_price": 90000,
+    "price_note": "90.000 VND",
+    "open_time": "07:00",
+    "close_time": "17:30",
+    "rating": 4.3,
+    "lat": 11.9395,
+    "lng": 108.4682,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9395,108.4682",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Both"
+  },
+  {
+    "stt": 25,
+    "name": "Truc Lam Zen Monastery (Thiền Viện Trúc Lâm)",
+    "new_address": "Đường Trúc Lâm Yên Tử, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Buddhist Monastery / Spiritual Site",
+    "type": "Attraction",
+    "vibes": [
+      "Healing",
+      "Relaxation",
+      "Cultural",
+      "Nature",
+      "Sightseeing"
+    ],
+    "avg_price": 0,
+    "price_note": "Free for general entry",
+    "open_time": "05:00",
+    "close_time": "21:00",
+    "rating": 4.7,
+    "lat": 11.9061,
+    "lng": 108.4368,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9061,108.4368",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Both"
+  },
+  {
+    "stt": 26,
+    "name": "Domaine de Marie Church",
+    "new_address": "1 Đường Ngô Quyền, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "1 Đường Ngô Quyền, Phường 6, Đà Lạt, Lâm Đồng",
+    "original_type": "Historical Church / Architecture",
+    "type": "Attraction",
+    "vibes": [
+      "Historical",
+      "Cultural",
+      "Photography",
+      "Romantic"
+    ],
+    "avg_price": 0,
+    "price_note": "Free for general entry",
+    "open_time": "07:00",
+    "close_time": "17:30",
+    "rating": 4.6,
+    "lat": 11.9517,
+    "lng": 108.4309,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9517,108.4309",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 27,
+    "name": "St. Nicholas Cathedral (Nhà thờ Con Gà)",
+    "new_address": "15 Đường Trần Phú, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "15 Đường Trần Phú, Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Cathedral / Historical Landmark",
+    "type": "Attraction",
+    "vibes": [
+      "Historical",
+      "Cultural",
+      "Photography",
+      "Sightseeing"
+    ],
+    "avg_price": 0,
+    "price_note": "Free for general entry",
+    "open_time": "05:30",
+    "close_time": "19:00",
+    "rating": 4.6,
+    "lat": 11.9371,
+    "lng": 108.4375,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9371,108.4375",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Both"
+  },
+  {
+    "stt": 28,
+    "name": "Lam Vien Square (Quảng Trường Lâm Viên)",
+    "new_address": "Đường Trần Quốc Toản, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 1, Đà Lạt, Lâm Đồng",
+    "original_type": "Public Square / City Landmark",
+    "type": "Attraction",
+    "vibes": [
+      "Vibrant",
+      "Photography",
+      "Trending",
+      "Sightseeing",
+      "Chill"
+    ],
+    "avg_price": 0,
+    "price_note": "Free for general entry",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.6,
+    "lat": 11.9398,
+    "lng": 108.4451,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9398,108.4451",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 60,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 29,
+    "name": "Dalat Flower Gardens (Vườn Hoa Thành Phố)",
+    "new_address": "2 Đường Trần Nhân Tông, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "2 Đường Trần Nhân Tông, Phường 8, Đà Lạt, Lâm Đồng",
+    "original_type": "Botanical Garden / Flower Park",
+    "type": "Attraction",
+    "vibes": [
+      "Natural",
+      "Nature",
+      "Romantic",
+      "Photography",
+      "Sightseeing"
+    ],
+    "avg_price": 100000,
+    "price_note": "100.000 VND",
+    "open_time": "07:00",
+    "close_time": "18:00",
+    "rating": 4.2,
+    "lat": 11.9504,
+    "lng": 108.4494,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9504,108.4494",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 30,
+    "name": "Linh Phuoc Pagoda (Chùa Ve Chai)",
+    "new_address": "120 Tự Phước, Phường Xuân Trường - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "120 Tự Phước, Trại Mát, Phường 11, Đà Lạt, Lâm Đồng",
+    "original_type": "Mosaic Pagoda / Cultural Landmark",
+    "type": "Attraction",
+    "vibes": [
+      "Artistic",
+      "Cultural",
+      "Historical",
+      "Photography",
+      "Sightseeing"
+    ],
+    "avg_price": 0,
+    "price_note": "Free for general entry",
+    "open_time": "07:00",
+    "close_time": "17:00",
+    "rating": 4.7,
+    "lat": 11.9445,
+    "lng": 108.4998,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9445,108.4998",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Both"
+  },
+  {
+    "stt": 31,
+    "name": "Elephant Falls (Thác Voi)",
+    "new_address": "Thị trấn Nam Ban, Huyện Lâm Hà, Tỉnh Lâm Đồng",
+    "old_address": "Thị trấn Nam Ban, Lâm Hà, Lâm Đồng",
+    "original_type": "Natural Waterfall / Scenic Site",
+    "type": "Attraction",
+    "vibes": [
+      "Natural",
+      "Nature",
+      "Adventure",
+      "Photography"
+    ],
+    "avg_price": 30000,
+    "price_note": "30.000 VND",
+    "open_time": "07:30",
+    "close_time": "17:00",
+    "rating": 4.4,
+    "lat": 11.8251,
+    "lng": 108.3344,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.8251,108.3344",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 32,
+    "name": "Cam Ly Waterfall",
+    "new_address": "76 Hoàng Văn Thụ, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "76 Hoàng Văn Thụ, Phường 5, Đà Lạt, Lâm Đồng",
+    "original_type": "Waterfall / Park",
+    "type": "Attraction",
+    "vibes": [
+      "Natural",
+      "Nature",
+      "Sightseeing"
+    ],
+    "avg_price": 40000,
+    "price_note": "40.000 VND",
+    "open_time": "07:00",
+    "close_time": "17:30",
+    "rating": 3.8,
+    "lat": 11.9439,
+    "lng": 108.4191,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9439,108.4191",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 33,
+    "name": "Lam Dong Museum (Bảo Tàng Lâm Đồng)",
+    "new_address": "4 Đường Hùng Vương, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "4 Đường Hùng Vương, Phường 10, Đà Lạt, Lâm Đồng",
+    "original_type": "History & Culture Museum",
+    "type": "Attraction",
+    "vibes": [
+      "Historical",
+      "Cultural",
+      "Sightseeing"
+    ],
+    "avg_price": 20000,
+    "price_note": "20.000 VND",
+    "open_time": "07:30",
+    "close_time": "17:00",
+    "rating": 4.2,
+    "lat": 11.9433,
+    "lng": 108.4648,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9433,108.4648",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Both"
+  },
+  {
+    "stt": 34,
+    "name": "XQ Historical Village (XQ Sử Quán)",
+    "new_address": "80 Đường Mai Anh Đào, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "80 Đường Mai Anh Đào, Phường 8, Đà Lạt, Lâm Đồng",
+    "original_type": "Embroidery Art Museum / Cultural Village",
+    "type": "Attraction",
+    "vibes": [
+      "Artistic",
+      "Cultural",
+      "Historical",
+      "Vintage",
+      "Photography"
+    ],
+    "avg_price": 100000,
+    "price_note": "100.000 VND",
+    "open_time": "08:00",
+    "close_time": "17:30",
+    "rating": 4.4,
+    "lat": 11.9708,
+    "lng": 108.4475,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9708,108.4475",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 35,
+    "name": "Lumina Light Park (Vườn Ánh Sáng Lumiere)",
+    "new_address": "222B Đường Mai Anh Đào, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "222B Đường Mai Anh Đào, Phường 8, Đà Lạt, Lâm Đồng",
+    "original_type": "Digital Art Exhibition / Indoor Museum",
+    "type": "Attraction",
+    "vibes": [
+      "Artistic",
+      "Trending",
+      "Photography",
+      "Playful"
+    ],
+    "avg_price": 150000,
+    "price_note": "150.000 VND",
+    "open_time": "08:00",
+    "close_time": "21:00",
+    "rating": 4.3,
+    "lat": 11.9781,
+    "lng": 108.4486,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9781,108.4486",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 36,
+    "name": "Puppy Farm Dalat (Nông Trại Cún)",
+    "new_address": "Đường Cam Ly, Phường Lang Biang - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Cam Ly, Măng Lin, Phường 7, Đà Lạt, Lâm Đồng",
+    "original_type": "Pet Farm & Flower Garden",
+    "type": "Attraction",
+    "vibes": [
+      "Playful",
+      "Nature",
+      "Photography",
+      "Trending"
+    ],
+    "avg_price": 100000,
+    "price_note": "100.000 VND",
+    "open_time": "07:30",
+    "close_time": "17:30",
+    "rating": 4.3,
+    "lat": 11.9734,
+    "lng": 108.3958,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9734,108.3958",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 37,
+    "name": "Fresh Garden Dalat",
+    "new_address": "90B Vạn Thành, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "90B Vạn Thành, Phường 5, Đà Lạt, Lâm Đồng",
+    "original_type": "Flower Park & Scenic Complex",
+    "type": "Attraction",
+    "vibes": [
+      "Nature",
+      "Photography",
+      "Romantic",
+      "Trending"
+    ],
+    "avg_price": 120000,
+    "price_note": "120.000 VND",
+    "open_time": "07:30",
+    "close_time": "17:30",
+    "rating": 4.1,
+    "lat": 11.9431,
+    "lng": 108.4048,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9431,108.4048",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 38,
+    "name": "Mongo Land Dalat",
+    "new_address": "Tổ 16 Thôn 1, Xã Tà Nung, Tỉnh Lâm Đồng",
+    "old_address": "Xã Tà Nung, Đà Lạt, Lâm Đồng",
+    "original_type": "Steppe Park & Mini Zoo",
+    "type": "Attraction",
+    "vibes": [
+      "Playful",
+      "Adventure",
+      "Nature",
+      "Photography",
+      "Trending"
+    ],
+    "avg_price": 100000,
+    "price_note": "100.000 VND",
+    "open_time": "07:00",
+    "close_time": "17:30",
+    "rating": 4.4,
+    "lat": 11.9082,
+    "lng": 108.3489,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9082,108.3489",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 39,
+    "name": "Zoodoo Dalat",
+    "new_address": "Tiểu khu 94A, Xã Đạ Nhim, Huyện Lạc Dương, Tỉnh Lâm Đồng",
+    "old_address": "Xã Đạ Nhim, Lạc Dương, Lâm Đồng",
+    "original_type": "Australian Zoo & Pine Forest",
+    "type": "Attraction",
+    "vibes": [
+      "Nature",
+      "Playful",
+      "Adventure",
+      "Healing"
+    ],
+    "avg_price": 150000,
+    "price_note": "150.000 VND",
+    "open_time": "08:00",
+    "close_time": "17:00",
+    "rating": 4.3,
+    "lat": 12.1135,
+    "lng": 108.5324,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.1135,108.5324",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 40,
+    "name": "Cu Lan Village (Làng Cù Lần)",
+    "new_address": "Thôn Suối Cạn, Xã Lát, Huyện Lạc Dương, Tỉnh Lâm Đồng",
+    "old_address": "Xã Lát, Lạc Dương, Lâm Đồng",
+    "original_type": "Ecotourism Village",
+    "type": "Attraction",
+    "vibes": [
+      "Natural",
+      "Nature",
+      "Cultural",
+      "Adventure",
+      "Healing"
+    ],
+    "avg_price": 100000,
+    "price_note": "100.000 VND",
+    "open_time": "07:30",
+    "close_time": "17:00",
+    "rating": 4.2,
+    "lat": 12.0674,
+    "lng": 108.3665,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.0674,108.3665",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 41,
+    "name": "Ma Rung Lu Quan (Ma Rừng Lữ Quán)",
+    "new_address": "Đạ Nghịt, Xã Lát, Huyện Lạc Dương, Tỉnh Lâm Đồng",
+    "old_address": "Xã Lát, Lạc Dương, Lâm Đồng",
+    "original_type": "Forest Retreat & Scenic Spot",
+    "type": "Attraction",
+    "vibes": [
+      "Healing",
+      "Nature",
+      "Chill",
+      "Romantic",
+      "Photography"
+    ],
+    "avg_price": 30000,
+    "price_note": "30.000 VND",
+    "open_time": "07:00",
+    "close_time": "18:00",
+    "rating": 4.1,
+    "lat": 12.0156,
+    "lng": 108.3821,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.0156,108.3821",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 42,
+    "name": "Robin Hill Cable Car (Đồi Robin)",
+    "new_address": "1 Đường Đống Đa, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "1 Đường Đống Đa, Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Cable Car Station / Viewpoint",
+    "type": "Attraction",
+    "vibes": [
+      "View_Hunting",
+      "Sightseeing",
+      "Photography",
+      "Nature"
+    ],
+    "avg_price": 100000,
+    "price_note": "100.000 VND",
+    "open_time": "07:30",
+    "close_time": "17:00",
+    "rating": 4.4,
+    "lat": 11.9255,
+    "lng": 108.4452,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9255,108.4452",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 43,
+    "name": "Thien Phuc Duc Hill (Đồi Thiên Phúc Đức)",
+    "new_address": "Phường Lang Biang - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 7, Đà Lạt, Lâm Đồng",
+    "original_type": "Cloud Hunting Hill / Viewpoint",
+    "type": "Attraction",
+    "vibes": [
+      "Sunrise-view",
+      "View_Hunting",
+      "Nature",
+      "Adventure",
+      "Photography"
+    ],
+    "avg_price": 0,
+    "price_note": "Free for general entry",
+    "open_time": "04:30",
+    "close_time": "18:30",
+    "rating": 4.5,
+    "lat": 11.9885,
+    "lng": 108.4312,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9885,108.4312",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 44,
+    "name": "Da Phu Hill (Đồi Đa Phú)",
+    "new_address": "Phường Lang Biang - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 7, Đà Lạt, Lâm Đồng",
+    "original_type": "Camping & Sunrise Hill",
+    "type": "Attraction",
+    "vibes": [
+      "Sunrise-view",
+      "View_Hunting",
+      "Nature",
+      "Adventure",
+      "Chill"
+    ],
+    "avg_price": 0,
+    "price_note": "Free for general entry",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.5,
+    "lat": 11.9942,
+    "lng": 108.4148,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9942,108.4148",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 45,
+    "name": "Hon Bo Peak (Đỉnh Hòn Bồ)",
+    "new_address": "Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 12, Đà Lạt, Lâm Đồng",
+    "original_type": "Sunrise & Cloud Hunting Peak",
+    "type": "Attraction",
+    "vibes": [
+      "Sunrise-view",
+      "View_Hunting",
+      "Adventure",
+      "Nature"
+    ],
+    "avg_price": 0,
+    "price_note": "Free for general entry",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.6,
+    "lat": 11.9794,
+    "lng": 108.4815,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9794,108.4815",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 46,
+    "name": "Dalat Night Market (Chợ Đêm Âm Phủ)",
+    "new_address": "Đường Nguyễn Thị Minh Khai, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 1, Đà Lạt, Lâm Đồng",
+    "original_type": "Night Street Food & Shopping Market",
+    "type": "Attraction",
+    "vibes": [
+      "Vibrant",
+      "Local_Food",
+      "Culinary",
+      "Budget_Friendly",
+      "Trending"
+    ],
+    "avg_price": 0,
+    "price_note": "Free for general entry",
+    "open_time": "17:00",
+    "close_time": "23:30",
+    "rating": 4.4,
+    "lat": 11.9422,
+    "lng": 108.4371,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9422,108.4371",
+    "meal_roles": [
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 60,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 47,
+    "name": "Truong Cao Dang Su Pham Dalat",
+    "new_address": "109 Đường Yersin, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "109 Đường Yersin, Phường 10, Đà Lạt, Lâm Đồng",
+    "original_type": "Heritage Architecture Campus",
+    "type": "Attraction",
+    "vibes": [
+      "Historical",
+      "Vintage",
+      "Artistic",
+      "Photography"
+    ],
+    "avg_price": 0,
+    "price_note": "Free for general entry",
+    "open_time": "07:30",
+    "close_time": "17:00",
+    "rating": 4.6,
+    "lat": 11.9429,
+    "lng": 108.4583,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9429,108.4583",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 48,
+    "name": "Van Thanh Flower Village (Làng Hoa Vạn Thành)",
+    "new_address": "40 Vạn Thành, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 5, Đà Lạt, Lâm Đồng",
+    "original_type": "Traditional Flower Village",
+    "type": "Attraction",
+    "vibes": [
+      "Nature",
+      "Cultural",
+      "Photography",
+      "Sightseeing"
+    ],
+    "avg_price": 40000,
+    "price_note": "40.000 VND",
+    "open_time": "07:00",
+    "close_time": "17:30",
+    "rating": 4.1,
+    "lat": 11.9462,
+    "lng": 108.4105,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9462,108.4105",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 49,
+    "name": "Nem Nướng Bà Hùng",
+    "new_address": "328 Phan Đình Phùng, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "328 Phan Đình Phùng, Phường 2, Đà Lạt, Lâm Đồng",
+    "original_type": "Local Specialty Restaurant",
+    "type": "Restaurant",
+    "vibes": [
+      "Local_Food",
+      "Culinary",
+      "Traditional",
+      "Casual"
+    ],
+    "avg_price": 60000,
+    "price_note": "60.000 VND",
+    "open_time": "09:30",
+    "close_time": "21:30",
+    "rating": 4.3,
+    "lat": 11.9503,
+    "lng": 108.4357,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9503,108.4357",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 50,
+    "name": "Lẩu Bò Ba Toa Quán Gỗ",
+    "new_address": "1/29 Hoàng Diệu, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "1/29 Hoàng Diệu, Phường 5, Đà Lạt, Lâm Đồng",
+    "original_type": "Famous Beef Hotpot Eatery",
+    "type": "Restaurant",
+    "vibes": [
+      "Cozy",
+      "Local_Food",
+      "Culinary",
+      "Traditional"
+    ],
+    "avg_price": 150000,
+    "price_note": "150.000 VND",
+    "open_time": "10:00",
+    "close_time": "22:00",
+    "rating": 4.2,
+    "lat": 11.9408,
+    "lng": 108.4285,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9408,108.4285",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 51,
+    "name": "Bánh Tráng Nướng Dì Đinh",
+    "new_address": "26 Hoàng Diệu, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "26 Hoàng Diệu, Phường 5, Đà Lạt, Lâm Đồng",
+    "original_type": "Dalat Pizza Street Food",
+    "type": "Restaurant",
+    "vibes": [
+      "Local_Food",
+      "Culinary",
+      "Budget_Friendly",
+      "Casual"
+    ],
+    "avg_price": 30000,
+    "price_note": "30.000 VND",
+    "open_time": "13:30",
+    "close_time": "20:30",
+    "rating": 4.4,
+    "lat": 11.9415,
+    "lng": 108.4294,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9415,108.4294",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 52,
+    "name": "Bánh Căn Nhà Chung",
+    "new_address": "13 Đường Nhà Chung, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "13 Đường Nhà Chung, Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Traditional Breakfast Stall",
+    "type": "Restaurant",
+    "vibes": [
+      "Traditional",
+      "Local_Food",
+      "Culinary",
+      "Budget_Friendly"
+    ],
+    "avg_price": 40000,
+    "price_note": "40.000 VND",
+    "open_time": "07:00",
+    "close_time": "21:00",
+    "rating": 4.3,
+    "lat": 11.9362,
+    "lng": 108.4364,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9362,108.4364",
+    "meal_roles": [
+      "BREAKFAST"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 45,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 53,
+    "name": "Phở Thưng Đà Lạt",
+    "new_address": "2 Nguyễn Văn Cừ, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "2 Nguyễn Văn Cừ, Phường 1, Đà Lạt, Lâm Đồng",
+    "original_type": "Traditional Pho Restaurant",
+    "type": "Restaurant",
+    "vibes": [
+      "Traditional",
+      "Local_Food",
+      "Culinary",
+      "Cozy"
+    ],
+    "avg_price": 55000,
+    "price_note": "55.000 VND",
+    "open_time": "06:30",
+    "close_time": "22:00",
+    "rating": 4.2,
+    "lat": 11.9412,
+    "lng": 108.4348,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9412,108.4348",
+    "meal_roles": [
+      "BREAKFAST",
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 54,
+    "name": "Bún Bò Công Đà Lạt",
+    "new_address": "1/1B Phù Đổng Thiên Vương, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 8, Đà Lạt, Lâm Đồng",
+    "original_type": "Beef Noodle Soup Eatery",
+    "type": "Restaurant",
+    "vibes": [
+      "Traditional",
+      "Local_Food",
+      "Culinary",
+      "Budget_Friendly"
+    ],
+    "avg_price": 50000,
+    "price_note": "50.000 VND",
+    "open_time": "06:00",
+    "close_time": "13:30",
+    "rating": 4.3,
+    "lat": 11.9554,
+    "lng": 108.4436,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9554,108.4436",
+    "meal_roles": [
+      "BREAKFAST"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 45,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 55,
+    "name": "Cơm Niêu Hương Việt",
+    "new_address": "41 Sương Nguyệt Ánh, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "41 Sương Nguyệt Ánh, Phường 9, Đà Lạt, Lâm Đồng",
+    "original_type": "Vietnamese Claypot Rice Restaurant",
+    "type": "Restaurant",
+    "vibes": [
+      "Traditional",
+      "Culinary",
+      "Cozy",
+      "Local_Food"
+    ],
+    "avg_price": 120000,
+    "price_note": "120.000 VND",
+    "open_time": "09:00",
+    "close_time": "21:30",
+    "rating": 4.4,
+    "lat": 11.9478,
+    "lng": 108.4522,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9478,108.4522",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 56,
+    "name": "Cơm Niêu Như Ngọc",
+    "new_address": "1/18 Hồ Tùng Mậu, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "1/18 Hồ Tùng Mậu, Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Family Vietnamese Restaurant",
+    "type": "Restaurant",
+    "vibes": [
+      "Traditional",
+      "Culinary",
+      "Cozy"
+    ],
+    "avg_price": 130000,
+    "price_note": "130.000 VND",
+    "open_time": "10:00",
+    "close_time": "21:30",
+    "rating": 4.3,
+    "lat": 11.9368,
+    "lng": 108.4422,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9368,108.4422",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 57,
+    "name": "Tiệm Nướng Thương Thương",
+    "new_address": "30 Đặng Thái Thân, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "30 Đặng Thái Thân, Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Garden BBQ & Grill",
+    "type": "Restaurant",
+    "vibes": [
+      "Cozy",
+      "Chill",
+      "Romantic",
+      "Culinary"
+    ],
+    "avg_price": 220000,
+    "price_note": "220.000 VND",
+    "open_time": "11:00",
+    "close_time": "22:30",
+    "rating": 4.6,
+    "lat": 11.9288,
+    "lng": 108.4481,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9288,108.4481",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 58,
+    "name": "Tiệm Nướng Xóm Lèo",
+    "new_address": "113 Huỳnh Tấn Phát, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 11, Đà Lạt, Lâm Đồng",
+    "original_type": "Sunset View BBQ Restaurant",
+    "type": "Restaurant",
+    "vibes": [
+      "View_Hunting",
+      "Chill",
+      "Culinary",
+      "Trending"
+    ],
+    "avg_price": 200000,
+    "price_note": "200.000 VND",
+    "open_time": "15:30",
+    "close_time": "22:30",
+    "rating": 4.5,
+    "lat": 11.9472,
+    "lng": 108.4912,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9472,108.4912",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 59,
+    "name": "Tiệm Gà Túk Túk",
+    "new_address": "45 Trần Khánh Dư, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 8, Đà Lạt, Lâm Đồng",
+    "original_type": "Grilled Chicken & Local Cuisine",
+    "type": "Restaurant",
+    "vibes": [
+      "Cozy",
+      "Culinary",
+      "Local_Food",
+      "Casual"
+    ],
+    "avg_price": 150000,
+    "price_note": "150.000 VND",
+    "open_time": "10:30",
+    "close_time": "22:00",
+    "rating": 4.5,
+    "lat": 11.9598,
+    "lng": 108.4411,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9598,108.4411",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 60,
+    "name": "Bánh Bèo Số 4 Bà Hường",
+    "new_address": "402 Phan Đình Phùng, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "402 Phan Đình Phùng, Phường 2, Đà Lạt, Lâm Đồng",
+    "original_type": "Traditional Steamed Rice Cakes",
+    "type": "Restaurant",
+    "vibes": [
+      "Traditional",
+      "Local_Food",
+      "Culinary",
+      "Budget_Friendly"
+    ],
+    "avg_price": 35000,
+    "price_note": "35.000 VND",
+    "open_time": "10:00",
+    "close_time": "21:00",
+    "rating": 4.2,
+    "lat": 11.9519,
+    "lng": 108.4351,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9519,108.4351",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 61,
+    "name": "Ốc Nhồi Thịt 33",
+    "new_address": "33 Hai Bà Trưng, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "33 Hai Bà Trưng, Phường 6, Đà Lạt, Lâm Đồng",
+    "original_type": "Dalat Stuffed Snail Specialty",
+    "type": "Restaurant",
+    "vibes": [
+      "Local_Food",
+      "Culinary",
+      "Cozy",
+      "Traditional"
+    ],
+    "avg_price": 120000,
+    "price_note": "120.000 VND",
+    "open_time": "11:00",
+    "close_time": "21:30",
+    "rating": 4.1,
+    "lat": 11.9465,
+    "lng": 108.4318,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9465,108.4318",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 62,
+    "name": "Lẩu Gà Lá É 668",
+    "new_address": "2B Chu Văn An, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "2B Chu Văn An, Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Chicken Hotpot Restaurant",
+    "type": "Restaurant",
+    "vibes": [
+      "Local_Food",
+      "Culinary",
+      "Cozy"
+    ],
+    "avg_price": 140000,
+    "price_note": "140.000 VND",
+    "open_time": "09:00",
+    "close_time": "22:30",
+    "rating": 4.2,
+    "lat": 11.9369,
+    "lng": 108.4396,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9369,108.4396",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 63,
+    "name": "Bánh Canh Xuân An",
+    "new_address": "15A Đường Nhà Chung, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "15A Đường Nhà Chung, Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Thick Noodle Soup Eatery",
+    "type": "Restaurant",
+    "vibes": [
+      "Traditional",
+      "Local_Food",
+      "Culinary",
+      "Budget_Friendly"
+    ],
+    "avg_price": 45000,
+    "price_note": "45.000 VND",
+    "open_time": "07:00",
+    "close_time": "21:30",
+    "rating": 4.3,
+    "lat": 11.936,
+    "lng": 108.4366,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.936,108.4366",
+    "meal_roles": [
+      "BREAKFAST"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 45,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 64,
+    "name": "Chay Hoa Sen (Lotus Vegetarian)",
+    "new_address": "62 Phan Đình Phùng, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "62 Phan Đình Phùng, Phường 1, Đà Lạt, Lâm Đồng",
+    "original_type": "Vegetarian Restaurant",
+    "type": "Restaurant",
+    "vibes": [
+      "Healing",
+      "Culinary",
+      "Budget_Friendly",
+      "Relaxation"
+    ],
+    "avg_price": 50000,
+    "price_note": "50.000 VND",
+    "open_time": "07:00",
+    "close_time": "20:30",
+    "rating": 4.5,
+    "lat": 11.9445,
+    "lng": 108.4369,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9445,108.4369",
+    "meal_roles": [
+      "BREAKFAST",
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 65,
+    "name": "Primavera Italian Restaurant",
+    "new_address": "54/7 Phan Đình Phùng, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 1, Đà Lạt, Lâm Đồng",
+    "original_type": "Authentic Italian & Wood-fired Pizza",
+    "type": "Restaurant",
+    "vibes": [
+      "Romantic",
+      "Cozy",
+      "Culinary",
+      "Luxury"
+    ],
+    "avg_price": 250000,
+    "price_note": "250.000 VND",
+    "open_time": "11:30",
+    "close_time": "21:30",
+    "rating": 4.6,
+    "lat": 11.9441,
+    "lng": 108.4374,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9441,108.4374",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 66,
+    "name": "Le Alpi - Dalat",
+    "new_address": "2/2 Đường Trần Hưng Đạo, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Fine Dining European Restaurant",
+    "type": "Restaurant",
+    "vibes": [
+      "Romantic",
+      "Luxury",
+      "Culinary",
+      "Vintage"
+    ],
+    "avg_price": 350000,
+    "price_note": "350.000 VND",
+    "open_time": "11:00",
+    "close_time": "22:00",
+    "rating": 4.7,
+    "lat": 11.9378,
+    "lng": 108.4488,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9378,108.4488",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 67,
+    "name": "Miến Gà Tường Vy",
+    "new_address": "10 Đường Huyền Trân Công Chúa, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 4, Đà Lạt, Lâm Đồng",
+    "original_type": "Morning Chicken Glass Noodles",
+    "type": "Restaurant",
+    "vibes": [
+      "Traditional",
+      "Local_Food",
+      "Culinary",
+      "Budget_Friendly"
+    ],
+    "avg_price": 45000,
+    "price_note": "45.000 VND",
+    "open_time": "06:30",
+    "close_time": "13:00",
+    "rating": 4.4,
+    "lat": 11.9355,
+    "lng": 108.4265,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9355,108.4265",
+    "meal_roles": [
+      "BREAKFAST"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 45,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 68,
+    "name": "Bánh Mì Chảo Icolor",
+    "new_address": "23/2 Đặng Thái Thân, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Sizzling Pan Bread & Hill View Breakfast",
+    "type": "Restaurant",
+    "vibes": [
+      "View_Hunting",
+      "Culinary",
+      "Casual",
+      "Trending"
+    ],
+    "avg_price": 65000,
+    "price_note": "65.000 VND",
+    "open_time": "07:00",
+    "close_time": "14:00",
+    "rating": 4.5,
+    "lat": 11.9295,
+    "lng": 108.4472,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9295,108.4472",
+    "meal_roles": [
+      "BREAKFAST"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 45,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 69,
+    "name": "Tiệm Cơm Hồi Nãy",
+    "new_address": "3B Đường 3/4, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Nostalgic Home-style Vietnamese Meal",
+    "type": "Restaurant",
+    "vibes": [
+      "Vintage",
+      "Cozy",
+      "Traditional",
+      "Culinary"
+    ],
+    "avg_price": 95000,
+    "price_note": "95.000 VND",
+    "open_time": "10:00",
+    "close_time": "21:00",
+    "rating": 4.5,
+    "lat": 11.9348,
+    "lng": 108.4449,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9348,108.4449",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 70,
+    "name": "Quán Nướng Ngói Cu Đức",
+    "new_address": "6A Nguyễn Lương Bằng, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 2, Đà Lạt, Lâm Đồng",
+    "original_type": "Tile-grilled BBQ Restaurant",
+    "type": "Restaurant",
+    "vibes": [
+      "Local_Food",
+      "Culinary",
+      "Casual",
+      "Cozy"
+    ],
+    "avg_price": 160000,
+    "price_note": "160.000 VND",
+    "open_time": "11:00",
+    "close_time": "22:30",
+    "rating": 4.2,
+    "lat": 11.9491,
+    "lng": 108.4342,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9491,108.4342",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 71,
+    "name": "Túi Mơ To Garden Cafe",
+    "new_address": "Hẻm 31 Sào Nam, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Hẻm 31 Sào Nam, Phường 11, Đà Lạt, Lâm Đồng",
+    "original_type": "Garden & Greenhouse View Cafe",
+    "type": "Café",
+    "vibes": [
+      "Romantic",
+      "View_Hunting",
+      "Photography",
+      "Chill",
+      "Trending"
+    ],
+    "avg_price": 65000,
+    "price_note": "65.000 VND",
+    "open_time": "07:00",
+    "close_time": "21:30",
+    "rating": 4.5,
+    "lat": 11.9448,
+    "lng": 108.4819,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9448,108.4819",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 72,
+    "name": "Cheo Veooo Cafe",
+    "new_address": "116 Hùng Vương (Hẻm Dã Chiến), Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 11, Đà Lạt, Lâm Đồng",
+    "original_type": "Wooden Hilltop Sunset Cafe",
+    "type": "Café",
+    "vibes": [
+      "Chill",
+      "View_Hunting",
+      "Romantic",
+      "Photography",
+      "Healing"
+    ],
+    "avg_price": 55000,
+    "price_note": "55.000 VND",
+    "open_time": "07:30",
+    "close_time": "20:00",
+    "rating": 4.6,
+    "lat": 11.9418,
+    "lng": 108.4775,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9418,108.4775",
+    "meal_roles": [
+      "CAFE_CHILL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 73,
+    "name": "Tiệm Cà Phê Hoàng Hôn Chiều",
+    "new_address": "Dốc số 9, Trại Mát, Phường Xuân Trường - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Trại Mát, Phường 11, Đà Lạt, Lâm Đồng",
+    "original_type": "Sunset & Valley View Cafe",
+    "type": "Café",
+    "vibes": [
+      "View_Hunting",
+      "Romantic",
+      "Chill",
+      "Photography"
+    ],
+    "avg_price": 60000,
+    "price_note": "60.000 VND",
+    "open_time": "05:00",
+    "close_time": "21:00",
+    "rating": 4.5,
+    "lat": 11.9455,
+    "lng": 108.4962,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9455,108.4962",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 74,
+    "name": "Mê Linh Coffee Garden",
+    "new_address": "Tổ 20 Thôn 4, Xã Tà Nung, Tỉnh Lâm Đồng",
+    "old_address": "Xã Tà Nung, Đà Lạt, Lâm Đồng",
+    "original_type": "Weasel Coffee Plantation & Panoramic Cafe",
+    "type": "Café",
+    "vibes": [
+      "Nature",
+      "View_Hunting",
+      "Photography",
+      "Sightseeing"
+    ],
+    "avg_price": 70000,
+    "price_note": "70.000 VND",
+    "open_time": "07:00",
+    "close_time": "18:00",
+    "rating": 4.3,
+    "lat": 11.8964,
+    "lng": 108.3421,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.8964,108.3421",
+    "meal_roles": [
+      "CAFE_CHILL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 75,
+    "name": "La Viet Coffee (Là Việt Coffee)",
+    "new_address": "200 Nguyễn Công Trứ, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "200 Nguyễn Công Trứ, Phường 8, Đà Lạt, Lâm Đồng",
+    "original_type": "Industrial Roastery & Specialty Coffee",
+    "type": "Café",
+    "vibes": [
+      "Artistic",
+      "Chill",
+      "Trending",
+      "Relaxation"
+    ],
+    "avg_price": 55000,
+    "price_note": "55.000 VND",
+    "open_time": "07:00",
+    "close_time": "22:00",
+    "rating": 4.6,
+    "lat": 11.9571,
+    "lng": 108.4398,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9571,108.4398",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 76,
+    "name": "An Cafe Dalat",
+    "new_address": "63Bis Đường 3/2, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "63Bis Đường 3/2, Phường 1, Đà Lạt, Lâm Đồng",
+    "original_type": "Green Garden & Vegetable Cafe",
+    "type": "Café",
+    "vibes": [
+      "Nature",
+      "Cozy",
+      "Healing",
+      "Relaxation"
+    ],
+    "avg_price": 50000,
+    "price_note": "50.000 VND",
+    "open_time": "07:00",
+    "close_time": "22:00",
+    "rating": 4.4,
+    "lat": 11.9438,
+    "lng": 108.4329,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9438,108.4329",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 77,
+    "name": "Tùng Cafe (Cà Phê Tùng)",
+    "new_address": "6 Khu Hòa Bình, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "6 Khu Hòa Bình, Phường 1, Đà Lạt, Lâm Đồng",
+    "original_type": "Iconic 1950s Heritage Coffee Shop",
+    "type": "Café",
+    "vibes": [
+      "Historical",
+      "Vintage",
+      "Cultural",
+      "Cozy"
+    ],
+    "avg_price": 45000,
+    "price_note": "45.000 VND",
+    "open_time": "07:00",
+    "close_time": "21:30",
+    "rating": 4.5,
+    "lat": 11.9415,
+    "lng": 108.4368,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9415,108.4368",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 78,
+    "name": "Still Cafe Dalat",
+    "new_address": "59 Nguyễn Trãi, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "59 Nguyễn Trãi, Phường 9, Đà Lạt, Lâm Đồng",
+    "original_type": "Japanese-style Wooden Complex & Cafe",
+    "type": "Café",
+    "vibes": [
+      "Vintage",
+      "Cozy",
+      "Chill",
+      "Photography",
+      "Artistic"
+    ],
+    "avg_price": 50000,
+    "price_note": "50.000 VND",
+    "open_time": "08:00",
+    "close_time": "22:00",
+    "rating": 4.5,
+    "lat": 11.9419,
+    "lng": 108.4561,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9419,108.4561",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 79,
+    "name": "Kong Cafe",
+    "new_address": "Hẻm Dã Chiến, Hùng Vương, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 11, Đà Lạt, Lâm Đồng",
+    "original_type": "Rustic Pine Forest Cafe",
+    "type": "Café",
+    "vibes": [
+      "Chill",
+      "Vintage",
+      "Nature",
+      "Healing"
+    ],
+    "avg_price": 45000,
+    "price_note": "45.000 VND",
+    "open_time": "07:30",
+    "close_time": "21:00",
+    "rating": 4.6,
+    "lat": 11.9412,
+    "lng": 108.4782,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9412,108.4782",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 80,
+    "name": "Woodstock Dalat Cafe",
+    "new_address": "80 Bùi Thị Xuân, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "80 Bùi Thị Xuân, Phường 2, Đà Lạt, Lâm Đồng",
+    "original_type": "Nordic Wooden House Cafe",
+    "type": "Café",
+    "vibes": [
+      "Artistic",
+      "Photography",
+      "Trending",
+      "Cozy"
+    ],
+    "avg_price": 55000,
+    "price_note": "55.000 VND",
+    "open_time": "07:30",
+    "close_time": "22:30",
+    "rating": 4.4,
+    "lat": 11.9475,
+    "lng": 108.4418,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9475,108.4418",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 81,
+    "name": "Horizon Coffee Dalat",
+    "new_address": "31/6 Đường 3/4, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "31/6 Đường 3/4, Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Treetop Pine Forest View Cafe",
+    "type": "Café",
     "vibes": [
       "View_Hunting",
       "Nature",
       "Photography",
       "Trending"
     ],
-    "avg_price": 120000,
-    "open_time": "04:30",
-    "close_time": "18:00",
-    "rating": 4.7,
-    "lat": 11.8488,
-    "lng": 108.5712,
-    "new_address": "Đồi Chè Cầu Đất, Xã Xuân Trường, Đà Lạt",
-    "link": "https://maps.google.com/?q=Săn+Mây+Cầu+Đất"
-  },
-  {
-    "stt": 18,
-    "name": "Chùa Linh Phước (Chùa Ve Chai)",
-    "type": "Attraction",
-    "area": "Cau Dat / Trai Mat",
-    "weather_suitability": "Both",
-    "vibes": [
-      "Cultural",
-      "Sightseeing",
-      "Photography"
-    ],
-    "avg_price": 0,
-    "open_time": "07:30",
-    "close_time": "17:00",
-    "rating": 4.6,
-    "lat": 11.9443,
-    "lng": 108.4988,
-    "new_address": "120 Tự Phước, Trại Mát, Phường 11, Đà Lạt",
-    "link": "https://maps.google.com/?q=Chùa+Linh+Phước"
-  },
-  {
-    "stt": 19,
-    "name": "Bảo Tàng Tranh 3D World Đà Lạt",
-    "type": "Attraction",
-    "area": "City Center",
-    "weather_suitability": "Indoor",
-    "vibes": [
-      "Photography",
-      "Trending",
-      "Sightseeing"
-    ],
-    "avg_price": 90000,
-    "open_time": "08:00",
-    "close_time": "18:00",
+    "avg_price": 75000,
+    "price_note": "75.000 VND",
+    "open_time": "07:00",
+    "close_time": "19:00",
     "rating": 4.3,
-    "lat": 11.9351,
-    "lng": 108.4412,
-    "new_address": "Số 78 Lê Thị Hồng Gấm, Phường 1, Đà Lạt",
-    "link": "https://maps.google.com/?q=Bảo+Tàng+Tranh+3D+Đà+Lạt"
-  },
-  {
-    "stt": 20,
-    "name": "Phòng Trưng Bày Hoa Khô Rừng Hoa Đà Lạt",
-    "type": "Attraction",
-    "area": "City Center",
-    "weather_suitability": "Indoor",
-    "vibes": [
-      "Sightseeing",
-      "Relaxation",
-      "Photography"
+    "lat": 11.9238,
+    "lng": 108.4461,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9238,108.4461",
+    "meal_roles": [
+      "CAFE_CHILL"
     ],
-    "avg_price": 50000,
-    "open_time": "07:30",
-    "close_time": "17:00",
-    "rating": 4.2,
-    "lat": 11.9723,
-    "lng": 108.4491,
-    "new_address": "7A/1 Mai Anh Đào, Phường 8, Đà Lạt",
-    "link": "https://maps.google.com/?q=Rừng+Hoa+Đà+Lạt"
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
   },
   {
-    "stt": 21,
-    "name": "Tiệm Cà Phê Túi Mơ To",
+    "stt": 82,
+    "name": "Kokoro Cafe (KDL Lá Phong)",
+    "new_address": "45 Đặng Thái Thân, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "45 Đặng Thái Thân, Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Koi Pond & Japanese Garden Cafe",
     "type": "Café",
-    "area": "Cau Dat / Trai Mat",
-    "weather_suitability": "Both",
     "vibes": [
-      "Chill",
-      "View_Hunting",
-      "Trending",
-      "Photography"
+      "Nature",
+      "Photography",
+      "Healing",
+      "Relaxation"
     ],
     "avg_price": 70000,
-    "open_time": "07:00",
-    "close_time": "21:30",
-    "rating": 4.6,
-    "lat": 11.9472,
-    "lng": 108.4795,
-    "new_address": "Hẻm 31 Sào Nam, Phường 11, Đà Lạt",
-    "link": "https://maps.google.com/?q=Túi+Mơ+To+Đà+Lạt"
+    "price_note": "70.000 VND",
+    "open_time": "07:30",
+    "close_time": "17:30",
+    "rating": 4.2,
+    "lat": 11.9268,
+    "lng": 108.4495,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9268,108.4495",
+    "meal_roles": [
+      "CAFE_CHILL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
   },
   {
-    "stt": 22,
-    "name": "An Café (Quán Cafe Cổ Điển Trong Nhà)",
+    "stt": 83,
+    "name": "Tiệm Cà Phê Phía Chân Đồi",
+    "new_address": "Đường Dã Chiến, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 11, Đà Lạt, Lâm Đồng",
+    "original_type": "Valley View & Acoustic Cafe",
     "type": "Café",
-    "area": "City Center",
-    "weather_suitability": "Indoor",
     "vibes": [
+      "Romantic",
       "Chill",
+      "View_Hunting",
+      "Cozy"
+    ],
+    "avg_price": 55000,
+    "price_note": "55.000 VND",
+    "open_time": "06:30",
+    "close_time": "21:30",
+    "rating": 4.6,
+    "lat": 11.9405,
+    "lng": 108.4791,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9405,108.4791",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 84,
+    "name": "Lululola Coffee",
+    "new_address": "Đường 3/4, Đồi Cà Ri Dê, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Live Music & Sunset View Cafe",
+    "type": "Café",
+    "vibes": [
+      "Romantic",
+      "View_Hunting",
+      "Vibrant",
+      "Trending"
+    ],
+    "avg_price": 90000,
+    "price_note": "90.000 VND",
+    "open_time": "08:00",
+    "close_time": "22:00",
+    "rating": 4.5,
+    "lat": 11.9261,
+    "lng": 108.4442,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9261,108.4442",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 85,
+    "name": "Mây Lang Thang (Đồi Mây)",
+    "new_address": "7B Hẻm Hoàng Hoa Thám, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 10, Đà Lạt, Lâm Đồng",
+    "original_type": "Acoustic Music Stage & Hill Cafe",
+    "type": "Café",
+    "vibes": [
+      "Romantic",
+      "Chill",
+      "View_Hunting",
+      "Trending"
+    ],
+    "avg_price": 85000,
+    "price_note": "85.000 VND",
+    "open_time": "07:30",
+    "close_time": "22:00",
+    "rating": 4.5,
+    "lat": 11.9341,
+    "lng": 108.4589,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9341,108.4589",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 86,
+    "name": "Bùi Văn Ngọ Coffee",
+    "new_address": "31 Đường 3/4, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "31 Đường 3/4, Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Hillside Glasshouse Cafe",
+    "type": "Café",
+    "vibes": [
+      "View_Hunting",
+      "Relaxation",
+      "Chill",
+      "Nature"
+    ],
+    "avg_price": 55000,
+    "price_note": "55.000 VND",
+    "open_time": "06:30",
+    "close_time": "21:30",
+    "rating": 4.4,
+    "lat": 11.9285,
+    "lng": 108.4459,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9285,108.4459",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 87,
+    "name": "Tiệm Cà Phê Trong Rừng",
+    "new_address": "Khu du lịch Hồ Tuyền Lâm, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 4, Đà Lạt, Lâm Đồng",
+    "original_type": "Deep Pine Forest Cafe",
+    "type": "Café",
+    "vibes": [
+      "Healing",
+      "Nature",
+      "Chill",
+      "Relaxation"
+    ],
+    "avg_price": 50000,
+    "price_note": "50.000 VND",
+    "open_time": "07:30",
+    "close_time": "18:00",
+    "rating": 4.5,
+    "lat": 11.9089,
+    "lng": 108.4281,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9089,108.4281",
+    "meal_roles": [
+      "CAFE_CHILL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 88,
+    "name": "Cafe Rainy Dalat",
+    "new_address": "24B/1 Hùng Vương, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "24B/1 Hùng Vương, Phường 10, Đà Lạt, Lâm Đồng",
+    "original_type": "Waterfall & Garden Classic Cafe",
+    "type": "Café",
+    "vibes": [
+      "Vintage",
+      "Cozy",
+      "Relaxation",
+      "Romantic"
+    ],
+    "avg_price": 45000,
+    "price_note": "45.000 VND",
+    "open_time": "07:00",
+    "close_time": "22:00",
+    "rating": 4.3,
+    "lat": 11.9428,
+    "lng": 108.4612,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9428,108.4612",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 89,
+    "name": "Dalat Palace Heritage Hotel",
+    "new_address": "2 Đường Trần Phú, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "2 Đường Trần Phú, Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "5-Star Heritage Luxury Hotel",
+    "type": "Accommodation",
+    "vibes": [
+      "Luxury",
+      "Historical",
+      "Romantic",
+      "Vintage"
+    ],
+    "avg_price": 4200000,
+    "price_note": "4.200.000 VND",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.7,
+    "lat": 11.9389,
+    "lng": 108.4398,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9389,108.4398",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 90,
+    "name": "Ana Mandara Villas Dalat Resort & Spa",
+    "new_address": "Đường Lê Lai, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Đường Lê Lai, Phường 5, Đà Lạt, Lâm Đồng",
+    "original_type": "French Colonial Villa Resort",
+    "type": "Accommodation",
+    "vibes": [
+      "Luxury",
+      "Healing",
+      "Romantic",
       "Nature",
       "Relaxation"
     ],
-    "avg_price": 55000,
-    "open_time": "06:30",
-    "close_time": "21:30",
-    "rating": 4.5,
-    "lat": 11.9395,
-    "lng": 108.4358,
-    "new_address": "63Bis Đường 3 Tháng 2, Phường 1, Đà Lạt",
-    "link": "https://maps.google.com/?q=An+Cafe+Dalat"
-  },
-  {
-    "stt": 23,
-    "name": "The Choco - Ga Đà Lạt",
-    "type": "Café",
-    "area": "City Center",
-    "weather_suitability": "Indoor",
-    "vibes": [
-      "Culinary",
-      "Chill",
-      "Cultural"
-    ],
-    "avg_price": 55000,
-    "open_time": "07:30",
-    "close_time": "21:00",
-    "rating": 4.5,
-    "lat": 11.9419,
-    "lng": 108.4556,
-    "new_address": "1 Đường Quang Trung (Trong Ga), Phường 10, Đà Lạt",
-    "link": "https://maps.google.com/?q=The+Choco+Ga+Đà+Lạt"
-  },
-  {
-    "stt": 24,
-    "name": "Horizon Coffee Đà Lạt (Ngắm Rừng Thông)",
-    "type": "Café",
-    "area": "Tuyen Lam",
-    "weather_suitability": "Both",
-    "vibes": [
-      "View_Hunting",
-      "Chill",
-      "Romantic"
-    ],
-    "avg_price": 65000,
-    "open_time": "06:00",
-    "close_time": "21:30",
-    "rating": 4.4,
-    "lat": 11.9215,
-    "lng": 108.4412,
-    "new_address": "31/6 Đường 3 Tháng 4, Phường 3, Đà Lạt",
-    "link": "https://maps.google.com/?q=Horizon+Coffee+Dalat"
-  },
-  {
-    "stt": 25,
-    "name": "Bánh Mì Xíu Mại Ri 79",
-    "type": "Restaurant",
-    "area": "City Center",
-    "weather_suitability": "Both",
-    "vibes": [
-      "Culinary",
-      "Local_Food",
-      "Budget_Friendly"
-    ],
-    "avg_price": 35000,
-    "open_time": "06:00",
-    "close_time": "20:00",
-    "rating": 4.4,
-    "lat": 11.9461,
-    "lng": 108.4352,
-    "new_address": "1 Đường Thông Thiên Học, Phường 2, Đà Lạt",
-    "link": "https://maps.google.com/?q=Bánh+Mì+Xíu+Mại+Ri+79"
-  },
-  {
-    "stt": 26,
-    "name": "Lẩu Gà Lá É Tao Ngộ (Gốc 3/4)",
-    "type": "Restaurant",
-    "area": "City Center",
-    "weather_suitability": "Indoor",
-    "vibes": [
-      "Culinary",
-      "Local_Food"
-    ],
-    "avg_price": 150000,
-    "open_time": "08:00",
-    "close_time": "22:00",
-    "rating": 4.3,
-    "lat": 11.9328,
-    "lng": 108.4431,
-    "new_address": "Số 5 Đường 3 Tháng 4, Phường 3, Đà Lạt",
-    "link": "https://maps.google.com/?q=Lẩu+Gà+Lá+É+Tao+Ngộ"
-  },
-  {
-    "stt": 27,
-    "name": "Nem Nướng Bà Hùng",
-    "type": "Restaurant",
-    "area": "City Center",
-    "weather_suitability": "Indoor",
-    "vibes": [
-      "Culinary",
-      "Local_Food"
-    ],
-    "avg_price": 60000,
-    "open_time": "09:00",
-    "close_time": "21:00",
-    "rating": 4.3,
+    "avg_price": 3500000,
+    "price_note": "3.500.000 VND",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.7,
     "lat": 11.9412,
-    "lng": 108.4285,
-    "new_address": "328 Đường Phan Đình Phùng, Phường 2, Đà Lạt",
-    "link": "https://maps.google.com/?q=Nem+Nướng+Bà+Hùng"
-  },
-  {
-    "stt": 28,
-    "name": "Lẩu Bò Ba Toa Nhà Gỗ",
-    "type": "Restaurant",
-    "area": "City Center",
-    "weather_suitability": "Indoor",
-    "vibes": [
-      "Culinary",
-      "Local_Food"
+    "lng": 108.4165,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9412,108.4165",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
     ],
-    "avg_price": 160000,
-    "open_time": "10:00",
-    "close_time": "22:00",
-    "rating": 4.4,
-    "lat": 11.9388,
-    "lng": 108.4312,
-    "new_address": "1/29 Hoàng Diệu, Phường 5, Đà Lạt",
-    "link": "https://maps.google.com/?q=Lẩu+Bò+Ba+Toa+Nhà+Gỗ"
+    "avg_duration_minutes": 90,
+    "weather_suitability": "Indoor"
   },
   {
-    "stt": 29,
-    "name": "Nhà Hàng Cơm Niêu Như Ngọc",
-    "type": "Restaurant",
-    "area": "City Center",
-    "weather_suitability": "Indoor",
+    "stt": 91,
+    "name": "Terracotta Hotel & Resort Dalat",
+    "new_address": "Phân khu chức năng 7.9, KDL Hồ Tuyền Lâm, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 4, Đà Lạt, Lâm Đồng",
+    "original_type": "Lakeside Pine Forest Resort",
+    "type": "Accommodation",
     "vibes": [
-      "Culinary",
-      "Family",
+      "Nature",
+      "Relaxation",
+      "Healing",
+      "Luxury"
+    ],
+    "avg_price": 1650000,
+    "price_note": "1.650.000 VND",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.5,
+    "lat": 11.8985,
+    "lng": 108.4268,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.8985,108.4268",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 92,
+    "name": "Edensee Lake Resort & Spa",
+    "new_address": "Khu chức năng VII.2, KDL Hồ Tuyền Lâm, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "Phường 4, Đà Lạt, Lâm Đồng",
+    "original_type": "5-Star Lakefront Resort",
+    "type": "Accommodation",
+    "vibes": [
+      "Luxury",
+      "Healing",
+      "Nature",
+      "Romantic",
       "Relaxation"
     ],
-    "avg_price": 140000,
-    "open_time": "10:00",
-    "close_time": "21:30",
-    "rating": 4.2,
-    "lat": 11.9398,
+    "avg_price": 2600000,
+    "price_note": "2.600.000 VND",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.6,
+    "lat": 11.8912,
+    "lng": 108.4215,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.8912,108.4215",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 93,
+    "name": "Colline Hotel Dalat (Hôtel Colline)",
+    "new_address": "10 Phan Bội Châu, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "10 Phan Bội Châu, Phường 1, Đà Lạt, Lâm Đồng",
+    "original_type": "4-Star City Center Hotel",
+    "type": "Accommodation",
+    "vibes": [
+      "Luxury",
+      "Trending",
+      "Sightseeing",
+      "Relaxation"
+    ],
+    "avg_price": 1800000,
+    "price_note": "1.800.000 VND",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.6,
+    "lat": 11.9431,
+    "lng": 108.4384,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9431,108.4384",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 94,
+    "name": "TTC Hotel - Ngoc Lan",
+    "new_address": "42 Nguyễn Chí Thanh, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "42 Nguyễn Chí Thanh, Phường 1, Đà Lạt, Lâm Đồng",
+    "original_type": "4-Star Lake View Hotel",
+    "type": "Accommodation",
+    "vibes": [
+      "Relaxation",
+      "Sightseeing",
+      "Romantic"
+    ],
+    "avg_price": 1350000,
+    "price_note": "1.350.000 VND",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.3,
+    "lat": 11.9418,
+    "lng": 108.4388,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9418,108.4388",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 95,
+    "name": "Golf Valley Hotel",
+    "new_address": "94 Bùi Thị Xuân, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "94 Bùi Thị Xuân, Phường 2, Đà Lạt, Lâm Đồng",
+    "original_type": "4-Star Modern Hotel",
+    "type": "Accommodation",
+    "vibes": [
+      "Luxury",
+      "Relaxation",
+      "Trending"
+    ],
+    "avg_price": 1500000,
+    "price_note": "1.500.000 VND",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.5,
+    "lat": 11.9481,
+    "lng": 108.4422,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9481,108.4422",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 96,
+    "name": "Ladalat Hotel",
+    "new_address": "106A Đường Mai Anh Đào, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "106A Đường Mai Anh Đào, Phường 8, Đà Lạt, Lâm Đồng",
+    "original_type": "5-Star Valley View Hotel",
+    "type": "Accommodation",
+    "vibes": [
+      "Luxury",
+      "Relaxation",
+      "View_Hunting"
+    ],
+    "avg_price": 1600000,
+    "price_note": "1.600.000 VND",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.4,
+    "lat": 11.9742,
+    "lng": 108.4485,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9742,108.4485",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 97,
+    "name": "Len's Hotel Dalat",
+    "new_address": "113 Bùi Thị Xuân, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "113 Bùi Thị Xuân, Phường 2, Đà Lạt, Lâm Đồng",
+    "original_type": "3-Star Boutique Hotel",
+    "type": "Accommodation",
+    "vibes": [
+      "Cozy",
+      "Budget_Friendly",
+      "Sightseeing"
+    ],
+    "avg_price": 650000,
+    "price_note": "650.000 VND",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.4,
+    "lat": 11.9489,
     "lng": 108.4419,
-    "new_address": "19/1 Hồ Tùng Mậu, Phường 3, Đà Lạt",
-    "link": "https://maps.google.com/?q=Cơm+Niêu+Như+Ngọc+Đà+Lạt"
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9489,108.4419",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 98,
+    "name": "Nature Hotel - Le Hong Phong",
+    "new_address": "22 Lê Hồng Phong, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "22 Lê Hồng Phong, Phường 4, Đà Lạt, Lâm Đồng",
+    "original_type": "3-Star Boutique Hotel",
+    "type": "Accommodation",
+    "vibes": [
+      "Cozy",
+      "Budget_Friendly",
+      "Relaxation"
+    ],
+    "avg_price": 600000,
+    "price_note": "600.000 VND",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.4,
+    "lat": 11.9335,
+    "lng": 108.4318,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9335,108.4318",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 99,
+    "name": "The Kupid Homestay Dalat",
+    "new_address": "47 Đặng Thái Thân, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "47 Đặng Thái Thân, Phường 3, Đà Lạt, Lâm Đồng",
+    "original_type": "Pine Hill Boutique Homestay",
+    "type": "Accommodation",
+    "vibes": [
+      "Cozy",
+      "Chill",
+      "Romantic",
+      "Budget_Friendly",
+      "Photography"
+    ],
+    "avg_price": 550000,
+    "price_note": "550.000 VND",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.6,
+    "lat": 11.9262,
+    "lng": 108.4498,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9262,108.4498",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 100,
+    "name": "Légume Homestay Dalat",
+    "new_address": "12A Bạch Đằng, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",
+    "old_address": "12A Bạch Đằng, Phường 7, Đà Lạt, Lâm Đồng",
+    "original_type": "Colorful Bungalow Homestay",
+    "type": "Accommodation",
+    "vibes": [
+      "Playful",
+      "Cozy",
+      "Budget_Friendly",
+      "Photography"
+    ],
+    "avg_price": 450000,
+    "price_note": "450.000 VND",
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.5,
+    "lat": 11.9612,
+    "lng": 108.4235,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.9612,108.4235",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
+    "weather_suitability": "Indoor"
   }
 ]

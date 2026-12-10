@@ -340,6 +340,135 @@
       padding: 10px 16px;
     }
 
+    /* SAVED TRIPS SECTION */
+    .saved-trips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .saved-trip-card {
+      background: var(--surface);
+      border: 1px solid #e2eaf4;
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, .035);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all .2s ease;
+    }
+
+    .saved-trip-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, .08);
+    }
+
+    .saved-trip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .saved-trip-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .saved-trip-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--slate-600);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .saved-trip-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--slate-600);
+    }
+
+    .saved-trip-pill {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .saved-trip-budget-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: #f8fbff;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      font-size: 12.5px;
+    }
+
+    .saved-trip-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .saved-trip-empty {
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--slate-500);
+      margin-bottom: 32px;
+    }
+
+    /* TRIP DETAIL DIALOG */
+    .trip-detail-dialog {
+      width: min(680px, calc(100vw - 28px));
+      max-height: 85vh;
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, .25);
+    }
+    .trip-detail-dialog::backdrop {
+      background: rgba(15, 23, 42, .45);
+      backdrop-filter: blur(3px);
+    }
+    .trip-dialog-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 2;
+    }
+    .trip-dialog-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
     /* SECTION TITLE */
     .dash-section-title {
       font-size: 18px;
@@ -636,7 +765,18 @@
 
     </div>
 
-    <!-- ACCOUNT DETAILS DETAILS GRID -->
+    <!-- SAVED ITINERARIES SECTION (DU KHÁCH) -->
+    <section id="saved-trips-section" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <h2 class="dash-section-title" style="margin:0;">
+          <span>🧳</span> Lịch trình đã lưu của bạn
+        </h2>
+        <span id="saved-trips-count" style="font-size:13px; font-weight:700; color:var(--brand-700); background:var(--brand-50); padding:4px 12px; border-radius:999px;">0 chuyến đi</span>
+      </div>
+      <div id="saved-trips-container"></div>
+    </section>
+
+    <!-- ACCOUNT DETAILS GRID -->
     <h2 class="dash-section-title">
       <span>📋</span> Chi tiết hồ sơ tài khoản
     </h2>
@@ -718,6 +858,18 @@
 
   </main>
 
+  <!-- MODAL XEM CHI TIẾT LỊCH TRÌNH ĐÃ LƯU -->
+  <dialog id="saved-trip-dialog" class="trip-detail-dialog" aria-labelledby="saved-trip-dialog-title">
+    <div class="trip-dialog-head">
+      <div>
+        <h3 id="saved-trip-dialog-title" style="margin:0; font-size:18px; font-weight:800; color:var(--slate-900);">Chi tiết lịch trình</h3>
+        <p id="saved-trip-dialog-sub" style="margin:4px 0 0; font-size:12.5px; color:var(--slate-500);"></p>
+      </div>
+      <button type="button" id="close-trip-dialog" class="btn btn-secondary btn-sm" style="border-radius:50%; width:32px; height:32px; padding:0;">✕</button>
+    </div>
+    <div class="trip-dialog-body" id="saved-trip-dialog-body"></div>
+  </dialog>
+
   <!-- UNIFIED FOOTER -->
   <footer class="app-footer">
     <div class="footer-content">
@@ -747,6 +899,136 @@
     }
 
     const user = SessionStorage.getUser();
+    let savedTripsCache = [];
+
+    const tripDialog = document.getElementById("saved-trip-dialog");
+    document.getElementById("close-trip-dialog")?.addEventListener("click", () => tripDialog.close());
+
+    window.viewSavedTrip = function(tripId) {
+      const trip = savedTripsCache.find(t => t.id === tripId);
+      if (!trip) return;
+      document.getElementById("saved-trip-dialog-title").textContent = trip.title;
+      document.getElementById("saved-trip-dialog-sub").textContent =
+        `${trip.start_date || "--"} → ${trip.end_date || "--"} · ${trip.days} ngày · ${trip.party_size} người`;
+
+      const daily = trip.itinerary_data?.daily_itinerary || [];
+      const body = document.getElementById("saved-trip-dialog-body");
+
+      if (!daily.length) {
+        body.innerHTML = `<p style="color:var(--slate-500); font-size:13.5px;">Không có dữ liệu chi tiết từng ngày cho lịch trình này.</p>`;
+      } else {
+        body.innerHTML = daily.map(day => `
+          <div style="border:1px solid #e2e8f0; border-radius:14px; overflow:hidden;">
+            <div style="background:#f1f5f9; padding:10px 14px; font-weight:800; font-size:14px; color:var(--slate-800);">
+              📍 ${day.day_title || `Ngày ${day.day_number}`}
+            </div>
+            <div style="padding:10px 14px; display:flex; flex-direction:column; gap:8px;">
+              ${(day.activities || []).map(act => `
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:13px; padding-bottom:8px; border-bottom:1px dashed #f1f5f9;">
+                  <div>
+                    <span style="font-weight:700; color:var(--brand-700);">${act.time}</span> ·
+                    <strong>${act.place?.name || "Địa điểm"}</strong>
+                    <div style="font-size:11.5px; color:var(--slate-500);">${act.category}</div>
+                  </div>
+                  <span style="font-family:var(--font-mono); font-weight:700; color:var(--slate-700); white-space:nowrap;">
+                    ${act.cost_vnd > 0 ? Number(act.cost_vnd).toLocaleString("vi-VN") + " ₫" : "Miễn phí"}
+                  </span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+      }
+      tripDialog.showModal();
+    };
+
+    window.copyShareCode = function(code, btnEl) {
+      navigator.clipboard?.writeText(code);
+      const orig = btnEl.textContent;
+      btnEl.textContent = "✓ Đã chép";
+      setTimeout(() => { btnEl.textContent = orig; }, 1500);
+    };
+
+    window.deleteSavedTrip = async function(tripId) {
+      if (!confirm("Bạn có chắc muốn xóa lịch trình này khỏi hồ sơ?")) return;
+      try {
+        const res = await fetch(`/api/itinerary/${encodeURIComponent(tripId)}?user_id=${encodeURIComponent(user.id)}`, {
+          method: "DELETE"
+        });
+        const data = await res.json();
+        if (data.success) {
+          savedTripsCache = savedTripsCache.filter(t => t.id !== tripId);
+          renderSavedTrips(savedTripsCache);
+        } else {
+          alert(data.detail || "Không thể xóa lịch trình.");
+        }
+      } catch (e) {
+        alert("Lỗi kết nối khi xóa lịch trình.");
+      }
+    };
+
+    function renderSavedTrips(items) {
+      const container = document.getElementById("saved-trips-container");
+      const countBadge = document.getElementById("saved-trips-count");
+      countBadge.textContent = `${items.length} chuyến đi`;
+
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="saved-trip-empty">
+            <div style="font-size:32px; margin-bottom:8px;">🗺️</div>
+            <div style="font-weight:700; color:var(--slate-700); margin-bottom:4px;">Bạn chưa lưu lịch trình nào</div>
+            <p style="font-size:13px; margin:0 0 14px;">Hãy tạo một kế hoạch du lịch mới và nhấn "Lưu lịch trình này" để quản lý tại đây.</p>
+            <a href="planner.html" class="btn btn-primary btn-sm">Tạo lịch trình ngay</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="saved-trips-grid">
+          ${items.map(item => `
+            <article class="saved-trip-card">
+              <div class="saved-trip-header">
+                <h3 class="saved-trip-title">${item.title}</h3>
+                <span class="saved-trip-code" title="Mã chia sẻ">#${item.share_code}</span>
+              </div>
+              <div class="saved-trip-meta">
+                <span class="saved-trip-pill">📅 ${item.start_date || "--"} → ${item.end_date || "--"}</span>
+                <span class="saved-trip-pill">👥 ${item.party_size} người</span>
+                <span class="saved-trip-pill">⏱ ${item.days} ngày</span>
+              </div>
+              <div class="saved-trip-budget-bar">
+                <span style="color:var(--slate-600); font-weight:600;">Chi phí dự kiến:</span>
+                <strong style="color:var(--brand-700); font-family:var(--font-mono);">
+                  ${Number(item.estimated_total_cost || 0).toLocaleString("vi-VN")} / ${Number(item.total_budget || 0).toLocaleString("vi-VN")} ₫
+                </strong>
+              </div>
+              <div class="saved-trip-actions">
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="window.viewSavedTrip('${item.id}')">Xem chi tiết</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="window.copyShareCode('${item.share_code}', this)">Chia sẻ mã</button>
+                <button type="button" class="btn btn-secondary btn-sm" style="color:#dc2626; border-color:#fecaca;" onclick="window.deleteSavedTrip('${item.id}')" title="Xóa lịch trình">🗑</button>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    async function loadUserSavedTrips(userId) {
+      const section = document.getElementById("saved-trips-section");
+      const container = document.getElementById("saved-trips-container");
+      section.style.display = "block";
+      container.innerHTML = `<div style="padding:20px; color:var(--slate-500); font-size:13.5px;">Đang tải danh sách lịch trình đã lưu...</div>`;
+      try {
+        const res = await fetch(`/api/itinerary/saved?user_id=${encodeURIComponent(userId)}`);
+        const data = await res.json();
+        savedTripsCache = data.items || [];
+        renderSavedTrips(savedTripsCache);
+      } catch (e) {
+        container.innerHTML = `<div style="padding:16px; color:#b91c1c; font-size:13px;">Không thể tải danh sách lịch trình đã lưu.</div>`;
+      }
+    }
+
     if (user) {
       const isManager = user.role === "manager";
 
@@ -779,33 +1061,27 @@
 
       // 3. Phân chia giao diện Thao tác cho Quản trị viên vs Du khách
       if (isManager) {
-        // Logo dẫn về trang Quản lý địa điểm
         document.getElementById("dash-brand-link")?.setAttribute("href", "manager.html");
 
-        // Đổi tiêu đề
         const actionTitle = document.getElementById("dash-action-title");
         if (actionTitle) actionTitle.innerHTML = "<span>⚙️</span> Không gian quản trị hệ thống";
 
-        // Ẩn thao tác du khách
         const plannerCard = document.getElementById("dash-planner-card");
         if (plannerCard) plannerCard.style.display = "none";
         const surveyCard = document.getElementById("dash-survey-card");
         if (surveyCard) surveyCard.style.display = "none";
 
-        // Hiện thao tác Quản trị viên
         const managerCard = document.getElementById("dash-manager-card");
         if (managerCard) managerCard.style.display = "flex";
         const reviewsCard = document.getElementById("dash-reviews-card");
         if (reviewsCard) reviewsCard.style.display = "flex";
 
-        // Cập nhật Footer links
         document.querySelectorAll(".footer-traveler-link").forEach(el => el.style.display = "none");
         const fMgr = document.getElementById("footer-manager-link");
         if (fMgr) fMgr.style.display = "inline";
         const fRev = document.getElementById("footer-reviews-link");
         if (fRev) fRev.style.display = "inline";
 
-        // Tải điểm hài lòng thực tế cho Admin
         fetch("/api/manager/analytics", {
           headers: { "Authorization": `Bearer ${token}` }
         })
@@ -817,6 +1093,9 @@
             }
           })
           .catch(() => {});
+      } else if (user.id) {
+        // Tải danh sách lịch trình đã lưu cho Du khách
+        loadUserSavedTrips(user.id);
       }
     }
 

@@ -18,7 +18,13 @@
     "lat": 12.2654,
     "lng": 109.1961,
     "link": "https://maps.google.com/?q=Tháp+Bà+Ponagar+Nha+Trang",
-    "area": "North Nha Trang",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
     "weather_suitability": "Outdoor"
   },
   {
@@ -41,7 +47,12 @@
     "lat": 12.2173,
     "lng": 109.2435,
     "link": "https://maps.google.com/?q=VinWonders+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 180,
     "weather_suitability": "Outdoor"
   },
   {
@@ -64,7 +75,13 @@
     "lat": 12.2505,
     "lng": 109.1802,
     "link": "https://maps.google.com/?q=Chùa+Long+Sơn+Nha+Trang",
-    "area": "North Nha Trang",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
     "weather_suitability": "Both"
   },
   {
@@ -87,8 +104,14 @@
     "lat": 12.2468,
     "lng": 109.1887,
     "link": "https://maps.google.com/?q=Nhà+thờ+Đá+Nha+Trang",
-    "area": "Coastal Center",
-    "weather_suitability": "Outdoor"
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Both"
   },
   {
     "stt": 5,
@@ -110,8 +133,14 @@
     "lat": 12.2078,
     "lng": 109.2158,
     "link": "https://maps.google.com/?q=Viện+Hải+dương+học+Nha+Trang",
-    "area": "South Nha Trang",
-    "weather_suitability": "Outdoor"
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Both"
   },
   {
     "stt": 6,
@@ -133,7 +162,12 @@
     "lat": 12.1672,
     "lng": 109.3039,
     "link": "https://maps.google.com/?q=Đảo+Hòn+Mun+Nha+Trang",
-    "area": "South Nha Trang",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 180,
     "weather_suitability": "Outdoor"
   },
   {
@@ -156,7 +190,13 @@
     "lat": 12.1793,
     "lng": 109.2439,
     "link": "https://maps.google.com/?q=Đảo+Hòn+Tằm+Nha+Trang",
-    "area": "South Nha Trang",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 180,
     "weather_suitability": "Outdoor"
   },
   {
@@ -180,7 +220,12 @@
     "lat": 12.7058,
     "lng": 109.2941,
     "link": "https://maps.google.com/?q=Đảo+Điệp+Sơn+Khánh+Hòa",
-    "area": "North Nha Trang",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 180,
     "weather_suitability": "Outdoor"
   },
   {
@@ -197,13 +242,19 @@
     ],
     "average_price_text": "Miễn phí vé vào cửa",
     "avg_price": 0,
-    "open_time": "24 hours a day",
-    "close_time": "-",
+    "open_time": "00:00",
+    "close_time": "23:59",
     "rating": 4.5,
     "lat": 12.0628,
     "lng": 109.1865,
     "link": "https://maps.google.com/?q=Bãi+Dài+Cam+Ranh",
-    "area": "South Nha Trang",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
     "weather_suitability": "Outdoor"
   },
   {
@@ -225,8 +276,14 @@
     "lat": 12.2741,
     "lng": 109.1891,
     "link": "https://maps.google.com/?q=Tắm+bùn+Tháp+Bà+Nha+Trang",
-    "area": "North Nha Trang",
-    "weather_suitability": "Outdoor"
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Both"
   },
   {
     "stt": 11,
@@ -248,7 +305,15 @@
     "lat": 12.2392,
     "lng": 109.1958,
     "link": "https://maps.google.com/?q=Chợ+Đêm+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 60,
     "weather_suitability": "Outdoor"
   },
   {
@@ -270,7 +335,13 @@
     "lat": 12.2536,
     "lng": 109.1917,
     "link": "https://maps.google.com/?q=Chợ+Đầm+Nha+Trang",
-    "area": "North Nha Trang",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
     "weather_suitability": "Outdoor"
   },
   {
@@ -292,7 +363,16 @@
     "lat": 12.2152,
     "lng": 109.2081,
     "link": "https://maps.google.com/?q=Hải+sản+Thanh+Sương+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
     "weather_suitability": "Indoor"
   },
   {
@@ -314,7 +394,16 @@
     "lat": 12.2489,
     "lng": 109.1864,
     "link": "https://maps.google.com/?q=Bún+cá+Cô+Ba+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [
+      "BREAKFAST",
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
     "weather_suitability": "Indoor"
   },
   {
@@ -336,7 +425,16 @@
     "lat": 12.2531,
     "lng": 109.1945,
     "link": "https://maps.google.com/?q=Nem+nướng+Đặng+Văn+Quyên",
-    "area": "North Nha Trang",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
     "weather_suitability": "Indoor"
   },
   {
@@ -358,7 +456,16 @@
     "lat": 12.2381,
     "lng": 109.1908,
     "link": "https://maps.google.com/?q=Bánh+xèo+chảo+Tô+Hiến+Thành",
-    "area": "Coastal Center",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
     "weather_suitability": "Indoor"
   },
   {
@@ -380,7 +487,15 @@
     "lat": 12.2562,
     "lng": 109.1962,
     "link": "https://maps.google.com/?q=Bò+Lạc+Cảnh+Nha+Trang",
-    "area": "North Nha Trang",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
     "weather_suitability": "Indoor"
   },
   {
@@ -403,7 +518,16 @@
     "lat": 12.2395,
     "lng": 109.1895,
     "link": "https://maps.google.com/?q=Rainforest+Cafe+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
     "weather_suitability": "Indoor"
   },
   {
@@ -427,7 +551,16 @@
     "lat": 12.2341,
     "lng": 109.1972,
     "link": "https://maps.google.com/?q=Sailing+Club+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
     "weather_suitability": "Indoor"
   },
   {
@@ -450,7 +583,15 @@
     "lat": 12.2415,
     "lng": 109.1965,
     "link": "https://maps.google.com/?q=Skylight+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 75,
     "weather_suitability": "Indoor"
   },
   {
@@ -472,7 +613,16 @@
     "lat": 12.2421,
     "lng": 109.1882,
     "link": "https://maps.google.com/?q=An+Café+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
     "weather_suitability": "Indoor"
   },
   {
@@ -495,7 +645,13 @@
     "lat": 12.2782,
     "lng": 109.2012,
     "link": "https://maps.google.com/?q=Ccasa+Hostel+Nha+Trang",
-    "area": "North Nha Trang",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
     "weather_suitability": "Indoor"
   },
   {
@@ -517,7 +673,13 @@
     "lat": 12.2378,
     "lng": 109.1934,
     "link": "https://maps.google.com/?q=Tabalo+Hostel+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
     "weather_suitability": "Indoor"
   },
   {
@@ -539,7 +701,13 @@
     "lat": 12.2401,
     "lng": 109.1925,
     "link": "https://maps.google.com/?q=Hieu+Homestay+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
     "weather_suitability": "Indoor"
   },
   {
@@ -561,7 +729,13 @@
     "lat": 12.2205,
     "lng": 109.2024,
     "link": "https://maps.google.com/?q=Ruby+Hotel+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
     "weather_suitability": "Indoor"
   },
   {
@@ -583,7 +757,13 @@
     "lat": 12.2335,
     "lng": 109.1948,
     "link": "https://maps.google.com/?q=Poseidon+Hotel+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
     "weather_suitability": "Indoor"
   },
   {
@@ -606,7 +786,13 @@
     "lat": 12.2389,
     "lng": 109.1967,
     "link": "https://maps.google.com/?q=Novotel+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
     "weather_suitability": "Indoor"
   },
   {
@@ -629,7 +815,13 @@
     "lat": 12.2415,
     "lng": 109.1965,
     "link": "https://maps.google.com/?q=Havana+Hotel+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
     "weather_suitability": "Indoor"
   },
   {
@@ -652,7 +844,13 @@
     "lat": 12.2432,
     "lng": 109.1964,
     "link": "https://maps.google.com/?q=InterContinental+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
     "weather_suitability": "Indoor"
   },
   {
@@ -676,7 +874,13 @@
     "lat": 12.2178,
     "lng": 109.2452,
     "link": "https://maps.google.com/?q=Vinpearl+Resort+Nha+Trang",
-    "area": "Coastal Center",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
     "weather_suitability": "Indoor"
   },
   {
@@ -700,7 +904,13 @@
     "lat": 12.3021,
     "lng": 109.2215,
     "link": "https://maps.google.com/?q=Amiana+Resort+Nha+Trang",
-    "area": "North Nha Trang",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
     "weather_suitability": "Indoor"
   },
   {
@@ -724,7 +934,13 @@
     "lat": 12.1382,
     "lng": 109.2074,
     "link": "https://maps.google.com/?q=Mia+Resort+Nha+Trang",
-    "area": "South Nha Trang",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
     "weather_suitability": "Indoor"
   },
   {
@@ -748,7 +964,13 @@
     "lat": 12.3614,
     "lng": 109.2785,
     "link": "https://maps.google.com/?q=Six+Senses+Ninh+Van+Bay",
-    "area": "North Nha Trang",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
     "weather_suitability": "Indoor"
   },
   {
@@ -771,7 +993,13 @@
     "lat": 12.2618,
     "lng": 109.1915,
     "link": "https://maps.google.com/?q=Champa+Island+Nha+Trang",
-    "area": "North Nha Trang",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
     "weather_suitability": "Indoor"
   },
   {
@@ -793,7 +1021,1997 @@
     "lat": 12.2365,
     "lng": 109.1968,
     "link": "https://maps.google.com/?q=MuongThanhNhaTrang",
-    "area": "Coastal Center",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 90,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 36,
+    "name": "Hòn Chồng - Hòn Vợ",
+    "new_address": "Đường Phạm Văn Đồng, Vĩnh Phước, Nha Trang, Khánh Hòa",
+    "old_address": "Vĩnh Phước, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Scenic Rock Formation & Bay View",
+    "vibes": [
+      "Nature",
+      "Photography",
+      "View_Hunting",
+      "Sightseeing"
+    ],
+    "average_price_text": "30.000 VNĐ / người",
+    "avg_price": 30000,
+    "open_time": "06:30",
+    "close_time": "18:00",
+    "rating": 4.4,
+    "lat": 12.2736,
+    "lng": 109.2055,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2736,109.2055",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 37,
+    "name": "I-Resort Nha Trang (Suối khoáng nóng)",
+    "new_address": "Tổ 19 Xuân Ngọc, Vĩnh Ngọc, Nha Trang, Khánh Hòa",
+    "old_address": "Vĩnh Ngọc, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Hot Mineral Spring & Mud Bath Resort",
+    "vibes": [
+      "Relaxation",
+      "Chill",
+      "Nature"
+    ],
+    "average_price_text": "170.000 - 450.000 VNĐ / người",
+    "avg_price": 280000,
+    "open_time": "08:00",
+    "close_time": "17:30",
+    "rating": 4.5,
+    "lat": 12.2835,
+    "lng": 109.1678,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2835,109.1678",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 38,
+    "name": "Tắm bùn Trăm Trứng (Hundred Eggs Mud Bath)",
+    "new_address": "Đại lộ Nguyễn Tất Thành, Phước Đồng, Nha Trang, Khánh Hòa",
+    "old_address": "Phước Đồng, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Eco Mud Bath & Theme Park",
+    "vibes": [
+      "Relaxation",
+      "Nature",
+      "Photography"
+    ],
+    "average_price_text": "150.000 - 350.000 VNĐ / người",
+    "avg_price": 220000,
+    "open_time": "08:00",
+    "close_time": "17:30",
+    "rating": 4.2,
+    "lat": 12.1924,
+    "lng": 109.1682,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.1924,109.1682",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Both"
+  },
+  {
+    "stt": 39,
+    "name": "Đảo Khỉ (Hòn Lao - Nha Trang)",
+    "new_address": "Vịnh Nha Phu, Vĩnh Lương, Nha Trang, Khánh Hòa",
+    "old_address": "Vĩnh Lương, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Eco Island & Monkey Reserve",
+    "vibes": [
+      "Nature",
+      "Adventure",
+      "Sightseeing"
+    ],
+    "average_price_text": "180.000 VNĐ / người (gồm tàu khứ hồi)",
+    "avg_price": 180000,
+    "open_time": "07:30",
+    "close_time": "16:30",
+    "rating": 4.2,
+    "lat": 12.3752,
+    "lng": 109.1984,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.3752,109.1984",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 40,
+    "name": "Suối Hoa Lan (Đảo Hoa Lan)",
+    "new_address": "Vịnh Nha Phu, Ninh Phú, Ninh Hòa, Khánh Hòa",
+    "old_address": "Ninh Phú, Ninh Hòa, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Orchid Island & Eco Park",
+    "vibes": [
+      "Nature",
+      "Romantic",
+      "Photography",
+      "Sightseeing"
+    ],
+    "average_price_text": "220.000 VNĐ / người (gồm tàu khứ hồi)",
+    "avg_price": 220000,
+    "open_time": "07:30",
+    "close_time": "16:30",
+    "rating": 4.3,
+    "lat": 12.4045,
+    "lng": 109.2112,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.4045,109.2112",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 41,
+    "name": "Bãi Tranh (Đảo Hòn Miễu)",
+    "new_address": "Đảo Hòn Miễu, Vĩnh Nguyên, Nha Trang, Khánh Hòa",
+    "old_address": "Vĩnh Nguyên, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Island Beach & Water Sports",
+    "vibes": [
+      "Nature",
+      "Adventure",
+      "Chill"
+    ],
+    "average_price_text": "70.000 VNĐ / vé vào bãi",
+    "avg_price": 70000,
+    "open_time": "07:30",
+    "close_time": "16:30",
+    "rating": 4.1,
+    "lat": 12.1895,
+    "lng": 109.2312,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.1895,109.2312",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 42,
+    "name": "Thủy Cung Trí Nguyên (Hồ Cá Trí Nguyên)",
+    "new_address": "Đảo Hòn Miễu, Vĩnh Nguyên, Nha Trang, Khánh Hòa",
+    "old_address": "Vĩnh Nguyên, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Pirate Ship Aquarium & Marine Park",
+    "vibes": [
+      "Sightseeing",
+      "Cultural",
+      "Photography"
+    ],
+    "average_price_text": "170.000 VNĐ / người lớn",
+    "avg_price": 170000,
+    "open_time": "07:30",
+    "close_time": "17:00",
+    "rating": 3.9,
+    "lat": 12.1948,
+    "lng": 109.2265,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.1948,109.2265",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 43,
+    "name": "Làng Chài Bích Đầm",
+    "new_address": "Đảo Hòn Tre, Vĩnh Nguyên, Nha Trang, Khánh Hòa",
+    "old_address": "Vĩnh Nguyên, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Peaceful Fishing Village",
+    "vibes": [
+      "Cultural",
+      "Chill",
+      "Nature",
+      "Local_Food"
+    ],
+    "average_price_text": "Miễn phí tham quan",
+    "avg_price": 0,
+    "open_time": "06:00",
+    "close_time": "17:30",
+    "rating": 4.5,
+    "lat": 12.1982,
+    "lng": 109.3085,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.1982,109.3085",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 44,
+    "name": "Đảo Yến - Hòn Nội",
+    "new_address": "Vịnh Nha Trang, Khánh Hòa",
+    "old_address": "Vịnh Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Twin Beach & Swiftlet Island",
+    "vibes": [
+      "Nature",
+      "View_Hunting",
+      "Photography",
+      "Adventure"
+    ],
+    "average_price_text": "790.000 VNĐ / tour trọn gói",
+    "avg_price": 790000,
+    "open_time": "07:00",
+    "close_time": "16:00",
+    "rating": 4.7,
+    "lat": 12.1268,
+    "lng": 109.3185,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.1268,109.3185",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 45,
+    "name": "Vịnh San Hô Nha Trang",
+    "new_address": "Đảo Hòn Miễu, Vịnh Nha Trang, Khánh Hòa",
+    "old_address": "Vịnh Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Coral Reef Snorkeling & Glass Boat",
+    "vibes": [
+      "Nature",
+      "Adventure",
+      "View_Hunting"
+    ],
+    "average_price_text": "50.000 - 300.000 VNĐ / người",
+    "avg_price": 150000,
+    "open_time": "07:30",
+    "close_time": "16:30",
+    "rating": 4.2,
+    "lat": 12.1852,
+    "lng": 109.2345,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.1852,109.2345",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 46,
+    "name": "Bãi biển Dốc Lết",
+    "new_address": "Phường Ninh Hải, Thị xã Ninh Hòa, Khánh Hòa",
+    "old_address": "Ninh Hải, Ninh Hòa, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "White Sand Beach & Shallow Sea",
+    "vibes": [
+      "Nature",
+      "Chill",
+      "Relaxation"
+    ],
+    "average_price_text": "50.000 VNĐ / vé vào khu bãi",
+    "avg_price": 50000,
+    "open_time": "06:00",
+    "close_time": "18:00",
+    "rating": 4.5,
+    "lat": 12.5518,
+    "lng": 109.2245,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.5518,109.2245",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 47,
+    "name": "Khu du lịch Ba Hồ (Suối Ba Hồ)",
+    "new_address": "Thôn Phú Hữu, Xã Ninh Ích, Ninh Hòa, Khánh Hòa",
+    "old_address": "Ninh Ích, Ninh Hòa, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Three-Tier Waterfall & Trekking",
+    "vibes": [
+      "Nature",
+      "Adventure",
+      "Photography"
+    ],
+    "average_price_text": "100.000 VNĐ / người",
+    "avg_price": 100000,
+    "open_time": "07:00",
+    "close_time": "17:00",
+    "rating": 4.3,
+    "lat": 12.3912,
+    "lng": 109.1365,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.3912,109.1365",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 48,
+    "name": "Thác Yang Bay",
+    "new_address": "Xã Khánh Phú, Huyện Khánh Vĩnh, Khánh Hòa",
+    "old_address": "Khánh Phú, Khánh Vĩnh, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Eco Park & Waterfall Reserve",
+    "vibes": [
+      "Nature",
+      "Adventure",
+      "Relaxation"
+    ],
+    "average_price_text": "150.000 VNĐ / người",
+    "avg_price": 150000,
+    "open_time": "07:30",
+    "close_time": "17:00",
+    "rating": 4.2,
+    "lat": 12.1965,
+    "lng": 108.9214,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.1965,108.9214",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 49,
+    "name": "Bảo tàng Alexandre Yersin",
+    "new_address": "10 Trần Phú, Xương Huân, Nha Trang, Khánh Hòa",
+    "old_address": "10 Trần Phú, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Historical & Scientific Museum",
+    "vibes": [
+      "Cultural",
+      "Sightseeing"
+    ],
+    "average_price_text": "28.000 VNĐ / người",
+    "avg_price": 28000,
+    "open_time": "08:00",
+    "close_time": "17:00",
+    "rating": 4.5,
+    "lat": 12.2542,
+    "lng": 109.1968,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2542,109.1968",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Both"
+  },
+  {
+    "stt": 50,
+    "name": "Bảo tàng Khánh Hòa",
+    "new_address": "16 Trần Phú, Xương Huân, Nha Trang, Khánh Hòa",
+    "old_address": "16 Trần Phú, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Provincial History Museum",
+    "vibes": [
+      "Cultural",
+      "Sightseeing"
+    ],
+    "average_price_text": "20.000 VNĐ / người",
+    "avg_price": 20000,
+    "open_time": "08:00",
+    "close_time": "17:00",
+    "rating": 4.2,
+    "lat": 12.2528,
+    "lng": 109.1966,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2528,109.1966",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Both"
+  },
+  {
+    "stt": 51,
+    "name": "Nhà hát Đó (Do Theater) & Vega City",
+    "new_address": "Đại lộ Phạm Văn Đồng, Bãi Tiên, Vĩnh Hòa, Nha Trang, Khánh Hòa",
+    "old_address": "Bãi Tiên, Vĩnh Hòa, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Contemporary Cultural Theater & Art Complex",
+    "vibes": [
+      "Cultural",
+      "Artistic",
+      "Trending",
+      "Photography"
+    ],
+    "average_price_text": "350.000 VNĐ / vé show diễn",
+    "avg_price": 350000,
+    "open_time": "08:00",
+    "close_time": "21:30",
+    "rating": 4.7,
+    "lat": 12.3115,
+    "lng": 109.2342,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.3115,109.2342",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 52,
+    "name": "Quảng trường 2 Tháng 4 & Tháp Trầm Hương",
+    "new_address": "Đường Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "Đường Trần Phú, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "City Central Square & Iconic Tower",
+    "vibes": [
+      "Sightseeing",
+      "Photography",
+      "Trending",
+      "Chill"
+    ],
+    "average_price_text": "Miễn phí tham quan",
+    "avg_price": 0,
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.5,
+    "lat": 12.2398,
+    "lng": 109.1965,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2398,109.1965",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 60,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 53,
+    "name": "Bến du thuyền Ana Marina Nha Trang",
+    "new_address": "Đường Nguyễn Cơ Thạch, Vĩnh Hòa, Nha Trang, Khánh Hòa",
+    "old_address": "Vĩnh Hòa, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "International Yacht Marina & Sunset Walk",
+    "vibes": [
+      "Luxury",
+      "Photography",
+      "View_Hunting",
+      "Trending"
+    ],
+    "average_price_text": "Miễn phí vào cổng dạo bộ",
+    "avg_price": 0,
+    "open_time": "07:00",
+    "close_time": "22:00",
+    "rating": 4.6,
+    "lat": 12.2935,
+    "lng": 109.2082,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2935,109.2082",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 54,
+    "name": "Khu di tích Thành Cổ Diên Khánh",
+    "new_address": "Thị trấn Diên Khánh, Huyện Diên Khánh, Khánh Hòa",
+    "old_address": "Diên Khánh, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "18th-Century Citadel Fortress",
+    "vibes": [
+      "Cultural",
+      "Sightseeing"
+    ],
+    "average_price_text": "Miễn phí tham quan",
+    "avg_price": 0,
+    "open_time": "06:00",
+    "close_time": "18:00",
+    "rating": 4.3,
+    "lat": 12.2575,
+    "lng": 109.0985,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2575,109.0985",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 55,
+    "name": "Làng nghề Trường Sơn Nha Trang",
+    "new_address": "8 Trường Sơn, Vĩnh Nguyên, Nha Trang, Khánh Hòa",
+    "old_address": "8 Trường Sơn, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Traditional Handicraft & Cultural Village",
+    "vibes": [
+      "Cultural",
+      "Photography",
+      "Sightseeing"
+    ],
+    "average_price_text": "50.000 VNĐ / người",
+    "avg_price": 50000,
+    "open_time": "07:30",
+    "close_time": "17:30",
+    "rating": 4.4,
+    "lat": 12.2125,
+    "lng": 109.2062,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2125,109.2062",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 56,
+    "name": "Công viên Bạch Đằng (Tượng đài Trần Hưng Đạo)",
+    "new_address": "Đường Trần Phú, Vĩnh Nguyên, Nha Trang, Khánh Hòa",
+    "old_address": "Đường Trần Phú, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Seaside Park & Promenade",
+    "vibes": [
+      "Chill",
+      "Sightseeing",
+      "Nature"
+    ],
+    "average_price_text": "Miễn phí tham quan",
+    "avg_price": 0,
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.5,
+    "lat": 12.2225,
+    "lng": 109.2015,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2225,109.2015",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 57,
+    "name": "Bãi biển Trần Phú Nha Trang",
+    "new_address": "Dọc đường Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "Đường Trần Phú, Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Central City Beach",
+    "vibes": [
+      "Nature",
+      "Chill",
+      "Relaxation",
+      "View_Hunting"
+    ],
+    "average_price_text": "Miễn phí tắm biển",
+    "avg_price": 0,
+    "open_time": "00:00",
+    "close_time": "23:59",
+    "rating": 4.6,
+    "lat": 12.2405,
+    "lng": 109.1975,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2405,109.1975",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 58,
+    "name": "Đảo Bình Ba (Đảo Tôm Hùm)",
+    "new_address": "Xã Cam Bình, Thành phố Cam Ranh, Khánh Hòa",
+    "old_address": "Cam Bình, Cam Ranh, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Lobster Island & Crystal Beaches",
+    "vibes": [
+      "Nature",
+      "Local_Food",
+      "Adventure",
+      "View_Hunting"
+    ],
+    "average_price_text": "300.000 VNĐ / tàu & xe điện",
+    "avg_price": 300000,
+    "open_time": "06:30",
+    "close_time": "17:30",
+    "rating": 4.5,
+    "lat": 11.8392,
+    "lng": 109.2315,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.8392,109.2315",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 59,
+    "name": "Đảo Bình Hưng",
+    "new_address": "Xã Cam Bình, Thành phố Cam Ranh, Khánh Hòa",
+    "old_address": "Cam Bình, Cam Ranh, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Turquoise Bay & Lighthouse Island",
+    "vibes": [
+      "Nature",
+      "Photography",
+      "Local_Food",
+      "Chill"
+    ],
+    "average_price_text": "200.000 VNĐ / tàu & tham quan",
+    "avg_price": 200000,
+    "open_time": "06:30",
+    "close_time": "17:30",
+    "rating": 4.5,
+    "lat": 11.7845,
+    "lng": 109.2185,
+    "link": "https://www.google.com/maps/search/?api=1&query=11.7845,109.2185",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 105,
+    "weather_suitability": "Outdoor"
+  },
+  {
+    "stt": 60,
+    "name": "Hòn Tằm Mud Bath (Khu Tắm Bùn Trên Đảo)",
+    "new_address": "Đảo Hòn Tằm, Vịnh Nha Trang, Khánh Hòa",
+    "old_address": "Vịnh Nha Trang, Khánh Hòa",
+    "type": "Attraction",
+    "original_type": "Hillside Island Mineral Mud Spa",
+    "vibes": [
+      "Relaxation",
+      "Luxury",
+      "Nature"
+    ],
+    "average_price_text": "350.000 VNĐ / gói tắm bùn",
+    "avg_price": 350000,
+    "open_time": "08:00",
+    "close_time": "16:30",
+    "rating": 4.6,
+    "lat": 12.1782,
+    "lng": 109.2418,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.1782,109.2418",
+    "meal_roles": [],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 180,
+    "weather_suitability": "Both"
+  },
+  {
+    "stt": 61,
+    "name": "Hải sản Bờ Kè (Gió Biển)",
+    "new_address": "52 Cù Lao Trung, Vĩnh Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "52 Cù Lao Trung, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "River & Sea Breeze Seafood Restaurant",
+    "vibes": [
+      "Culinary",
+      "Local_Food"
+    ],
+    "average_price_text": "180.000 - 350.000 VNĐ / người",
+    "avg_price": 250000,
+    "open_time": "10:00",
+    "close_time": "23:00",
+    "rating": 4.3,
+    "lat": 12.2678,
+    "lng": 109.1972,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2678,109.1972",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 62,
+    "name": "Hải sản Làng Chài Nha Trang",
+    "new_address": "Đường Trần Phú, Vĩnh Nguyên, Nha Trang, Khánh Hòa",
+    "old_address": "Cầu Đá, Vĩnh Nguyên, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Floating Raft Seafood Dining",
+    "vibes": [
+      "Culinary",
+      "Local_Food",
+      "View_Hunting"
+    ],
+    "average_price_text": "200.000 - 450.000 VNĐ / người",
+    "avg_price": 300000,
+    "open_time": "09:30",
+    "close_time": "22:00",
+    "rating": 4.2,
+    "lat": 12.2088,
+    "lng": 109.2145,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2088,109.2145",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 63,
+    "name": "Bánh căn 51 Tô Hiến Thành",
+    "new_address": "51 Tô Hiến Thành, Tân Lập, Nha Trang, Khánh Hòa",
+    "old_address": "51 Tô Hiến Thành, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Traditional Seafood Mini Pancakes",
+    "vibes": [
+      "Culinary",
+      "Local_Food",
+      "Budget_Friendly"
+    ],
+    "average_price_text": "35.000 - 60.000 VNĐ / phần",
+    "avg_price": 45000,
+    "open_time": "14:00",
+    "close_time": "21:30",
+    "rating": 4.4,
+    "lat": 12.2389,
+    "lng": 109.1905,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2389,109.1905",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 64,
+    "name": "Bánh căn Cô Tư Tháp Bà",
+    "new_address": "7A Tháp Bà, Vĩnh Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "7A Tháp Bà, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Morning & Evening Banh Can Stall",
+    "vibes": [
+      "Culinary",
+      "Local_Food",
+      "Budget_Friendly"
+    ],
+    "average_price_text": "30.000 - 50.000 VNĐ / phần",
+    "avg_price": 40000,
+    "open_time": "06:30",
+    "close_time": "21:00",
+    "rating": 4.3,
+    "lat": 12.2662,
+    "lng": 109.1968,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2662,109.1968",
+    "meal_roles": [
+      "BREAKFAST"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 45,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 65,
+    "name": "Bún sứa Dốc Lết (Bún cá Năm Beo)",
+    "new_address": "B2 Chung cư Phan Bội Châu, Xương Huân, Nha Trang, Khánh Hòa",
+    "old_address": "Chợ Đầm, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Jellyfish & Fish Cake Noodle Soup",
+    "vibes": [
+      "Culinary",
+      "Local_Food",
+      "Budget_Friendly"
+    ],
+    "average_price_text": "35.000 - 50.000 VNĐ / tô",
+    "avg_price": 40000,
+    "open_time": "06:30",
+    "close_time": "20:30",
+    "rating": 4.4,
+    "lat": 12.2545,
+    "lng": 109.1922,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2545,109.1922",
+    "meal_roles": [
+      "BREAKFAST",
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 66,
+    "name": "Bún cá Nguyên Loan",
+    "new_address": "123 Ngô Gia Tự, Phước Tiến, Nha Trang, Khánh Hòa",
+    "old_address": "123 Ngô Gia Tự, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Famous Nha Trang Fish Noodle Eatery",
+    "vibes": [
+      "Culinary",
+      "Local_Food",
+      "Budget_Friendly"
+    ],
+    "average_price_text": "35.000 - 55.000 VNĐ / tô",
+    "avg_price": 45000,
+    "open_time": "06:00",
+    "close_time": "21:30",
+    "rating": 4.3,
+    "lat": 12.2412,
+    "lng": 109.1872,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2412,109.1872",
+    "meal_roles": [
+      "BREAKFAST",
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 67,
+    "name": "Cơm gà Hà Nha Trang",
+    "new_address": "75 Ngô Gia Tự, Phước Tiến, Nha Trang, Khánh Hòa",
+    "old_address": "75 Ngô Gia Tự, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Shredded Chicken Rice Restaurant",
+    "vibes": [
+      "Culinary",
+      "Local_Food",
+      "Budget_Friendly"
+    ],
+    "average_price_text": "45.000 - 70.000 VNĐ / phần",
+    "avg_price": 55000,
+    "open_time": "09:00",
+    "close_time": "21:30",
+    "rating": 4.3,
+    "lat": 12.2425,
+    "lng": 109.1878,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2425,109.1878",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 68,
+    "name": "Cơm gà Trâm Anh",
+    "new_address": "10 Bà Triệu, Phương Sài, Nha Trang, Khánh Hòa",
+    "old_address": "10 Bà Triệu, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Local Chicken Rice Specialty",
+    "vibes": [
+      "Culinary",
+      "Local_Food"
+    ],
+    "average_price_text": "45.000 - 75.000 VNĐ / phần",
+    "avg_price": 60000,
+    "open_time": "09:30",
+    "close_time": "21:00",
+    "rating": 4.2,
+    "lat": 12.2485,
+    "lng": 109.1852,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2485,109.1852",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 69,
+    "name": "Bánh ướt Diên Khánh (Quán 16A)",
+    "new_address": "Đường 23 Tháng 10, Diên Khánh, Khánh Hòa",
+    "old_address": "Diên Khánh, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Steamed Rice Rolls Street Food",
+    "vibes": [
+      "Culinary",
+      "Local_Food",
+      "Budget_Friendly"
+    ],
+    "average_price_text": "25.000 - 40.000 VNĐ / phần",
+    "avg_price": 30000,
+    "open_time": "06:00",
+    "close_time": "19:00",
+    "rating": 4.4,
+    "lat": 12.2552,
+    "lng": 109.1125,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2552,109.1125",
+    "meal_roles": [
+      "BREAKFAST",
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 70,
+    "name": "Bánh canh Bà Thừa",
+    "new_address": "10A Phan Chu Trinh, Xương Huân, Nha Trang, Khánh Hòa",
+    "old_address": "10A Phan Chu Trinh, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Fish Cake Thick Noodle Soup",
+    "vibes": [
+      "Culinary",
+      "Local_Food",
+      "Budget_Friendly"
+    ],
+    "average_price_text": "30.000 - 45.000 VNĐ / tô",
+    "avg_price": 38000,
+    "open_time": "06:00",
+    "close_time": "18:30",
+    "rating": 4.3,
+    "lat": 12.2522,
+    "lng": 109.1932,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2522,109.1932",
+    "meal_roles": [
+      "BREAKFAST"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 45,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 71,
+    "name": "Bánh mì Phan Nha Trang",
+    "new_address": "64 Nguyễn Thiện Thuật, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "64 Nguyễn Thiện Thuật, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Crispy Vietnamese Baguette & Coffee",
+    "vibes": [
+      "Culinary",
+      "Local_Food",
+      "Budget_Friendly"
+    ],
+    "average_price_text": "25.000 - 45.000 VNĐ / ổ",
+    "avg_price": 35000,
+    "open_time": "06:30",
+    "close_time": "21:30",
+    "rating": 4.6,
+    "lat": 12.2372,
+    "lng": 109.1938,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2372,109.1938",
+    "meal_roles": [
+      "BREAKFAST"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 45,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 72,
+    "name": "Hải sản Xuân Anh",
+    "new_address": "9C Tháp Bà, Vĩnh Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "9C Tháp Bà, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Popular Local Seafood Restaurant",
+    "vibes": [
+      "Culinary",
+      "Local_Food"
+    ],
+    "average_price_text": "150.000 - 300.000 VNĐ / người",
+    "avg_price": 220000,
+    "open_time": "10:00",
+    "close_time": "23:00",
+    "rating": 4.3,
+    "lat": 12.2665,
+    "lng": 109.1975,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2665,109.1975",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 73,
+    "name": "Nhà hàng Yên's Restaurant",
+    "new_address": "73/6 Trần Quang Khải, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "73/6 Trần Quang Khải, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Cozy Garden Vietnamese Dining",
+    "vibes": [
+      "Culinary",
+      "Chill",
+      "Romantic"
+    ],
+    "average_price_text": "120.000 - 220.000 VNĐ / người",
+    "avg_price": 160000,
+    "open_time": "10:30",
+    "close_time": "22:00",
+    "rating": 4.6,
+    "lat": 12.2338,
+    "lng": 109.1932,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2338,109.1932",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 74,
+    "name": "Nhà hàng Lanterns Vietnamese Restaurant",
+    "new_address": "30A Nguyễn Thiện Thuật, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "30A Nguyễn Thiện Thuật, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Authentic Vietnamese Cuisine & Claypot",
+    "vibes": [
+      "Culinary",
+      "Cultural",
+      "Chill"
+    ],
+    "average_price_text": "130.000 - 250.000 VNĐ / người",
+    "avg_price": 180000,
+    "open_time": "07:30",
+    "close_time": "22:00",
+    "rating": 4.5,
+    "lat": 12.2385,
+    "lng": 109.1942,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2385,109.1942",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 75,
+    "name": "Nha Trang Xưa (Nhà hàng Đồng Quê)",
+    "new_address": "Thôn Thái Thông, Xã Vĩnh Thái, Nha Trang, Khánh Hòa",
+    "old_address": "Vĩnh Thái, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Lotus Pond Traditional Country Restaurant",
+    "vibes": [
+      "Culinary",
+      "Cultural",
+      "Chill",
+      "Photography"
+    ],
+    "average_price_text": "150.000 - 280.000 VNĐ / người",
+    "avg_price": 200000,
+    "open_time": "09:00",
+    "close_time": "21:00",
+    "rating": 4.4,
+    "lat": 12.2382,
+    "lng": 109.1565,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2382,109.1565",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 76,
+    "name": "Bò Nướng Lạc Cảnh 2 (Tô Hiệu)",
+    "new_address": "11 Tô Hiệu, Vĩnh Nguyên, Nha Trang, Khánh Hòa",
+    "old_address": "11 Tô Hiệu, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Charcoal Grilled Beef & Seafood",
+    "vibes": [
+      "Culinary",
+      "Local_Food"
+    ],
+    "average_price_text": "130.000 - 240.000 VNĐ / người",
+    "avg_price": 180000,
+    "open_time": "10:00",
+    "close_time": "22:00",
+    "rating": 4.3,
+    "lat": 12.2135,
+    "lng": 109.2058,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2135,109.2058",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 77,
+    "name": "Gỏi cá Mai Hà Ra",
+    "new_address": "166 Đường 2 Tháng 4, Vĩnh Phước, Nha Trang, Khánh Hòa",
+    "old_address": "166 Đường 2 Tháng 4, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Apricot Fish Salad Specialty",
+    "vibes": [
+      "Culinary",
+      "Local_Food"
+    ],
+    "average_price_text": "80.000 - 150.000 VNĐ / người",
+    "avg_price": 110000,
+    "open_time": "10:00",
+    "close_time": "21:30",
+    "rating": 4.3,
+    "lat": 12.2685,
+    "lng": 109.1952,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2685,109.1952",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 78,
+    "name": "Nem nướng Vũ Thành An",
+    "new_address": "15 Lê Lợi, Xương Huân, Nha Trang, Khánh Hòa",
+    "old_address": "15 Lê Lợi, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Grilled Pork Roll Eatery",
+    "vibes": [
+      "Culinary",
+      "Local_Food",
+      "Budget_Friendly"
+    ],
+    "average_price_text": "50.000 - 75.000 VNĐ / phần",
+    "avg_price": 60000,
+    "open_time": "07:30",
+    "close_time": "21:30",
+    "rating": 4.3,
+    "lat": 12.2512,
+    "lng": 109.1955,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2512,109.1955",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 79,
+    "name": "Hải sản Nina (Vĩnh Nguyên)",
+    "new_address": "6 Ngô Sĩ Liên, Vĩnh Nguyên, Nha Trang, Khánh Hòa",
+    "old_address": "6 Ngô Sĩ Liên, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Fresh Live Seafood Tank Restaurant",
+    "vibes": [
+      "Culinary",
+      "Local_Food"
+    ],
+    "average_price_text": "160.000 - 320.000 VNĐ / người",
+    "avg_price": 230000,
+    "open_time": "10:00",
+    "close_time": "22:30",
+    "rating": 4.4,
+    "lat": 12.2145,
+    "lng": 109.2072,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2145,109.2072",
+    "meal_roles": [
+      "LUNCH_DINNER",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 80,
+    "name": "Pizza 4P's Nha Trang (Sheraton)",
+    "new_address": "28 Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "28 Trần Phú, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Artisanal Wood-Fired Pizza & Cheese",
+    "vibes": [
+      "Culinary",
+      "Luxury",
+      "Romantic"
+    ],
+    "average_price_text": "250.000 - 450.000 VNĐ / người",
+    "avg_price": 320000,
+    "open_time": "10:30",
+    "close_time": "22:00",
+    "rating": 4.8,
+    "lat": 12.2442,
+    "lng": 109.1965,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2442,109.1965",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 81,
+    "name": "Louisiane Brewhouse",
+    "new_address": "Lô 29 Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "Công viên bờ biển Trần Phú, Nha Trang",
+    "type": "Restaurant",
+    "original_type": "Beachfront Craft Brewery & Dining",
+    "vibes": [
+      "Culinary",
+      "Chill",
+      "View_Hunting",
+      "Luxury"
+    ],
+    "average_price_text": "200.000 - 400.000 VNĐ / người",
+    "avg_price": 280000,
+    "open_time": "07:00",
+    "close_time": "23:30",
+    "rating": 4.4,
+    "lat": 12.2318,
+    "lng": 109.1978,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2318,109.1978",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 82,
+    "name": "Bánh đập Hồng Lĩnh",
+    "new_address": "16 Hồng Lĩnh, Phước Hòa, Nha Trang, Khánh Hòa",
+    "old_address": "16 Hồng Lĩnh, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Crispy & Steamed Rice Cake Breakfast",
+    "vibes": [
+      "Culinary",
+      "Local_Food",
+      "Budget_Friendly"
+    ],
+    "average_price_text": "25.000 - 40.000 VNĐ / phần",
+    "avg_price": 30000,
+    "open_time": "06:00",
+    "close_time": "11:30",
+    "rating": 4.4,
+    "lat": 12.2435,
+    "lng": 109.1842,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2435,109.1842",
+    "meal_roles": [
+      "BREAKFAST"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 45,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 83,
+    "name": "Phở Hồng Nha Trang",
+    "new_address": "40 Lê Thánh Tôn, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "40 Lê Thánh Tôn, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Northern & Southern Beef Pho",
+    "vibes": [
+      "Culinary",
+      "Local_Food",
+      "Budget_Friendly"
+    ],
+    "average_price_text": "45.000 - 65.000 VNĐ / tô",
+    "avg_price": 55000,
+    "open_time": "06:00",
+    "close_time": "22:00",
+    "rating": 4.3,
+    "lat": 12.2448,
+    "lng": 109.1928,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2448,109.1928",
+    "meal_roles": [
+      "BREAKFAST",
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 84,
+    "name": "Cơm tấm Trường Tàu",
+    "new_address": "44 Lý Tự Trọng, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "44 Lý Tự Trọng, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Grilled Pork Broken Rice",
+    "vibes": [
+      "Culinary",
+      "Local_Food",
+      "Budget_Friendly"
+    ],
+    "average_price_text": "40.000 - 60.000 VNĐ / dĩa",
+    "avg_price": 50000,
+    "open_time": "06:30",
+    "close_time": "21:00",
+    "rating": 4.3,
+    "lat": 12.2462,
+    "lng": 109.1922,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2462,109.1922",
+    "meal_roles": [
+      "BREAKFAST",
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 85,
+    "name": "Nhà hàng Galangal",
+    "new_address": "1A Biệt Thự, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "1A Biệt Thự, Nha Trang, Khánh Hòa",
+    "type": "Restaurant",
+    "original_type": "Modern Vietnamese & Seafood Grill",
+    "vibes": [
+      "Culinary",
+      "Chill",
+      "Romantic"
+    ],
+    "average_price_text": "150.000 - 280.000 VNĐ / người",
+    "avg_price": 210000,
+    "open_time": "11:00",
+    "close_time": "22:00",
+    "rating": 4.5,
+    "lat": 12.2348,
+    "lng": 109.1958,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2348,109.1958",
+    "meal_roles": [
+      "LUNCH_DINNER"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 86,
+    "name": "Hòn Chồng Coffee (Cà phê Hòn Chồng)",
+    "new_address": "Đường Phạm Văn Đồng, Vĩnh Phước, Nha Trang, Khánh Hòa",
+    "old_address": "Vĩnh Phước, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "Oceanfront Cliff View Cafe",
+    "vibes": [
+      "View_Hunting",
+      "Chill",
+      "Photography"
+    ],
+    "average_price_text": "35.000 - 65.000 VNĐ / món",
+    "avg_price": 50000,
+    "open_time": "06:30",
+    "close_time": "22:00",
+    "rating": 4.4,
+    "lat": 12.2731,
+    "lng": 109.2051,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2731,109.2051",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 87,
+    "name": "Paramount Cafe Nha Trang",
+    "new_address": "58 Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "58 Trần Phú, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "Beachfront Classic Coffee Lounge",
+    "vibes": [
+      "View_Hunting",
+      "Chill"
+    ],
+    "average_price_text": "45.000 - 85.000 VNĐ / món",
+    "avg_price": 65000,
+    "open_time": "06:30",
+    "close_time": "22:30",
+    "rating": 4.2,
+    "lat": 12.2372,
+    "lng": 109.1968,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2372,109.1968",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 88,
+    "name": "Iced Coffee Simply Original",
+    "new_address": "49 Nguyễn Thiện Thuật, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "49 Nguyễn Thiện Thuật, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "Specialty Coffee & Bakery",
+    "vibes": [
+      "Chill",
+      "Trending"
+    ],
+    "average_price_text": "35.000 - 65.000 VNĐ / món",
+    "avg_price": 50000,
+    "open_time": "07:00",
+    "close_time": "22:00",
+    "rating": 4.4,
+    "lat": 12.2381,
+    "lng": 109.1935,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2381,109.1935",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 89,
+    "name": "CCCP Coffee Nha Trang",
+    "new_address": "22 Tô Hiến Thành, Tân Lập, Nha Trang, Khánh Hòa",
+    "old_address": "22 Tô Hiến Thành, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "Retro Industrial Coffee Shop",
+    "vibes": [
+      "Chill",
+      "Photography",
+      "Trending"
+    ],
+    "average_price_text": "30.000 - 55.000 VNĐ / món",
+    "avg_price": 42000,
+    "open_time": "07:00",
+    "close_time": "22:30",
+    "rating": 4.5,
+    "lat": 12.2402,
+    "lng": 109.1912,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2402,109.1912",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 90,
+    "name": "A&C Homestay and Cafe",
+    "new_address": "37 Phú Xương, Vĩnh Hải, Nha Trang, Khánh Hòa",
+    "old_address": "37 Phú Xương, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "Boho Concept Cafe & Studio",
+    "vibes": [
+      "Photography",
+      "Chill",
+      "Trending"
+    ],
+    "average_price_text": "35.000 - 60.000 VNĐ / món",
+    "avg_price": 45000,
+    "open_time": "07:30",
+    "close_time": "21:30",
+    "rating": 4.5,
+    "lat": 12.2815,
+    "lng": 109.1995,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2815,109.1995",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 91,
+    "name": "Tiệm Cà Phê Hoa Giấy",
+    "new_address": "19 Bá Lộc, Phước Hòa, Nha Trang, Khánh Hòa",
+    "old_address": "19 Bá Lộc, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "Bougainvillea Garden Vintage Cafe",
+    "vibes": [
+      "Photography",
+      "Chill",
+      "Romantic"
+    ],
+    "average_price_text": "30.000 - 55.000 VNĐ / món",
+    "avg_price": 42000,
+    "open_time": "07:00",
+    "close_time": "22:00",
+    "rating": 4.5,
+    "lat": 12.2428,
+    "lng": 109.1858,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2428,109.1858",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 92,
+    "name": "Jungle Coffee Nha Trang",
+    "new_address": "8 Lê Quý Đôn, Phước Tiến, Nha Trang, Khánh Hòa",
+    "old_address": "8 Lê Quý Đôn, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "Tropical Plant & Vintage Decor Cafe",
+    "vibes": [
+      "Photography",
+      "Chill",
+      "Nature"
+    ],
+    "average_price_text": "35.000 - 65.000 VNĐ / món",
+    "avg_price": 48000,
+    "open_time": "07:00",
+    "close_time": "22:00",
+    "rating": 4.5,
+    "lat": 12.2435,
+    "lng": 109.1892,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2435,109.1892",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 93,
+    "name": "Ola Cafe Nha Trang",
+    "new_address": "31 Nguyễn Hữu Huân, Phước Tiến, Nha Trang, Khánh Hòa",
+    "old_address": "31 Nguyễn Hữu Huân, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "Mediterranean White Minimalist Cafe",
+    "vibes": [
+      "Photography",
+      "Trending",
+      "Chill"
+    ],
+    "average_price_text": "35.000 - 65.000 VNĐ / món",
+    "avg_price": 50000,
+    "open_time": "07:00",
+    "close_time": "22:00",
+    "rating": 4.6,
+    "lat": 12.2418,
+    "lng": 109.1879,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2418,109.1879",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 94,
+    "name": "Moka Coffee Nha Trang",
+    "new_address": "74 Hùng Vương, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "74 Hùng Vương, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "City Center Cafe & Pastry",
+    "vibes": [
+      "Chill",
+      "Relaxation"
+    ],
+    "average_price_text": "40.000 - 70.000 VNĐ / món",
+    "avg_price": 55000,
+    "open_time": "06:30",
+    "close_time": "22:30",
+    "rating": 4.3,
+    "lat": 12.2385,
+    "lng": 109.1951,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2385,109.1951",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 95,
+    "name": "Trốn Cafe Nha Trang",
+    "new_address": "Hẻm 23 Ngô Thời Nhiệm, Tân Lập, Nha Trang, Khánh Hòa",
+    "old_address": "23 Ngô Thời Nhiệm, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "Hidden Alley Cozy Coffee",
+    "vibes": [
+      "Chill",
+      "Relaxation"
+    ],
+    "average_price_text": "30.000 - 50.000 VNĐ / món",
+    "avg_price": 40000,
+    "open_time": "07:30",
+    "close_time": "22:00",
+    "rating": 4.6,
+    "lat": 12.2392,
+    "lng": 109.1918,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2392,109.1918",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 96,
+    "name": "Bốn Mùa Park Cafe (Four Seasons)",
+    "new_address": "Công viên Bờ Biển Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "Đường Trần Phú, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "Beachfront Open-Air Cafe & Lounge",
+    "vibes": [
+      "View_Hunting",
+      "Chill",
+      "Relaxation"
+    ],
+    "average_price_text": "50.000 - 110.000 VNĐ / món",
+    "avg_price": 75000,
+    "open_time": "06:30",
+    "close_time": "23:00",
+    "rating": 4.3,
+    "lat": 12.2452,
+    "lng": 109.1972,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2452,109.1972",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 97,
+    "name": "Runam Bistro Nha Trang",
+    "new_address": "32-34 Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "32-34 Trần Phú, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "Upscale Heritage Cafe & Bistro",
+    "vibes": [
+      "Luxury",
+      "Chill",
+      "Romantic"
+    ],
+    "average_price_text": "85.000 - 180.000 VNĐ / món",
+    "avg_price": 120000,
+    "open_time": "07:00",
+    "close_time": "22:30",
+    "rating": 4.5,
+    "lat": 12.243,
+    "lng": 109.1963,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.243,109.1963",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 98,
+    "name": "Koi Coffee Nha Trang",
+    "new_address": "168 Thống Nhất, Phương Sài, Nha Trang, Khánh Hòa",
+    "old_address": "168 Thống Nhất, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "Koi Pond Garden Family Cafe",
+    "vibes": [
+      "Nature",
+      "Chill",
+      "Relaxation"
+    ],
+    "average_price_text": "30.000 - 55.000 VNĐ / món",
+    "avg_price": 42000,
+    "open_time": "06:30",
+    "close_time": "22:00",
+    "rating": 4.3,
+    "lat": 12.2478,
+    "lng": 109.1845,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2478,109.1845",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 99,
+    "name": "Gác De.Art Cafe",
+    "new_address": "42/22 Trần Phú, Vĩnh Nguyên, Nha Trang, Khánh Hòa",
+    "old_address": "42/22 Trần Phú, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "Artistic Rooftop & Sea Breeze Cafe",
+    "vibes": [
+      "Photography",
+      "Chill",
+      "View_Hunting"
+    ],
+    "average_price_text": "35.000 - 65.000 VNĐ / món",
+    "avg_price": 48000,
+    "open_time": "07:30",
+    "close_time": "22:00",
+    "rating": 4.6,
+    "lat": 12.2185,
+    "lng": 109.2038,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2185,109.2038",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS",
+      "FAMILY"
+    ],
+    "avg_duration_minutes": 75,
+    "weather_suitability": "Indoor"
+  },
+  {
+    "stt": 100,
+    "name": "Altitude Rooftop Bar (Sheraton Nha Trang)",
+    "new_address": "Tầng 28, 26-28 Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "old_address": "26-28 Trần Phú, Nha Trang, Khánh Hòa",
+    "type": "Café",
+    "original_type": "28th-Floor Panoramic Bay Lounge",
+    "vibes": [
+      "View_Hunting",
+      "Luxury",
+      "Romantic",
+      "Trending"
+    ],
+    "average_price_text": "120.000 - 280.000 VNĐ / món",
+    "avg_price": 180000,
+    "open_time": "16:00",
+    "close_time": "23:30",
+    "rating": 4.6,
+    "lat": 12.2445,
+    "lng": 109.1966,
+    "link": "https://www.google.com/maps/search/?api=1&query=12.2445,109.1966",
+    "meal_roles": [
+      "CAFE_CHILL",
+      "NIGHT_FOOD_STROLL"
+    ],
+    "suitable_audiences": [
+      "SOLO",
+      "FRIENDS"
+    ],
+    "avg_duration_minutes": 75,
     "weather_suitability": "Indoor"
   }
 ]

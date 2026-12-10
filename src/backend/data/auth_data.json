@@ -17,6 +17,24 @@
       "hashed_password": "pbkdf2_sha256$100000$92dac71a5ca89f238205d15af23e966e$c63d4a1fd327259f5ac4d5d48c45a7dc2a2e2b2e9b1ffd5afe4580a3df59976c",
       "created_at": "2026-11-18T18:09:28.548814+00:00",
       "updated_at": "2026-11-18T18:09:28.548814+00:00"
+    },
+    {
+      "id": "usr_6f3795001acc",
+      "name": "ADMIN",
+      "email": "nba.cato.otac@gmail.com",
+      "role": "manager",
+      "created_at": "2026-12-09T22:19:35.250180+00:00",
+      "updated_at": "2026-12-09T22:19:35.250180+00:00",
+      "firebase_uid": "dwc9cVDlb3aq7zXIA387xYdYY6d2"
+    },
+    {
+      "id": "usr_c96dad57a84e",
+      "name": "Nguyễn Huỳnh Khánh Như",
+      "email": "knhu28256@gmail.com",
+      "role": "traveler",
+      "created_at": "2026-12-10T06:36:31.160301+00:00",
+      "updated_at": "2026-12-10T06:36:31.160301+00:00",
+      "firebase_uid": "SC2RK6xwCBOWYjv8ybykzyutciA3"
     }
   ],
   "sessions": [
@@ -79,6 +97,102 @@
       "user_id": "usr_eb4b74b1d4f9",
       "expires_at": "2026-11-26T14:45:40.147366+00:00",
       "created_at": "2026-11-19T14:45:40.147452+00:00"
+    },
+    {
+      "token": "xD0VhBThWeRGNIfEEjYzHMoeW2GeNQJ0tHBZk_rq14M",
+      "user_id": "usr_6f3795001acc",
+      "expires_at": "2026-12-16T22:28:39.551902+00:00",
+      "created_at": "2026-12-09T22:28:39.552362+00:00"
+    },
+    {
+      "token": "IOf97L8RLkc0mIoFC4Lp0LolYVcaCAJ4CzaJCdhN9qA",
+      "user_id": "usr_6f3795001acc",
+      "expires_at": "2026-12-17T06:32:19.684405+00:00",
+      "created_at": "2026-12-10T06:32:19.684814+00:00"
+    },
+    {
+      "token": "KJb8Adn4M5ouqZPl2l1v9URXt8QSd_gpZjqxX2gEl40",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T06:36:31.163195+00:00",
+      "created_at": "2026-12-10T06:36:31.178050+00:00"
+    },
+    {
+      "token": "6L_CKE0xn6ttBVPli6PQVYvZrw56FAwGdfrOAxXdqvg",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T06:39:34.362678+00:00",
+      "created_at": "2026-12-10T06:39:34.363240+00:00"
+    },
+    {
+      "token": "QydSQYL-jtzelX2Sx2WwjAMz8MJw3TMKqYt4Y2ToJ4w",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T08:05:51.377249+00:00",
+      "created_at": "2026-12-10T08:05:51.377593+00:00"
+    },
+    {
+      "token": "2PMcd-RpTbpXHzkEB5lEOtxau_E4Eaq_4P69wcSNWyE",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T08:08:30.959325+00:00",
+      "created_at": "2026-12-10T08:08:30.959611+00:00"
+    },
+    {
+      "token": "BRaTAgU4ZzWdHzW-1pU1L6jzrTZaKBceTf5mHu9QvHM",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T08:23:43.816680+00:00",
+      "created_at": "2026-12-10T08:23:43.817150+00:00"
+    },
+    {
+      "token": "GLIps6uJNUKYn3mBMrzSyP825JRZ2MWSXxvukcx37R4",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T08:30:40.254021+00:00",
+      "created_at": "2026-12-10T08:30:40.254431+00:00"
+    },
+    {
+      "token": "aTFK_v6sVUWY_9-kCUjG-8pxjwk-ghM0FE56B2LAnwo",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T08:47:06.036692+00:00",
+      "created_at": "2026-12-10T08:47:06.037089+00:00"
+    },
+    {
+      "token": "uVEK4c96-5Cu2GqXUF-eA8496Tm_kNFgt2bki9YiAQE",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T09:01:09.666548+00:00",
+      "created_at": "2026-12-10T09:01:09.667001+00:00"
+    },
+    {
+      "token": "VcZ-vRpJ6QgJhHoidnTCdXvLzk0DHtyjaUIdE8e3YkQ",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T09:08:35.398909+00:00",
+      "created_at": "2026-12-10T09:08:35.399438+00:00"
+    },
+    {
+      "token": "XMhM3Dys6bmcm7SzSWyTzwQNX5PqXxv_FVdfMkH1qzA",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T09:20:44.943941+00:00",
+      "created_at": "2026-12-10T09:20:44.945303+00:00"
+    },
+    {
+      "token": "-sZDIORD9bnxFon_PPZmvku46dfd-CMyBUIEy0oHTyc",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T09:35:19.591929+00:00",
+      "created_at": "2026-12-10T09:35:19.592323+00:00"
+    },
+    {
+      "token": "Do1oxkM4WNX-VObw6s7zCC_fIiIeMTELqlo_vRE642Q",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T09:49:44.882294+00:00",
+      "created_at": "2026-12-10T09:49:44.882818+00:00"
+    },
+    {
+      "token": "CzHXcuBHl-eOiQ7G3YKJFjh0xqN9LhTTH4FMbaqWBFU",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T10:19:15.424025+00:00",
+      "created_at": "2026-12-10T10:19:15.424502+00:00"
+    },
+    {
+      "token": "QTXUQzAvo4XhZnjBXU60O31ew95JsZOaCnWyTYRG1Fw",
+      "user_id": "usr_c96dad57a84e",
+      "expires_at": "2026-12-17T13:03:30.843020+00:00",
+      "created_at": "2026-12-10T13:03:30.843764+00:00"
     }
   ],
   "reset_tokens": []
