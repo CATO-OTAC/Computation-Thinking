@@ -62,8 +62,7 @@ export function initGlobalNav(activePageKey = "") {
     if (userBadge) {
       userBadge.style.display = "inline-flex";
       if (usernameSpan) {
-        const roleLabel = user.role === "manager" ? "Quản trị viên" : "Du khách";
-        usernameSpan.textContent = `${user.name} (${roleLabel})`;
+        usernameSpan.textContent = user.name;
         usernameSpan.title = `${user.name} (${user.email})`;
       }
     }

@@ -254,7 +254,7 @@ function initLoginPage() {
       if (res.user && res.user.role === "manager") {
         window.location.href = "manager.html";
       } else {
-        window.location.href = "planner.html";
+        window.location.href = "index.html";
       }
     } catch (err) {
       showAlert("login-alert", err.message, "error");
@@ -298,7 +298,7 @@ function initLoginPage() {
         const res = await AuthAPI.loginDemoTraveler();
         SessionStorage.setToken(res.token, true);
         SessionStorage.setUser(res.user, true);
-        window.location.href = "planner.html";
+        window.location.href = "index.html";
       } catch (err) {
         showAlert("login-alert", err.message, "error");
       } finally {
