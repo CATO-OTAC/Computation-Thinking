@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghép Frame Ảnh Kỷ Niệm</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 24px;
+      padding: 24px 28px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .card + .card { margin-top: 16px; }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .frame-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .frame-btn {
+      background: var(--panel-2);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 10px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .frame-btn:hover { border-color: rgba(56, 189, 248, 0.5); }
+    .frame-btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .frame-btn strong { display: block; font-size: 13px; }
+    .frame-btn span { font-size: 11px; color: var(--muted); }
+
+    label.field {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .upload-box {
+      margin-top: 12px;
+      border: 1.5px dashed rgba(56, 189, 248, 0.5);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .slots-list,
+    .placed-stickers {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .slot-item,
+    .placed-sticker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .slot-item.selected,
+    .placed-sticker-row.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .slot-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: var(--panel-2);
+      flex-shrink: 0;
+    }
+
+    .sticker-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .sticker-chip {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .sticker-chip:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tag-row input {
+      margin-top: 0;
+      flex: 1;
+    }
+
+    .sticker-controls {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .sticker-controls input[type="range"] {
+      width: 110px;
+      accent-color: var(--accent);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .btn-success {
+      background: var(--accent-2);
+      color: #052e16;
+    }
+
+    .btn-ghost {
+      background: var(--panel-2);
+      color: var(--text);
+    }
+
+    .btn-sm { padding: 5px 9px; font-size: 11px; }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .preview-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      min-height: 460px;
+      overflow: auto;
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      cursor: grab;
+    }
+
+    canvas.dragging { cursor: grabbing; }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  
+    #printImage { display: none; }
+    @page { size: A4; margin: 10mm; }
+    @media print {
+      body { background: white; margin: 0; min-height: 0; }
+      body > header, body > main { display: none !important; }
+      #printImage { display: block; width: auto; height: auto; max-width: 190mm; max-height: 277mm; margin: 0 auto; object-fit: contain; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Ghép Frame Ảnh Kỷ Niệm</h1>
+    </div>
+    <div class="actions-row">
+      <button class="btn btn-ghost" id="downloadBtn">Tải ảnh PNG</button>
+      <button class="btn btn-success" id="printBtn">Xuất PDF / In ảnh</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section>
+      <div class="card">
+        <div class="section-title">1. Chọn mẫu frame (8 mẫu)</div>
+        <div class="frame-grid" id="frameList"></div>
+
+        <label class="field">
+          Tiêu đề kỷ niệm
+          <input type="text" id="titleInput" value="Kỷ niệm chuyến đi" placeholder="Ví dụ: Đà Lạt mùa thu..." />
+        </label>
+
+        <label class="field">
+          Ghi chú / ngày tháng
+          <input type="text" id="captionInput" value="Những khoảnh khắc đáng nhớ" placeholder="Ví dụ: 12/2026 • Team mình" />
+        </label>
+
+        <label class="field">
+          Màu viền chủ đạo
+          <select id="themeSelect">
+            <option value="cream">Kem ấm áp (Warm Cream)</option>
+            <option value="sky">Xanh biển kỷ niệm (Sky Blue)</option>
+            <option value="sunset">Hoàng hôn cam đào (Sunset)</option>
+            <option value="dark">Film tối giản (Midnight Film)</option>
+            <option value="matcha">Xanh matcha dịu mắt (Matcha)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="section-title">2. Chọn & ghép ảnh vào khung</div>
+        <div class="upload-box">
+          <input type="file" id="photoInput" accept="image/*" multiple />
+          <div class="hint" style="margin-top: 8px;">
+            Chọn nhiều ảnh cùng lúc để điền nhanh, hoặc chọn 1 ô bên dưới rồi tải ảnh vào ô đó.
+          </div>
+        </div>
+
+        <div class="slots-list" id="slotsList"></div>
+
+        <div class="actions-row">
+          <button class="btn btn-ghost" id="clearAllBtn">Xóa tất cả ảnh</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">3. Chọn sticker & gắn nhãn</div>
+
+        <div class="sticker-palette" id="stickerPalette"></div>
+
+        <div class="tag-row">
+          <input type="text" id="badgeTextInput" placeholder="Nhãn sticker (vd: Check-in, Best trip...)" maxlength="24" />
+          <button type="button" class="btn btn-primary btn-sm" id="addBadgeBtn">+ Gắn nhãn</button>
+        </div>
+
+        <div class="sticker-controls" id="stickerControls" style="display: none;">
+          <span>Cỡ sticker: <strong id="stickerSizeVal">100%</strong></span>
+          <input type="range" id="stickerScaleRange" min="60" max="180" value="100" />
+          <button type="button" class="btn btn-ghost btn-sm" id="deleteSelectedStickerBtn">Xóa</button>
+        </div>
+
+        <div class="placed-stickers" id="placedStickersList"></div>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-ghost" id="clearStickersBtn">Xóa hết sticker</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-panel">
+      <div class="canvas-wrap">
+        <canvas id="frameCanvas" width="900" height="1100"></canvas>
+      </div>
+      <div class="hint" id="activeSlotHint">Đang chọn Ô #1 — kéo thả sticker trực tiếp trên khung để đổi vị trí.</div>
+    </section>
+  </main>
+
+  <img id="printImage" alt="Ảnh kỷ niệm thành phẩm" />
+  <script>
+    const THEMES = {
+      cream: {
+        bg: "#fdf8ee",
+        card: "#ffffff",
+        border: "#e7dcc8",
+        ink: "#1e293b",
+        sub: "#64748b",
+        accent: "#ea580c",
+        slotBg: "#f1ece1"
+      },
+      sky: {
+        bg: "#e0f2fe",
+        card: "#ffffff",
+        border: "#bae6fd",
+        ink: "#0f172a",
+        sub: "#475569",
+        accent: "#0284c7",
+        slotBg: "#f0f9ff"
+      },
+      sunset: {
+        bg: "#fff1f2",
+        card: "#ffffff",
+        border: "#fecdd3",
+        ink: "#27141a",
+        sub: "#71525b",
+        accent: "#e11d48",
+        slotBg: "#ffe4e6"
+      },
+      dark: {
+        bg: "#111827",
+        card: "#1f2937",
+        border: "#374151",
+        ink: "#f9fafb",
+        sub: "#9ca3af",
+        accent: "#f59e0b",
+        slotBg: "#111827"
+      },
+      matcha: {
+        bg: "#ecfdf5",
+        card: "#ffffff",
+        border: "#bbf7d0",
+        ink: "#14532d",
+        sub: "#4d7c5f",
+        accent: "#16a34a",
+        slotBg: "#f0fdf4"
+      }
+    };
+
+    const FRAMES = [
+      {
+        id: "grid4",
+        name: "Grid 4 Ảnh",
+        desc: "4 ô vuông kỷ niệm",
+        width: 900,
+        height: 1100,
+        slots: [
+          { x: 65,  y: 165, w: 370, h: 370 },
+          { x: 465, y: 165, w: 370, h: 370 },
+          { x: 65,  y: 565, w: 370, h: 370 },
+          { x: 465, y: 565, w: 370, h: 370 }
+        ]
+      },
+      {
+        id: "polaroid3",
+        name: "Strip 3 Ảnh",
+        desc: "Dải ảnh dọc kiểu photobooth",
+        width: 820,
+        height: 1180,
+        slots: [
+          { x: 110, y: 150, w: 600, h: 270 },
+          { x: 110, y: 450, w: 600, h: 270 },
+          { x: 110, y: 750, w: 600, h: 270 }
+        ]
+      },
+      {
+        id: "hero3",
+        name: "1 Chính + 2 Phụ",
+        desc: "1 ảnh lớn + 2 ảnh nhỏ",
+        width: 960,
+        height: 1020,
+        slots: [
+          { x: 60,  y: 150, w: 840, h: 430 },
+          { x: 60,  y: 610, w: 405, h: 275 },
+          { x: 495, y: 610, w: 405, h: 275 }
+        ]
+      },
+      {
+        id: "duo2",
+        name: "Đôi Kỷ Niệm",
+        desc: "2 khung ảnh ngang cân đối",
+        width: 1020,
+        height: 760,
+        slots: [
+          { x: 60,  y: 155, w: 430, h: 450 },
+          { x: 530, y: 155, w: 430, h: 450 }
+        ]
+      },
+      {
+        id: "grid6",
+        name: "Grid 6 Ảnh",
+        desc: "Bố cục 2 cột × 3 hàng",
+        width: 900,
+        height: 1240,
+        slots: [
+          { x: 65,  y: 155, w: 370, h: 300 },
+          { x: 465, y: 155, w: 370, h: 300 },
+          { x: 65,  y: 480, w: 370, h: 300 },
+          { x: 465, y: 480, w: 370, h: 300 },
+          { x: 65,  y: 805, w: 370, h: 300 },
+          { x: 465, y: 805, w: 370, h: 300 }
+        ]
+      },
+      {
+        id: "strip4",
+        name: "Photobooth 4",
+        desc: "4 khung ngang xếp dọc",
+        width: 820,
+        height: 1320,
+        slots: [
+          { x: 110, y: 145, w: 600, h: 225 },
+          { x: 110, y: 390, w: 600, h: 225 },
+          { x: 110, y: 635, w: 600, h: 225 },
+          { x: 110, y: 880, w: 600, h: 225 }
+        ]
+      },
+      {
+        id: "split1x2",
+        name: "1 Trái + 2 Phải",
+        desc: "1 ảnh dọc lớn + 2 ảnh ngang",
+        width: 1020,
+        height: 820,
+        slots: [
+          { x: 60,  y: 155, w: 450, h: 520 },
+          { x: 535, y: 155, w: 425, h: 245 },
+          { x: 535, y: 430, w: 425, h: 245 }
+        ]
+      },
+      {
+        id: "postcard",
+        name: "Bưu Thiếp Du Lịch",
+        desc: "1 ảnh chính + 1 ảnh phụ góc",
+        width: 1040,
+        height: 780,
+        slots: [
+          { x: 60,  y: 150, w: 650, h: 490 },
+          { x: 735, y: 370, w: 245, h: 270 }
+        ]
+      }
+    ];
+
+    const PRESET_STICKERS = [
+      { icon: "✈️", label: "Bay" },
+      { icon: "📷", label: "Check-in" },
+      { icon: "❤️", label: "Yêu thích" },
+      { icon: "✨", label: "Lấp lánh" },
+      { icon: "🌴", label: "Biển xanh" },
+      { icon: "🏔️", label: "Núi rừng" },
+      { icon: "🍜", label: "Ẩm thực" },
+      { icon: "☀️", label: "Nắng đẹp" }
+    ];
+
+    let currentFrameId = FRAMES[0].id;
+    let activeSlotIndex = 0;
+    let slotImages = {};
+    let stickersByFrame = {}; // { [frameId]: [{ id, kind: 'icon'|'badge', text, x, y, scale }] }
+    let selectedStickerId = null;
+    let draggingSticker = null; // { id, offsetX, offsetY }
+
+    const frameListEl = document.getElementById("frameList");
+    const slotsListEl = document.getElementById("slotsList");
+    const titleInput = document.getElementById("titleInput");
+    const captionInput = document.getElementById("captionInput");
+    const themeSelect = document.getElementById("themeSelect");
+    const photoInput = document.getElementById("photoInput");
+    const canvas = document.getElementById("frameCanvas");
+    const ctx = canvas.getContext("2d");
+    const activeSlotHint = document.getElementById("activeSlotHint");
+    const stickerPaletteEl = document.getElementById("stickerPalette");
+    const badgeTextInput = document.getElementById("badgeTextInput");
+    const addBadgeBtn = document.getElementById("addBadgeBtn");
+    const stickerControlsEl = document.getElementById("stickerControls");
+    const stickerScaleRange = document.getElementById("stickerScaleRange");
+    const stickerSizeVal = document.getElementById("stickerSizeVal");
+    const deleteSelectedStickerBtn = document.getElementById("deleteSelectedStickerBtn");
+    const placedStickersListEl = document.getElementById("placedStickersList");
+
+    function getCurrentFrame() {
+      return FRAMES.find((f) => f.id === currentFrameId) || FRAMES[0];
+    }
+
+    function getFramePhotos(frame) {
+      if (!slotImages[frame.id] || slotImages[frame.id].length !== frame.slots.length) {
+        slotImages[frame.id] = Array(frame.slots.length).fill(null);
+      }
+      return slotImages[frame.id];
+    }
+
+    function getFrameStickers(frameId = currentFrameId) {
+      if (!stickersByFrame[frameId]) {
+        stickersByFrame[frameId] = [];
+      }
+      return stickersByFrame[frameId];
+    }
+
+    function getSelectedSticker() {
+      return getFrameStickers().find((s) => s.id === selectedStickerId) || null;
+    }
+
+    function syncStickerControls() {
+      const sel = getSelectedSticker();
+      if (!sel) {
+        stickerControlsEl.style.display = "none";
+        return;
+      }
+      stickerControlsEl.style.display = "flex";
+      const pct = Math.round((sel.scale || 1) * 100);
+      stickerScaleRange.value = pct;
+      stickerSizeVal.textContent = `${pct}%`;
+    }
+
+    function renderPlacedStickersList() {
+      const list = getFrameStickers();
+      placedStickersListEl.innerHTML = "";
+      list.forEach((st, i) => {
+        const row = document.createElement("div");
+        row.className = "placed-sticker-row" + (st.id === selectedStickerId ? " selected" : "");
+
+        const label = document.createElement("span");
+        label.style.cursor = "pointer";
+        label.style.flex = "1";
+        label.textContent = st.kind === "badge" ? `🏷️ Nhãn "${st.text}" (#${i + 1})` : `${st.text} Sticker (#${i + 1})`;
+        label.addEventListener("click", () => {
+          selectedStickerId = st.id;
+          syncStickerControls();
+          renderPlacedStickersList();
+          draw();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-ghost btn-sm";
+        delBtn.textContent = "Xóa";
+        delBtn.addEventListener("click", () => {
+          stickersByFrame[currentFrameId] = list.filter((x) => x.id !== st.id);
+          if (selectedStickerId === st.id) selectedStickerId = null;
+          syncStickerControls();
+          renderPlacedStickersList();
+          draw();
+        });
+
+        row.append(label, delBtn);
+        placedStickersListEl.appendChild(row);
+      });
+    }
+
+    function addSticker({ kind, text }) {
+      const frame = getCurrentFrame();
+      const list = getFrameStickers(frame.id);
+      const offset = (list.length % 6) * 28;
+      const newSticker = {
+        id: "stk_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        kind,
+        text,
+        x: Math.min(frame.width - 140, 140 + offset),
+        y: Math.min(frame.height - 140, 210 + offset),
+        scale: 1
+      };
+      list.push(newSticker);
+      selectedStickerId = newSticker.id;
+      syncStickerControls();
+      renderPlacedStickersList();
+      draw();
+    }
+
+    function renderStickerPalette() {
+      stickerPaletteEl.innerHTML = "";
+      PRESET_STICKERS.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sticker-chip";
+        btn.textContent = `${item.icon} ${item.label}`;
+        btn.title = `Thêm sticker ${item.label}`;
+        btn.addEventListener("click", () => addSticker({ kind: "icon", text: item.icon }));
+        stickerPaletteEl.appendChild(btn);
+      });
+    }
+
+    function renderFrameButtons() {
+      frameListEl.innerHTML = "";
+      FRAMES.forEach((f) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "frame-btn" + (f.id === currentFrameId ? " active" : "");
+        btn.innerHTML = `<strong>${f.name}</strong><span>${f.desc} (${f.slots.length} ô)</span>`;
+        btn.addEventListener("click", () => {
+          currentFrameId = f.id;
+          activeSlotIndex = 0;
+          selectedStickerId = null;
+          renderFrameButtons();
+          renderSlotsList();
+          syncStickerControls();
+          renderPlacedStickersList();
+          updateHint();
+          draw();
+        });
+        frameListEl.appendChild(btn);
+      });
+    }
+
+    function renderSlotsList() {
+      const frame = getCurrentFrame();
+      const photos = getFramePhotos(frame);
+      slotsListEl.innerHTML = "";
+
+      frame.slots.forEach((_, idx) => {
+        const img = photos[idx];
+        const row = document.createElement("div");
+        row.className = "slot-item" + (idx === activeSlotIndex ? " selected" : "");
+
+        const left = document.createElement("div");
+        left.style.display = "flex";
+        left.style.alignItems = "center";
+        left.style.gap = "10px";
+        left.style.cursor = "pointer";
+        left.style.flex = "1";
+
+        const thumb = document.createElement("img");
+        thumb.className = "slot-thumb";
+        thumb.src = img ? img.src : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Crect width='34' height='34' fill='%23334155'/%3E%3C/svg%3E";
+        thumb.alt = `Ô ${idx + 1}`;
+
+        const label = document.createElement("span");
+        label.textContent = img ? `Ô #${idx + 1}: Đã có ảnh` : `Ô #${idx + 1}: Trống`;
+
+        left.append(thumb, label);
+        left.addEventListener("click", () => {
+          activeSlotIndex = idx;
+          renderSlotsList();
+          updateHint();
+          draw();
+        });
+
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "btn btn-ghost btn-sm";
+        clearBtn.textContent = "Xóa";
+        clearBtn.disabled = !img;
+        clearBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          photos[idx] = null;
+          renderSlotsList();
+          draw();
+        });
+
+        row.append(left, clearBtn);
+        slotsListEl.appendChild(row);
+      });
+    }
+
+    function updateHint() {
+      activeSlotHint.textContent = `Đang chọn Ô #${activeSlotIndex + 1} — kéo thả sticker trực tiếp trên khung để đổi vị trí.`;
+    }
+
+    function drawImageCover(targetCtx, img, x, y, w, h) {
+      const imgRatio = img.width / img.height;
+      const boxRatio = w / h;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+
+      if (imgRatio > boxRatio) {
+        sw = img.height * boxRatio;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / boxRatio;
+        sy = (img.height - sh) / 2;
+      }
+
+      targetCtx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function roundRectPath(targetCtx, x, y, w, h, r) {
+      targetCtx.beginPath();
+      targetCtx.roundRect(x, y, w, h, r);
+    }
+
+    function getStickerBox(targetCtx, st) {
+      const scale = st.scale || 1;
+      if (st.kind === "badge") {
+        const fontSize = Math.round(22 * scale);
+        targetCtx.save();
+        targetCtx.font = `700 ${fontSize}px system-ui, -apple-system, sans-serif`;
+        const textW = targetCtx.measureText(st.text).width;
+        targetCtx.restore();
+        const padX = Math.round(18 * scale);
+        const h = Math.round(42 * scale);
+        const w = Math.max(Math.round(70 * scale), textW + padX * 2);
+        return { x: st.x - w / 2, y: st.y - h / 2, w, h };
+      } else {
+        const size = Math.round(54 * scale);
+        return { x: st.x - size / 2, y: st.y - size / 2, w: size, h: size };
+      }
+    }
+
+    function drawStickers(targetCtx, theme, showSelectionOutline) {
+      const list = getFrameStickers();
+      list.forEach((st) => {
+        const scale = st.scale || 1;
+        const box = getStickerBox(targetCtx, st);
+        const isSel = showSelectionOutline && st.id === selectedStickerId;
+
+        targetCtx.save();
+        if (st.kind === "badge") {
+          targetCtx.fillStyle = theme.accent;
+          roundRectPath(targetCtx, box.x, box.y, box.w, box.h, Math.round(14 * scale));
+          targetCtx.fill();
+
+          targetCtx.strokeStyle = "#ffffff";
+          targetCtx.lineWidth = 2;
+          targetCtx.stroke();
+
+          targetCtx.fillStyle = "#ffffff";
+          targetCtx.font = `700 ${Math.round(21 * scale)}px system-ui, -apple-system, sans-serif`;
+          targetCtx.textAlign = "center";
+          targetCtx.textBaseline = "middle";
+          targetCtx.fillText(st.text, st.x, st.y + 1);
+        } else {
+          targetCtx.font = `${Math.round(48 * scale)}px system-ui, -apple-system, sans-serif`;
+          targetCtx.textAlign = "center";
+          targetCtx.textBaseline = "middle";
+          targetCtx.fillText(st.text, st.x, st.y + 2);
+        }
+
+        if (isSel) {
+          targetCtx.strokeStyle = "#38bdf8";
+          targetCtx.lineWidth = 2.5;
+          targetCtx.setLineDash([6, 4]);
+          roundRectPath(targetCtx, box.x - 5, box.y - 5, box.w + 10, box.h + 10, 12);
+          targetCtx.stroke();
+        }
+        targetCtx.restore();
+      });
+    }
+
+    function renderToCanvas(targetCtx, frame, photos, theme, showGuides) {
+      targetCtx.canvas.width = frame.width;
+      targetCtx.canvas.height = frame.height;
+
+      targetCtx.fillStyle = theme.bg;
+      targetCtx.fillRect(0, 0, frame.width, frame.height);
+
+      const pad = 32;
+      targetCtx.fillStyle = theme.card;
+      roundRectPath(targetCtx, pad, pad, frame.width - pad * 2, frame.height - pad * 2, 28);
+      targetCtx.fill();
+
+      targetCtx.strokeStyle = theme.border;
+      targetCtx.lineWidth = 3;
+      targetCtx.stroke();
+
+      targetCtx.fillStyle = theme.ink;
+      targetCtx.font = "700 34px system-ui, -apple-system, sans-serif";
+      targetCtx.textAlign = "center";
+      targetCtx.fillText(titleInput.value.trim() || "Kỷ niệm chuyến đi", frame.width / 2, 92);
+
+      targetCtx.fillStyle = theme.accent;
+      targetCtx.fillRect(frame.width / 2 - 44, 112, 88, 4);
+
+      frame.slots.forEach((slot, idx) => {
+        targetCtx.save();
+        roundRectPath(targetCtx, slot.x, slot.y, slot.w, slot.h, 18);
+        targetCtx.clip();
+
+        targetCtx.fillStyle = theme.slotBg;
+        targetCtx.fillRect(slot.x, slot.y, slot.w, slot.h);
+
+        if (photos[idx]) {
+          drawImageCover(targetCtx, photos[idx], slot.x, slot.y, slot.w, slot.h);
+        } else if (showGuides) {
+          targetCtx.fillStyle = theme.sub;
+          targetCtx.font = "600 22px system-ui, -apple-system, sans-serif";
+          targetCtx.textAlign = "center";
+          targetCtx.textBaseline = "middle";
+          targetCtx.fillText(`Ô #${idx + 1} — Chưa có ảnh`, slot.x + slot.w / 2, slot.y + slot.h / 2);
+        }
+        targetCtx.restore();
+
+        const isSelected = showGuides && idx === activeSlotIndex;
+        targetCtx.strokeStyle = isSelected ? theme.accent : theme.border;
+        targetCtx.lineWidth = isSelected ? 5 : 2.5;
+        roundRectPath(targetCtx, slot.x, slot.y, slot.w, slot.h, 18);
+        targetCtx.stroke();
+
+        if (showGuides) {
+          targetCtx.fillStyle = isSelected ? theme.accent : "rgba(15, 23, 42, 0.65)";
+          roundRectPath(targetCtx, slot.x + 12, slot.y + 12, 36, 28, 8);
+          targetCtx.fill();
+
+          targetCtx.fillStyle = "#ffffff";
+          targetCtx.font = "700 14px system-ui, -apple-system, sans-serif";
+          targetCtx.textAlign = "center";
+          targetCtx.textBaseline = "middle";
+          targetCtx.fillText(`#${idx + 1}`, slot.x + 30, slot.y + 26);
+        }
+      });
+
+      targetCtx.fillStyle = theme.sub;
+      targetCtx.font = "500 22px system-ui, -apple-system, sans-serif";
+      targetCtx.textAlign = "center";
+      targetCtx.textBaseline = "alphabetic";
+      targetCtx.fillText(captionInput.value.trim() || "", frame.width / 2, frame.height - 56);
+
+      drawStickers(targetCtx, theme, showGuides);
+    }
+
+    function draw() {
+      const frame = getCurrentFrame();
+      const photos = getFramePhotos(frame);
+      const theme = THEMES[themeSelect.value] || THEMES.cream;
+      renderToCanvas(ctx, frame, photos, theme, true);
+    }
+
+    function loadImageFile(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    photoInput.addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      const frame = getCurrentFrame();
+      const photos = getFramePhotos(frame);
+      const imgs = await Promise.all(files.map(loadImageFile));
+
+      if (imgs.length === 1) {
+        photos[activeSlotIndex] = imgs[0];
+        activeSlotIndex = (activeSlotIndex + 1) % frame.slots.length;
+      } else {
+        imgs.forEach((img, i) => {
+          const targetIdx = (activeSlotIndex + i) % frame.slots.length;
+          photos[targetIdx] = img;
+        });
+      }
+
+      photoInput.value = "";
+      renderSlotsList();
+      updateHint();
+      draw();
+    });
+
+    function getCanvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) * canvas.width) / rect.width,
+        y: ((e.clientY - rect.top) * canvas.height) / rect.height
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      const { x, y } = getCanvasCoords(e);
+      const list = getFrameStickers();
+
+      // Kiểm tra trúng sticker trước (từ trên xuống dưới)
+      for (let i = list.length - 1; i >= 0; i--) {
+        const st = list[i];
+        const box = getStickerBox(ctx, st);
+        if (x >= box.x - 6 && x <= box.x + box.w + 6 && y >= box.y - 6 && y <= box.y + box.h + 6) {
+          selectedStickerId = st.id;
+          draggingSticker = { id: st.id, offsetX: x - st.x, offsetY: y - st.y };
+          canvas.classList.add("dragging");
+          syncStickerControls();
+          renderPlacedStickersList();
+          draw();
+          return;
+        }
+      }
+
+      // Nếu không trúng sticker thì kiểm tra trúng ô ảnh
+      const frame = getCurrentFrame();
+      const hitIdx = frame.slots.findIndex(
+        (s) => x >= s.x && x <= s.x + s.w && y >= s.y && y <= s.y + s.h
+      );
+
+      if (hitIdx !== -1) {
+        activeSlotIndex = hitIdx;
+        renderSlotsList();
+        updateHint();
+        draw();
+      }
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!draggingSticker) return;
+      const { x, y } = getCanvasCoords(e);
+      const st = getFrameStickers().find((item) => item.id === draggingSticker.id);
+      if (!st) return;
+      const frame = getCurrentFrame();
+      st.x = Math.max(40, Math.min(frame.width - 40, x - draggingSticker.offsetX));
+      st.y = Math.max(40, Math.min(frame.height - 40, y - draggingSticker.offsetY));
+      draw();
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (draggingSticker) {
+        draggingSticker = null;
+        canvas.classList.remove("dragging");
+      }
+    });
+
+    addBadgeBtn.addEventListener("click", () => {
+      const txt = badgeTextInput.value.trim();
+      if (!txt) return;
+      addSticker({ kind: "badge", text: txt });
+      badgeTextInput.value = "";
+    });
+
+    badgeTextInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addBadgeBtn.click();
+      }
+    });
+
+    stickerScaleRange.addEventListener("input", () => {
+      const sel = getSelectedSticker();
+      if (!sel) return;
+      const pct = Number(stickerScaleRange.value) || 100;
+      sel.scale = pct / 100;
+      stickerSizeVal.textContent = `${pct}%`;
+      draw();
+    });
+
+    deleteSelectedStickerBtn.addEventListener("click", () => {
+      const sel = getSelectedSticker();
+      if (!sel) return;
+      stickersByFrame[currentFrameId] = getFrameStickers().filter((item) => item.id !== sel.id);
+      selectedStickerId = null;
+      syncStickerControls();
+      renderPlacedStickersList();
+      draw();
+    });
+
+    document.getElementById("clearStickersBtn").addEventListener("click", () => {
+      stickersByFrame[currentFrameId] = [];
+      selectedStickerId = null;
+      syncStickerControls();
+      renderPlacedStickersList();
+      draw();
+    });
+
+    document.getElementById("clearAllBtn").addEventListener("click", () => {
+      const frame = getCurrentFrame();
+      slotImages[frame.id] = Array(frame.slots.length).fill(null);
+      activeSlotIndex = 0;
+      renderSlotsList();
+      updateHint();
+      draw();
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const frame = getCurrentFrame();
+      const photos = getFramePhotos(frame);
+      const theme = THEMES[themeSelect.value] || THEMES.cream;
+      const exportCanvas = document.createElement("canvas");
+      const exportCtx = exportCanvas.getContext("2d");
+      renderToCanvas(exportCtx, frame, photos, theme, false);
+
+      const link = document.createElement("a");
+      link.download = `khung-anh-ky-niem-${currentFrameId}.png`;
+      link.href = exportCanvas.toDataURL("image/png");
+      link.click();
+    });
+
+    document.getElementById("printBtn").addEventListener("click", async () => {
+      const frame = getCurrentFrame();
+      const output = document.createElement("canvas");
+      renderToCanvas(output.getContext("2d"), frame, getFramePhotos(frame), THEMES[themeSelect.value] || THEMES.cream, false);
+      const image = document.getElementById("printImage");
+      image.src = output.toDataURL("image/png");
+      await image.decode();
+      window.print();
+    });
+
+    [titleInput, captionInput, themeSelect].forEach((el) => {
+      el.addEventListener("input", draw);
+      el.addEventListener("change", draw);
+    });
+
+    renderFrameButtons();
+    renderSlotsList();
+    renderStickerPalette();
+    syncStickerControls();
+    renderPlacedStickersList();
+    updateHint();
+    draw();
+  </script>
+</body>
+</html>
