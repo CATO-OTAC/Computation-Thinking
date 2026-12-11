@@ -487,7 +487,7 @@ def build_default_services(poi_id: str, poi_type: str, avg_price: float, price_n
     }]
 
 
-def _infer_area_from_address(address: str, city: str) -> str:
+def infer_area_from_address(address: str, city: str) -> str:
     addr = address.lower()
     if "Đà Lạt" in city:
         if any(k in addr for k in ("tuyền lâm", "phường 3", "phường 4", "đèo prenn", "đống đa", "triệu việt vương")):
@@ -527,7 +527,7 @@ def load_places_for_city(city_name: str) -> List[Dict[str, Any]]:
 
         poi_type = str(raw.get("type") or "Attraction").strip()
         cost = float(raw.get("avg_price") or 0)
-        area = raw.get("area") or _infer_area_from_address(
+        area = raw.get("area") or infer_area_from_address(
             raw.get("new_address") or raw.get("old_address") or "", canonical_city
         )
         price_note = raw.get("price_note") or ""
