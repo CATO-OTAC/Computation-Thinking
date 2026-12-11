@@ -1,0 +1,62 @@
+.weather-notifications { position: relative; margin-inline-start: auto; }
+.weather-bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  color: var(--brand-700);
+  background: #fff;
+  cursor: pointer;
+}
+.weather-bell:hover, .weather-bell[aria-expanded="true"] { background: var(--brand-50); }
+.weather-bell-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  padding: 0 3px;
+  border: 1px solid #fff;
+  border-radius: 10px;
+  background: #b91c1c;
+  color: #fff;
+  font: 700 11px/16px system-ui, sans-serif;
+}
+.weather-notification-panel {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(340px, calc(100vw - 24px));
+  max-height: min(60dvh, 480px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+}
+.weather-notification-panel h2 { margin: 0; font-size: 16px; }
+.weather-notification-panel p { margin: 4px 0; color: var(--slate-600); font-size: 13px; }
+.weather-notification-list { display: grid; gap: 8px; margin-top: 10px; font-size: 13px; }
+.weather-notification-card { padding: 10px; border-radius: 9px; background: #fff7ed; color: #78350f; }
+.weather-notification-card a { display: inline-block; margin-top: 5px; color: var(--brand-700); font-weight: 700; }
+.weather-schedule-proposal {
+  margin-block: 8px;
+  padding: 8px 10px;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  background: #fff;
+}
+.weather-schedule-proposal button { margin-top: 4px; }
+.weather-schedule-proposal p:empty { display: none; }
+@media (max-width: 860px) {
+  .nav-container:has(.weather-notifications) { position: relative; gap: 8px; }
+  .weather-notifications { position: static; }
+  .weather-notification-panel { top: calc(100% + 10px); }
+}
+@media print { .weather-notifications { display: none; } }

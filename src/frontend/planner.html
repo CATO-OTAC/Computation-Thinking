@@ -43,9 +43,22 @@
       }
     }
 
-    .control-sidebar {
-      position: sticky;
-      top: 80px;
+    .control-sidebar { scroll-margin-top: 80px; }
+
+    @media (min-width: 1025px) {
+      .control-sidebar {
+        position: sticky;
+        top: 80px;
+        max-height: calc(100dvh - 96px);
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        scrollbar-width: thin;
+      }
+
+      .control-sidebar:focus-visible {
+        outline: 2px solid var(--brand-600);
+        outline-offset: 2px;
+      }
     }
 
     @media (max-width: 1024px) {
@@ -56,6 +69,135 @@
 
     #resultsWorkspace {
       scroll-margin-top: 80px;
+    }
+
+    .itinerary-stop {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px 16px;
+      padding: 14px;
+    }
+    .stop-time {
+      align-self: start;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--brand-50);
+      color: var(--brand-700);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .stop-category { color: var(--slate-600); font-size: 12px; }
+    .stop-name { margin: 2px 0 0; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+    .stop-side { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px 14px; }
+    .stop-cost { display: grid; gap: 2px; text-align: right; white-space: nowrap; }
+    .stop-cost span { font-size: 11px; color: var(--slate-600); }
+    .stop-cost strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+    .stop-detail-button { min-height: 36px; white-space: nowrap; }
+    .stop-detail-dialog.review-dialog { width: min(520px, calc(100% - 28px)); overflow: hidden; }
+    .stop-detail-dialog[open] { display: flex; flex-direction: column; }
+    .stop-cover { position: relative; flex: 0 0 auto; margin: 0; background: var(--brand-50); }
+    .stop-cover[hidden] { display: none; }
+    .stop-cover img { display: block; width: 100%; height: clamp(95px, 23dvh, 170px); object-fit: cover; }
+    .stop-cover figcaption {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, .78);
+      color: #fff;
+      font-size: 11px;
+    }
+    .stop-icon { display: inline-block; margin-right: 5px; line-height: 1; }
+    .stop-highlights { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .stop-highlights li { padding: 5px 8px; border-radius: 8px; background: var(--brand-50); color: var(--brand-700); font-size: 12px; }
+    .stop-highlight-tag { margin-top: 0; }
+    .stop-tip-after-tags { margin-top: 10px; }
+    .stop-tip p { padding-left: 10px; border-left: 2px solid var(--brand-400); }
+    .stop-detail-dialog .review-dialog-header {
+      padding: 18px 60px 16px 20px;
+      text-align: left;
+      background: linear-gradient(125deg, var(--brand-50), #fff);
+    }
+    .stop-detail-dialog .review-dialog-header h2 { margin-top: 8px; overflow-wrap: anywhere; }
+    .stop-detail-dialog .review-dialog-header p { margin: 4px 0 0; }
+    .review-dialog-body.stop-detail-body { justify-items: stretch; gap: 12px; padding: 16px 20px; min-height: 0; }
+    .stop-detail-body h3 { margin: 0 0 4px; font-size: 13px; }
+    .stop-detail-body p { margin: 0; color: var(--slate-600); font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+    .stop-summary-price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--slate-50);
+      color: var(--slate-700);
+      font-size: 13px;
+    }
+    .stop-summary-price strong { color: var(--brand-700); font-size: 17px; white-space: nowrap; }
+    .stop-more { min-width: 0; border: 1px solid var(--border-light); border-radius: 10px; }
+    .stop-more summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      color: var(--brand-700);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      border-radius: inherit;
+    }
+    .stop-more summary::-webkit-details-marker { display: none; }
+    .stop-more summary::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+      margin: 0 3px 3px 0;
+    }
+    .stop-more[open] summary::after { transform: rotate(225deg); margin-bottom: 0; }
+    .stop-more-content { padding: 0 12px 12px; }
+    .stop-more-content .poi-services-list { padding: 8px 0 0; }
+    .stop-more-content .poi-service-row { flex-wrap: wrap; }
+    .stop-detail-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--border-light); }
+    .stop-detail-actions:empty { display: none; }
+    @media (max-width: 820px) {
+      .itinerary-stop { grid-template-columns: auto minmax(0, 1fr); }
+      .stop-side { grid-column: 1 / -1; justify-content: space-between; }
+      .stop-cost { text-align: left; }
+    }
+    @media (max-width: 420px) {
+      .itinerary-stop { grid-template-columns: minmax(0, 1fr); }
+      .stop-time { justify-self: start; }
+    }
+    @media print { .stop-detail-button, .stop-detail-dialog { display: none; } }
+
+    .poi-hash-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .poi-hash-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     /* Map Box Styles */
@@ -281,54 +423,6 @@
       }
     }
 
-    .transparency-details {
-      background: var(--slate-50);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-xl);
-      padding: 16px 20px;
-      margin-bottom: 24px;
-      font-size: 13.5px;
-    }
-
-    .transparency-summary {
-      font-weight: 700;
-      color: var(--slate-800);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      user-select: none;
-    }
-
-    .transparency-content {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-light);
-      color: var(--slate-600);
-      line-height: 1.6;
-    }
-
-    .trans-metrics-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    @media (max-width: 600px) {
-      .trans-metrics-3 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .trans-metric-box {
-      background: #fff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      text-align: center;
-    }
-
     .packing-card {
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
@@ -367,25 +461,45 @@
     }
 
     .empty-state-wrap {
-      text-align: center;
-      padding: 64px 24px;
+      padding: clamp(24px, 4vw, 48px);
       background: var(--surface);
       border: 1px solid var(--border-light);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-sm);
+      border-radius: 16px;
     }
+    .empty-state-wrap h2 { margin: 0 0 8px; color: var(--slate-900); font-size: 20px; }
+    .empty-state-wrap p { max-width: 50ch; margin: 0 0 16px; color: var(--slate-600); font-size: 14px; }
 
-    .empty-state-icon {
-      font-size: 48px;
-      margin-bottom: 16px;
-    }
-
-    /* Create-trip wizard */
     .planner-layout {
-      grid-template-columns: minmax(320px, 440px) minmax(0, 1fr);
+      grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
       max-width: 1480px;
       margin-inline: auto;
     }
+    @media (max-width: 1024px) {
+      .planner-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .planner-layout.planner-sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
+    #planner-controls[hidden], .planner-panel-toolbar[hidden] { display: none; }
+    .planner-panel-toolbar {
+      position: sticky;
+      top: 72px;
+      z-index: 500;
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin-bottom: -12px;
+      scroll-margin-top: 80px;
+    }
+    .planner-panel-toolbar .planner-panel-toggle { background: #fff; }
+    .planner-panel-toolbar .planner-panel-toggle:hover { background: var(--brand-50); }
+    @media (min-width: 1025px) {
+      .planner-panel-toolbar:not([hidden]) + .control-sidebar {
+        top: 120px;
+        max-height: calc(100dvh - 136px);
+      }
+    }
+    .planner-panel-toolbar:not([hidden]) + .control-sidebar { scroll-margin-top: 120px; }
+    .planner-panel-toggle { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; }
+    @media print { .planner-panel-toolbar { display: none; } }
 
     .trip-wizard-card {
       overflow: hidden;
@@ -396,18 +510,6 @@
       padding: 24px 24px 18px;
       border-bottom: 1px solid var(--border-light);
       background: linear-gradient(135deg, #f8fbff, #ffffff);
-    }
-
-    .trip-wizard-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
-      color: var(--brand-700);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .06em;
-      text-transform: uppercase;
     }
 
     .trip-wizard-title { margin: 0; color: var(--slate-900); font-size: 22px; line-height: 1.2; }
@@ -455,79 +557,106 @@
     .wizard-actions .btn { flex: 1; justify-content: center; }
     .wizard-actions .btn-secondary { background: #fff; }
 
-    .travel-party-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .travel-party-option {
-      min-height: 74px;
+    .wizard-step .form-group-ui {
+      min-width: 0;
+      margin: 0 0 12px;
       padding: 12px;
       border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .wizard-step .form-label-ui { flex-wrap: wrap; gap: 4px 8px; margin-bottom: 7px; font-weight: 700; }
+    .wizard-step :is(.input-ui, .select-ui) { min-width: 0; width: 100%; min-height: 44px; background-color: #fff; }
+    .wizard-field-note { color: var(--slate-600); font-size: 12px; font-weight: 500; }
+    .wizard-date-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .wizard-date-grid label { display: block; margin-bottom: 5px; color: var(--slate-600); font-size: 12px; }
+    .wizard-budget-range { margin-top: 10px; }
+    .wizard-budget-limits { display: flex; justify-content: space-between; color: var(--slate-600); font-size: 12px; }
+    .wizard-step .vibe-selection-grid { gap: 6px; }
+    .wizard-step .vibe-option-card { min-height: 38px; padding: 7px 9px; border-width: 1px; border-radius: 7px; gap: 7px; }
+    .wizard-step .vibe-label-text { font-size: 12px; }
+    .wizard-step .vibe-check-box { width: 15px; height: 15px; flex-basis: 15px; }
+    .wizard-step .toggle-switch-card.rainy {
+      margin-bottom: 12px;
+      padding: 11px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
       background: #fff;
-      color: var(--slate-700);
-      cursor: pointer;
-      font: inherit;
-      text-align: left;
-      transition: border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
     }
-
-    .travel-party-option:hover { transform: translateY(-1px); border-color: #93c5fd; }
-    .travel-party-option.active { border-color: var(--brand-500); background: var(--brand-50); box-shadow: 0 0 0 3px rgba(2,132,199,.10); }
-    .travel-party-option strong, .travel-party-option small { display: block; }
-    .travel-party-option strong { margin-top: 4px; font-size: 13px; }
-    .travel-party-option small { margin-top: 2px; color: var(--slate-500); font-size: 11px; }
-
-    .trip-summary-card {
-      display: grid;
-      gap: 10px;
-      margin-top: 2px;
-      padding: 14px;
-      border: 1px solid #bfdbfe;
-      border-radius: var(--radius-lg);
-      background: #f8fbff;
+    .wizard-step .toggle-switch-card.rainy:has(input:checked) {
+      border-color: var(--brand-400);
+      background: var(--brand-50);
     }
-    .trip-summary-item { display: flex; justify-content: space-between; gap: 10px; color: var(--slate-600); font-size: 12px; }
-    .trip-summary-item strong { max-width: 58%; color: var(--slate-800); text-align: right; }
+    .trip-summary-card { padding: 12px; border: 1px solid var(--border-light); border-radius: 10px; background: #f8fafc; }
+    .trip-summary-card h3 { margin: 0 0 5px; color: var(--slate-900); font-size: 14px; }
+    .trip-summary-card dl { margin: 0; }
+    .trip-summary-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px; padding-block: 6px; color: var(--slate-600); font-size: 12px; }
+    .trip-summary-item + .trip-summary-item { border-top: 1px solid var(--border-light); }
+    .trip-summary-item dd { margin: 0; color: var(--slate-900); font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+    @media (max-width: 390px) {
+      .wizard-date-grid { grid-template-columns: minmax(0, 1fr); }
+    }
 
     .results-intro {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 22px 24px;
+      padding: clamp(16px, 3vw, 24px);
       margin-bottom: 18px;
-      border: 1px solid #bfdbfe;
+      border: 1px solid #dbe5ef;
+      border-top: 3px solid var(--brand-700);
       border-radius: var(--radius-xl);
-      background: linear-gradient(135deg, #eff8ff, #fff);
+      background: #fff;
     }
-    .results-eyebrow { margin: 0 0 5px; color: var(--brand-700); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-    .results-intro h2 { margin: 0; color: var(--slate-900); font-size: 24px; }
-    .results-intro p { margin: 6px 0 0; color: var(--slate-600); font-size: 13px; }
-    .results-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-    .results-icon-btn { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #bfdbfe; border-radius: 12px; background: #fff; color: var(--brand-700); cursor: pointer; font-size: 17px; box-shadow: var(--shadow-xs); }
-    .results-calendar-btn { padding: 0 12px; width: auto; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
-    .results-icon-btn:hover { background: var(--brand-50); border-color: var(--brand-400); }
-    .change-place-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border: 1px solid #bfdbfe; border-radius: var(--radius-md); background: #f8fbff; color: var(--brand-700); cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
-    .change-place-btn:hover { border-color: var(--brand-500); background: var(--brand-50); }
-
-    .poi-gmaps-link {
+    .results-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .results-heading h2 { margin: 0; color: var(--slate-900); font-size: clamp(22px, 3vw, 28px); }
+    .results-eyebrow { margin: 0 0 4px; color: var(--brand-700); font-size: 12px; font-weight: 700; }
+    .results-print {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 1px solid #cbd9e8;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--brand-700);
+      cursor: pointer;
+    }
+    .results-print:hover { background: var(--brand-50); }
+    .results-print:focus-visible { outline: 2px solid var(--brand-700); outline-offset: 2px; }
+    .planner-save-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+    .planner-save-actions .btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      margin-top: 5px;
-      color: var(--brand-600);
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      white-space: nowrap;
     }
-    .poi-gmaps-link:hover {
-      text-decoration: underline;
-      color: var(--brand-700);
+    .planner-save-actions .planner-action-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      flex: none;
+      font-size: 16px;
+      line-height: 1;
     }
+    #plannerTripWeather:empty { display: none; }
+    .results-facts { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 16px 0 0; }
+    .results-facts dt, .results-transport h3 { margin: 0; color: var(--slate-600); font-size: 12px; font-weight: 700; }
+    .results-facts dd { margin: 3px 0 0; color: var(--slate-900); font-size: 14px; font-weight: 600; }
+    .results-transport { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: #f1f6fb; }
+    .results-transport ul { display: grid; gap: 8px; margin: 5px 0 0; padding: 0; list-style: none; }
+    .results-transport li { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 13px; color: var(--slate-600); overflow-wrap: anywhere; }
+    .results-transport strong { color: var(--slate-900); }
+    @media print {
+      .results-print { display: none; }
+    }
+
 
     .day-hotel-gmaps {
       color: #fff;
@@ -700,6 +829,7 @@
       .map-wrapper { height: 260px; }
     }
   </style>
+  <link rel="stylesheet" href="./css/trip-tools.css">
 </head>
 <body>
 
@@ -727,7 +857,6 @@
       <nav class="nav-links-wrap" aria-label="Điều hướng chính">
         <a href="index.html" class="nav-item nav-home-link" data-nav="home">Trang chủ</a>
         <a href="planner.html" class="nav-item" data-nav="planner">Lập lịch trình</a>
-        <a href="survey.html" class="nav-item" data-nav="survey">Đánh giá</a>
         <a href="manager.html" id="nav-manager-link" class="nav-item" data-nav="manager" style="display:none;">Quản lý địa điểm</a>
         <a href="dashboard.html" id="nav-user-badge" class="user-badge-pill" data-nav="dashboard" style="display:none;" title="Tài khoản">
           <span aria-hidden="true">👤</span>
@@ -739,50 +868,58 @@
   </header>
 
   <main class="planner-layout">
+    <div id="planner-panel-toolbar" class="planner-panel-toolbar" hidden>
+      <button type="button" id="planner-panel-toggle" class="btn btn-secondary btn-sm planner-panel-toggle"
+              aria-controls="planner-controls" aria-expanded="true" aria-label="Ẩn khung lập lịch" title="Ẩn khung lập lịch">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
     
     <!-- LEFT PANEL: CONTROLS & FORM -->
-    <aside class="control-sidebar">
+    <aside id="planner-controls" class="control-sidebar" tabindex="0" aria-labelledby="trip-wizard-title">
       <div class="card-ui trip-wizard-card">
         <div class="trip-wizard-header">
-          <div class="trip-wizard-kicker">✦ Tạo chuyến đi</div>
-          <h1 class="trip-wizard-title">Lên kế hoạch theo cách của bạn</h1>
-          <p class="trip-wizard-subtitle">Chọn tiêu chí, Travel Planner sẽ sắp xếp lịch trình và tuyến đường phù hợp.</p>
+          <h1 id="trip-wizard-title" class="trip-wizard-title">Lập lịch trình</h1>
+          <p class="trip-wizard-subtitle">Thiết lập chuyến đi qua ba bước.</p>
         </div>
         <div class="wizard-progress" aria-label="Tiến trình thiết lập chuyến đi">
-          <div class="wizard-progress-step active" data-progress-step="1"><span>1</span><span>Hành trình</span></div>
+          <div class="wizard-progress-step active" data-progress-step="1" aria-current="step"><span>1</span><span>Hành trình</span></div>
           <div class="wizard-progress-step" data-progress-step="2"><span>2</span><span>Nhóm đi</span></div>
           <div class="wizard-progress-step" data-progress-step="3"><span>3</span><span>Cá nhân hóa</span></div>
         </div>
 
         <form id="tripForm" novalidate>
           <section class="wizard-step active" data-step="1" aria-labelledby="step-one-title">
-            <h2 id="step-one-title" class="wizard-step-label">Bạn muốn đi đâu?</h2>
-            <p class="wizard-step-help">Chọn điểm đến (khởi hành từ TP.HCM) và khoảng thời gian để bắt đầu.</p>
+            <h2 id="step-one-title" class="wizard-step-label">Điểm đến và ngày đi</h2>
+            <p class="wizard-step-help">Chọn nơi muốn đến và ngày đi.</p>
             <div class="form-group-ui">
             <label class="form-label-ui" for="destSelect">
               <span>Điểm đến</span>
-              <span style="color:var(--slate-400); font-weight:500;">Xuất phát TP.HCM</span>
+              <span class="wizard-field-note">Từ TP.HCM</span>
             </label>
             <select id="destSelect" class="select-ui" required>
               <option value="" selected disabled>Chọn điểm đến</option>
-              <option value="Đà Lạt">Đà Lạt (Cao nguyên ngàn hoa)</option>
-              <option value="Nha Trang">Nha Trang (Thành phố biển vịnh ngọc)</option>
-              <option value="Đà Lạt + Nha Trang">Chuyến đi kết hợp: Đà Lạt + Nha Trang</option>
+              <option value="Đà Lạt">Đà Lạt</option>
+              <option value="Nha Trang">Nha Trang</option>
+              <option value="Đà Lạt + Nha Trang">Đà Lạt + Nha Trang</option>
             </select>
             <div class="field-error-msg" id="err-dest"></div>
           </div>
             <div class="form-group-ui">
-            <label class="form-label-ui">
+            <div class="form-label-ui">
               <span>Thời gian chuyến đi</span>
               <span id="durationPill" style="display:none; font-weight:700; color:var(--brand-600); background:var(--brand-50); padding:2px 8px; border-radius:var(--radius-sm);"></span>
-            </label>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            </div>
+            <div class="wizard-date-grid">
               <div>
-                <label for="startDate" style="font-size:11.5px; color:var(--slate-500); display:block; margin-bottom:4px;">Ngày khởi hành:</label>
+                <label for="startDate">Ngày khởi hành</label>
                 <input type="date" id="startDate" class="input-ui" value="">
               </div>
               <div>
-                <label for="endDate" style="font-size:11.5px; color:var(--slate-500); display:block; margin-bottom:4px;">Ngày kết thúc:</label>
+                <label for="endDate">Ngày kết thúc</label>
                 <input type="date" id="endDate" class="input-ui" value="">
               </div>
             </div>
@@ -794,35 +931,26 @@
           </section>
 
           <section class="wizard-step" data-step="2" aria-labelledby="step-two-title">
-            <h2 id="step-two-title" class="wizard-step-label">Ai sẽ đồng hành?</h2>
-            <p class="wizard-step-help">Lựa chọn này giúp điều chỉnh gợi ý sở thích, sau đó nhập quy mô đoàn và ngân sách.</p>
-            <div class="travel-party-grid" role="group" aria-label="Kiểu chuyến đi">
-              <button type="button" class="travel-party-option active" data-party-profile="solo" data-audience="SOLO" data-vibes="Chill,Photography" data-size="1"><span>🧳</span><strong>Một mình</strong><small>Nhẹ nhàng, linh hoạt</small></button>
-              <button type="button" class="travel-party-option" data-party-profile="friends" data-audience="FRIENDS" data-vibes="Adventure,Culinary" data-size="3"><span>👫</span><strong>Bạn bè</strong><small>Khám phá, vui chơi</small></button>
-              <button type="button" class="travel-party-option" data-party-profile="family" data-audience="FAMILY" data-vibes="Nature,Cultural" data-size="4"><span>👨‍👩‍👧</span><strong>Gia đình</strong><small>Thư thả, dễ di chuyển</small></button>
-              <button type="button" class="travel-party-option" data-party-profile="couple" data-audience="COUPLE" data-vibes="Romantic,Chill" data-size="2"><span>💛</span><strong>Cặp đôi</strong><small>Riêng tư, lãng mạn</small></button>
-            </div>
+            <h2 id="step-two-title" class="wizard-step-label">Nhóm đi và ngân sách</h2>
             <div class="form-group-ui">
               <label class="form-label-ui" for="partySize">
-                <span>Số lượng người</span>
-                <span style="color:var(--slate-400); font-weight:500;">Thành viên đoàn</span>
+                <span>Số người</span>
               </label>
               <input type="number" id="partySize" class="input-ui" value="" min="1" max="50" placeholder="Ví dụ: 2">
               <div class="field-error-msg" id="err-party"></div>
             </div>
             <div class="form-group-ui">
-            <div class="form-label-ui">
+            <label class="form-label-ui" for="budgetInput">
               <span>Ngân sách tối đa</span>
               <span id="budgetFormattedVal" style="color:var(--slate-400); font-weight:500; font-size:13px;">Chưa nhập</span>
-            </div>
+            </label>
             <input type="number" id="budgetInput" class="input-ui" value="" step="500000" min="1000000" placeholder="Ví dụ: 8.000.000">
             <div class="field-error-msg" id="err-budget"></div>
-            <div style="margin-top:10px;">
+            <div class="wizard-budget-range">
               <input type="range" id="budgetSlider" min="2000000" max="30000000" step="500000" value="8000000" class="budget-range-slider" aria-label="Điều chỉnh ngân sách">
-              <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--slate-400); margin-top:4px;">
-                <span>2 Triệu</span>
-                <span>15 Triệu</span>
-                <span>30 Triệu</span>
+              <div class="wizard-budget-limits" aria-hidden="true">
+                <span>2 triệu ₫</span>
+                <span>30 triệu ₫</span>
               </div>
             </div>
             </div>
@@ -834,13 +962,11 @@
 
           <section class="wizard-step" data-step="3" aria-labelledby="step-three-title">
             <h2 id="step-three-title" class="wizard-step-label">Cá nhân hóa hành trình</h2>
-            <p class="wizard-step-help">Chọn một hoặc nhiều sở thích để ưu tiên các địa điểm phù hợp.</p>
             <div class="form-group-ui">
-            <label class="form-label-ui">
-              <span>Sở thích & phong cách</span>
-              <span style="color:var(--slate-400); font-weight:500;">Tùy chọn</span>
-            </label>
-            <div style="font-size:12px; color:var(--slate-500); margin-top:-2px; margin-bottom:8px;">Chọn nhiều mục nếu muốn (Không bắt buộc)</div>
+            <div class="form-label-ui">
+              <span>Sở thích &amp; phong cách</span>
+              <span class="wizard-field-note">Tùy chọn</span>
+            </div>
             <div class="vibe-selection-grid" id="vibesContainer" role="group" aria-label="Chọn sở thích và phong cách">
               <!-- Render by JavaScript -->
             </div>
@@ -848,18 +974,21 @@
             <div class="toggle-switch-card rainy">
             <div>
               <div class="toggle-info-title">Mô phỏng trời mưa</div>
-              <div class="toggle-info-desc">Tự động ưu tiên không gian trong nhà khi có mưa</div>
+              <div class="toggle-info-desc">Ưu tiên địa điểm trong nhà</div>
             </div>
             <label class="switch-ios" aria-label="Kích hoạt mô phỏng trời mưa">
               <input type="checkbox" id="rainToggle">
               <span class="slider-ios"></span>
             </label>
             </div>
-            <div class="trip-summary-card" aria-live="polite">
-              <div class="trip-summary-item"><span>Điểm đến</span><strong id="summary-destination">Chưa chọn</strong></div>
-              <div class="trip-summary-item"><span>Thời gian</span><strong id="summary-duration">Chưa chọn</strong></div>
-              <div class="trip-summary-item"><span>Ngân sách</span><strong id="summary-budget">Chưa nhập</strong></div>
-            </div>
+            <section class="trip-summary-card" aria-labelledby="trip-summary-title">
+              <h3 id="trip-summary-title">Tóm tắt chuyến đi</h3>
+              <dl aria-live="polite">
+                <div class="trip-summary-item"><dt>Điểm đến</dt><dd id="summary-destination">Chưa chọn</dd></div>
+                <div class="trip-summary-item"><dt>Thời gian</dt><dd id="summary-duration">Chưa chọn</dd></div>
+                <div class="trip-summary-item"><dt>Ngân sách</dt><dd id="summary-budget">Chưa nhập</dd></div>
+              </dl>
+            </section>
             <div class="wizard-actions">
               <button type="button" class="btn btn-secondary btn-lg" data-prev-step="2">← Quay lại</button>
               <button type="submit" class="btn btn-primary btn-lg" id="btnSubmitTrip"><span>Lập lịch trình</span></button>
@@ -872,11 +1001,8 @@
     <!-- RIGHT PANEL: WORKSPACE & OUTPUT -->
     <section id="resultsWorkspace">
       <div id="emptyState" class="empty-state-wrap">
-        <div class="empty-state-icon">🧭</div>
-        <h2 style="font-size:20px; font-weight:800; color:var(--slate-800); margin-bottom:8px;">Chưa có lịch trình được tạo</h2>
-        <p style="color:var(--slate-500); max-width:520px; margin:0 auto 24px; font-size:14px; line-height:1.6;">
-          Hãy chọn điểm đến, số ngày, ngân sách và sở thích ở cột bên trái, sau đó nhấn <b>"Lập lịch trình"</b> để hệ thống tự động tối ưu chuyến đi của bạn.
-        </p>
+        <h2>Lịch trình của bạn</h2>
+        <p>Kết quả sẽ xuất hiện tại đây sau khi bạn hoàn tất các bước và bấm <strong>Lập lịch trình</strong>.</p>
         <button type="button" class="btn btn-secondary btn-lg" onclick="triggerDefaultDemo()">
           Thử lịch trình mẫu
         </button>
@@ -898,6 +1024,25 @@
     <div class="review-dialog-body" id="review-dialog-body"></div>
   </dialog>
 
+  <dialog id="stop-detail-dialog" class="review-dialog stop-detail-dialog" aria-labelledby="stop-detail-title">
+    <div class="review-dialog-header">
+      <div>
+        <span id="stop-detail-time" class="stop-time"></span>
+        <h2 id="stop-detail-title"></h2>
+        <p id="stop-detail-subtitle"></p>
+      </div>
+      <form method="dialog">
+        <button class="review-dialog-close" aria-label="Đóng chi tiết" autofocus>×</button>
+      </form>
+    </div>
+    <figure id="stop-detail-cover" class="stop-cover" hidden>
+      <img id="stop-detail-image" alt="">
+      <figcaption>Ảnh minh họa</figcaption>
+    </figure>
+    <div id="stop-detail-body" class="review-dialog-body stop-detail-body"></div>
+    <div id="stop-detail-actions" class="stop-detail-actions"></div>
+  </dialog>
+
   <footer class="app-footer">
     <div class="footer-content">
       <div>
@@ -905,7 +1050,6 @@
       </div>
       <div style="display:flex; gap:16px;">
         <a href="planner.html">Lập lịch trình</a>
-        <a href="survey.html">Đánh giá</a>
         <a href="dashboard.html">Tài khoản</a>
         <a href="terms.html">Điều khoản</a>
       </div>
@@ -915,12 +1059,15 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   
   <script type="module">
-    import { initGlobalNav } from "./js/nav.js?v=12";
+    import { initGlobalNav } from "./js/nav.js?v=14";
     import { SessionStorage } from "./js/api.js?v=12";
-    import { buildTripCalendar } from "./js/calendar-export.mjs";
     initGlobalNav("planner");
 
+    import { mountTripTools, tripPath, tripRequest } from "./js/trip-tools.js";
+
     const user = SessionStorage.getUser();
+    let savedResult = null;
+    let rainReplacement = null;
     if (user && user.role === "manager") {
       const banner = document.createElement("div");
       banner.style.cssText = "grid-column: 1 / -1; background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 12px 18px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13.5px; color: #6b21a8;";
@@ -1084,7 +1231,7 @@
       { id: "Luxury", label: "Nghỉ dưỡng" }
     ];
     let selectedVibes = [];
-    let selectedAudience = "SOLO";
+    let selectedAudience;
 
     function renderVibesGrid() {
       const container = document.getElementById("vibesContainer");
@@ -1139,9 +1286,16 @@
         const progressStep = Number(progress.dataset.progressStep);
         progress.classList.toggle("active", progressStep === step);
         progress.classList.toggle("complete", progressStep < step);
+        if (progressStep === step) progress.setAttribute("aria-current", "step");
+        else progress.removeAttribute("aria-current");
       });
       if (step === 3) updateTripSummary();
-      document.querySelector(".trip-wizard-card").scrollIntoView({ behavior: "smooth", block: "start" });
+      const sidebar = document.querySelector(".control-sidebar");
+      if (window.matchMedia("(min-width: 1025px)").matches) {
+        sidebar.scrollTop = 0;
+      } else {
+        sidebar.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     function validateWizardStep(step) {
@@ -1206,18 +1360,6 @@
       button.addEventListener("click", () => goToWizardStep(Number(button.dataset.prevStep)));
     });
 
-    document.querySelectorAll("[data-party-profile]").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelectorAll("[data-party-profile]").forEach(option => option.classList.remove("active"));
-        button.classList.add("active");
-        selectedAudience = button.dataset.audience || "SOLO";
-        partySizeInput.value = button.dataset.size;
-        selectedVibes = button.dataset.vibes.split(",");
-        renderVibesGrid();
-        clearFieldError("party");
-        updateTripSummary();
-      });
-    });
     updateTripSummary();
 
     function clearFieldError(fieldId) {
@@ -1256,6 +1398,30 @@
     });
 
     let leafletMap = null;
+    const plannerControls = document.getElementById("planner-controls");
+    const plannerPanelToolbar = document.getElementById("planner-panel-toolbar");
+    const plannerPanelButton = document.getElementById("planner-panel-toggle");
+    const plannerLayout = plannerControls.closest(".planner-layout");
+
+    function setPlannerSidebarCollapsed(collapsed) {
+      const focusedInSidebar = plannerControls.contains(document.activeElement);
+      plannerPanelButton.setAttribute("aria-expanded", String(!collapsed));
+      const label = collapsed ? "Hiện khung lập lịch" : "Ẩn khung lập lịch";
+      plannerPanelButton.setAttribute("aria-label", label);
+      plannerPanelButton.title = label;
+      if (collapsed && focusedInSidebar) plannerPanelButton.focus({ preventScroll: true });
+      plannerControls.hidden = collapsed;
+      plannerLayout.classList.toggle("planner-sidebar-collapsed", collapsed);
+      requestAnimationFrame(() => leafletMap?.invalidateSize({ pan: false }));
+    }
+
+    plannerPanelButton.addEventListener("click", () => {
+      const opening = plannerControls.hidden;
+      setPlannerSidebarCollapsed(!opening);
+      if (opening && window.matchMedia("(max-width: 1024px)").matches) {
+        plannerControls.scrollIntoView({ block: "start" });
+      }
+    });
     let mapMarkers = [];
     let mapPolylines = [];
     let cachedDaysData = [];
@@ -2114,7 +2280,7 @@
         });
       }
 
-      if (candidatePool.length > 0) {
+      if (candidatePool.length > 0 && !rainReplacement) {
         reviewCandidates = candidatePool;
         reviewCandidateIndex = 0;
         if (candidatePool.length < 2) {
@@ -2136,19 +2302,24 @@
 
         const alternatives = (data.places || []).filter(place => {
           if (place.id === currentPlaceId) return false;
-          if (!allowedTypes.includes(place.type)) return false;
+          if (rainReplacement) {
+            if (place.weather_suitability !== "Indoor" || !rainReplacement.alternatives.includes(place.name)) return false;
+          } else if (!allowedTypes.includes(place.type)) return false;
           if (place.type !== "Accommodation" && reviewUsedPlaceIds.has(place.id)) return false;
-          if (isRainyTrip && allowedTypes.includes("Attraction") && !["Indoor", "Both"].includes(place.weather_suitability)) return false;
+          if (!rainReplacement && isRainyTrip && allowedTypes.includes("Attraction") && !["Indoor", "Both"].includes(place.weather_suitability)) return false;
           return true;
         }).map(place => ({
           ...place,
           slot_group_cost: Number(place.avg_price || 0) * partySize
         }));
 
-        reviewCandidates = [
-          ...(currentPlace && !reviewUsedPlaceIds.has(currentPlaceId) ? [{ ...currentPlace, id: currentPlaceId }] : []),
-          ...alternatives
-        ];
+        if (rainReplacement) {
+          alternatives.sort((left, right) => rainReplacement.alternatives.indexOf(left.name) - rainReplacement.alternatives.indexOf(right.name));
+        }
+        const original = currentPlace && !reviewUsedPlaceIds.has(currentPlaceId)
+          ? [{ ...currentPlace, id: currentPlaceId }]
+          : [];
+        reviewCandidates = rainReplacement ? [...alternatives, ...original] : [...original, ...alternatives];
         if (!reviewCandidates.length) {
           reviewSelections[sk] = currentPlaceId;
           if (currentPlace?.type !== "Accommodation") reviewUsedPlaceIds.add(currentPlaceId);
@@ -2167,6 +2338,7 @@
     }
 
     function startItineraryReview(data) {
+      rainReplacement = null;
       lastPlannerData = data;
       customOverrides = { roomTotal: null, diningTotal: null, ticketTotal: null, transportTotal: null };
       selectedTransportId = data.selected_transport?.id || null;
@@ -2224,8 +2396,12 @@
       }
     };
 
-    window.changeItineraryPlace = function(dayIndex, activityIndex) {
+    window.changeItineraryPlace = function(dayIndex, activityIndex, weatherAlert = null) {
       if (!lastPlannerData?.daily_itinerary?.[dayIndex]?.activities?.[activityIndex]) return;
+      rainReplacement = weatherAlert;
+      selectedTransportId = lastPlannerData.selected_transport?.id || null;
+      selectedTransportsByLeg = { ...(lastPlannerData.selected_transports_by_leg || {}) };
+      selectedStaysByCity = { ...(lastPlannerData.selected_stays_by_city || {}) };
       initLiveBudgetTracker(lastPlannerData);
       reviewMode = "single";
       reviewQueue = [{ kind: "slot", dayIndex, activityIndex }];
@@ -2258,6 +2434,12 @@
       if (reviewMode === "single" && singleChangeOriginal && !reviewSelections[singleChangeOriginal.key]) {
         reviewSelections[singleChangeOriginal.key] = singleChangeOriginal.id;
       }
+      if (rainReplacement && reviewSelections[singleChangeOriginal.key] === singleChangeOriginal.id) {
+        rainReplacement = null;
+        reviewInProgress = false;
+        if (reviewDialog.open) reviewDialog.close();
+        return;
+      }
       finalizationInProgress = true;
       reviewDialogBody.innerHTML = '<div class="review-empty">Đang tối ưu lại lộ trình theo lựa chọn của bạn…</div>';
       try {
@@ -2273,14 +2455,42 @@
           })
         });
         const data = await response.json();
+        let updatedTrip = null;
+        if (rainReplacement) {
+          const replacement = data.daily_itinerary?.[rainReplacement.day_index]?.activities?.[rainReplacement.activity_index]?.place;
+          const selected = reviewSelections[singleChangeOriginal.key];
+          if (!response.ok || data.status !== "success" || replacement?.id !== selected) {
+            throw new Error("Không thể đổi điểm này trong lịch trình hiện tại. Vui lòng kiểm tra ngân sách hoặc thử gợi ý khác.");
+          }
+          const result = await tripRequest(tripPath(savedResult.id, "active-plan"), {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ itinerary_data: data })
+          });
+          updatedTrip = result.itinerary;
+        }
         reviewInProgress = false;
         customOverrides = { roomTotal: null, diningTotal: null, ticketTotal: null, transportTotal: null };
         if (reviewDialog.open) reviewDialog.close();
+        rainReplacement = null;
+        savedResult = updatedTrip;
+        if (updatedTrip) window.dispatchEvent(new Event("travel:active-trip-changed"));
         renderPlannerResults(data);
-        document.getElementById("resultsWorkspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        (plannerPanelToolbar.hidden ? document.getElementById("resultsWorkspace") : plannerPanelToolbar).scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (error) {
         finalizationInProgress = false;
-        reviewDialogBody.innerHTML = '<div class="review-empty">Không thể hoàn tất tối ưu. Vui lòng thử lại.</div>';
+        const message = document.createElement("p");
+        message.className = "review-empty";
+        message.textContent = rainReplacement ? error.message : "Không thể hoàn tất tối ưu. Vui lòng thử lại.";
+        reviewDialogBody.replaceChildren(message);
+        if (rainReplacement) {
+          const retry = document.createElement("button");
+          retry.type = "button";
+          retry.className = "btn btn-secondary btn-sm";
+          retry.textContent = "Xem lại gợi ý";
+          retry.onclick = () => window.changeItineraryPlace(rainReplacement.day_index, rainReplacement.activity_index, rainReplacement);
+          reviewDialogBody.append(retry);
+        }
       }
     }
 
@@ -2450,10 +2660,14 @@
         });
 
         const data = await res.json();
+        savedResult = null;
         renderPlannerResults(data);
-        document.getElementById("resultsWorkspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        const generated = res.ok && data.status === "success";
+        if (generated) setPlannerSidebarCollapsed(true);
+        const scrollTarget = plannerPanelToolbar.hidden ? document.getElementById("resultsWorkspace") : plannerPanelToolbar;
+        scrollTarget.scrollIntoView({ behavior: "smooth", block: "start" });
 
-        if (data.status === "success" && !skipReviewForSampleOnce) {
+        if (generated && !skipReviewForSampleOnce) {
           startItineraryReview(data);
         }
       } catch (err) {
@@ -2497,6 +2711,8 @@
         return;
       }
 
+      plannerPanelToolbar.hidden = false;
+
       const tripInfo = data.trip_info || {};
       const transInfo = data.algorithm_transparency || {};
       const destination = data.destination || tripInfo.destination || destSelect.value || "Điểm đến";
@@ -2504,7 +2720,6 @@
       const partySize = Number(data.party_size || tripInfo.party_size || partySizeInput.value || 1);
       const userBudgetVnd = Number(data.budget_vnd || tripInfo.user_budget_vnd || budgetInput.value || 0);
       const totalDistanceKm = Number(data.total_travel_distance_km || transInfo.total_distance_km || 0);
-      const savedDistanceKm = Number(data.saved_distance_km || transInfo.distance_saved_km || 0);
       const isRainy = Boolean(data.is_rainy ?? tripInfo.is_rainy);
       const pack = Array.isArray(data.packing_checklist) ? data.packing_checklist : [];
       const days = Array.isArray(data.daily_itinerary) ? data.daily_itinerary : [];
@@ -2532,28 +2747,43 @@
       };
       const formattedStartDate = fmtDate(startRaw);
       const formattedEndDate = fmtDate(endRaw);
-      const dateRangeText = (formattedStartDate && formattedEndDate)
-        ? `${formattedStartDate} – ${formattedEndDate} · `
-        : "";
-      const legsText = Array.isArray(data.transport_legs) && data.transport_legs.length > 0
-        ? data.transport_legs.map(l => `${l.route_display} (${l.selected?.name || "Xe khách"})`).join(" + ")
-        : (data.selected_transport?.name || "");
-      const transportSummary = legsText ? ` · 🚌 ${legsText}` : "";
+      const dateRangeText = [formattedStartDate, formattedEndDate].filter(Boolean).join(" – ");
+      const transportLegs = Array.isArray(data.transport_legs) ? data.transport_legs : [];
+      const transportItems = transportLegs.length
+        ? transportLegs.map(leg => `
+            <li><strong>${escapeSavedPlaceText(leg.route_display || "Tuyến xe")}</strong>
+              <span>${escapeSavedPlaceText(leg.selected?.name || "Xe khách")}</span></li>`).join("")
+        : data.selected_transport?.name
+          ? `<li>${escapeSavedPlaceText(data.selected_transport.name)}</li>`
+          : "";
 
       const dayColors = ["#0284c7", "#059669", "#7c3aed", "#d97706", "#db2777"];
 
       let html = `
-        <section class="results-intro" aria-label="Tóm tắt lịch trình đã tạo">
-          <div>
-            <p class="results-eyebrow">Lịch trình đã sẵn sàng</p>
-            <h2>${destination} · ${numDays} ngày</h2>
-            <p>${dateRangeText}${partySize} người · Tuyến đường đã được gom cụm theo từng ngày${transportSummary}</p>
+        <section class="results-intro" aria-labelledby="results-summary-title">
+          <div class="results-heading">
+            <div>
+              <p class="results-eyebrow">Lịch trình đã sẵn sàng</p>
+              <h2 id="results-summary-title">${escapeSavedPlaceText(destination)} · ${numDays} ngày</h2>
+            </div>
+            <button type="button" class="results-print" onclick="window.print()"
+                    title="In hoặc lưu PDF" aria-label="In hoặc lưu PDF">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/>
+                <path d="M6 14h12v7H6zM18 12h1"/>
+              </svg>
+            </button>
           </div>
-          <div class="results-actions">
-            <button type="button" class="results-icon-btn results-calendar-btn" onclick="window.openFullReviewModal()" title="Mở hộp thoại duyệt từng khung giờ">🔍 Duyệt khung giờ</button>
-            <button type="button" class="results-icon-btn results-calendar-btn" id="downloadTripCalendar">Tải lịch (.ics)</button>
-            <button type="button" class="results-icon-btn" onclick="window.print()" title="In hoặc lưu lịch trình thành PDF" aria-label="In hoặc lưu lịch trình thành PDF">🖨</button>
-          </div>
+          <dl class="results-facts">
+            ${dateRangeText ? `<div><dt>Thời gian</dt><dd>${escapeSavedPlaceText(dateRangeText)}</dd></div>` : ""}
+            <div><dt>Số người</dt><dd>${partySize} người</dd></div>
+          </dl>
+          ${transportItems ? `
+            <div class="results-transport">
+              <h3>Di chuyển</h3>
+              <ul>${transportItems}</ul>
+            </div>` : ""}
+          <div id="plannerTripWeather"></div>
         </section>
 
         <!-- 4 THẺ METRICS KPI -->
@@ -2626,33 +2856,6 @@
           </div>
         </div>
 
-        <!-- MỤC MỞ RỘNG: TÌM HIỂU CƠ CHẾ TỐI ƯU HÓA -->
-        <details class="transparency-details">
-          <summary class="transparency-summary">
-            <span>🔍 Cơ chế tính toán & tối ưu hóa lộ trình</span>
-            <span style="font-size:12px; font-weight:600; color:var(--brand-600);">Chi tiết ▾</span>
-          </summary>
-          <div class="transparency-content">
-            <p style="margin-bottom:12px;">
-              ${transInfo.explanation || "Ngân sách được chia thành 5 hạn mức theo tỷ lệ. Thanh tiến trình thể hiện tỷ lệ chi phí thực dùng so với mức trần cho phép của từng khoản."}
-            </p>
-            <div class="trans-metrics-3">
-              <div class="trans-metric-box">
-                <span style="font-size:11.5px; color:var(--slate-500); font-weight:600; display:block;">Tổng quãng đường</span>
-                <strong style="font-size:17px; color:var(--slate-900);">${totalDistanceKm} km</strong>
-              </div>
-              <div class="trans-metric-box">
-                <span style="font-size:11.5px; color:var(--slate-500); font-weight:600; display:block;">Khoảng cách tiết kiệm</span>
-                <strong style="font-size:17px; color:#059669;">~${savedDistanceKm} km (Nhờ gom cụm)</strong>
-              </div>
-              <div class="trans-metric-box">
-                <span style="font-size:11.5px; color:var(--slate-500); font-weight:600; display:block;">Kiểm soát từng khoản</span>
-                <strong style="font-size:17px; color:${budgetModel.hasAnyWarning ? '#b91c1c' : 'var(--brand-600)'};">${budgetModel.hasAnyWarning ? 'Có cảnh báo vượt' : 'Đạt hạn mức'}</strong>
-              </div>
-            </div>
-          </div>
-        </details>
-
         <!-- HÀNH LÝ KHUYÊN DÙNG -->
         <div class="packing-card">
           <h3 style="margin:0; font-size:16px; font-weight:700; color:#14532d; display:flex; align-items:center; gap:8px;">
@@ -2709,33 +2912,20 @@
         return result;
       }
 
-      function getPoiImageUrl(placeName, category) {
-        let hash = 0;
-        const str = (placeName || '') + (category || '');
-        for (let i = 0; i < str.length; i++) {
-          hash = (Math.imul(31, hash) + str.charCodeAt(i)) | 0;
-        }
-        const seed = Math.abs(hash) % 1000;
-        return `https://picsum.photos/seed/${seed}/320/213`;
+      function escapeSavedPlaceText(text) {
+        return String(text).replace(/[&<>]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[char]);
       }
 
-      function getPoiDescription(placeName, note) {
-        if (note && note.trim().length > 10) return note.trim();
-        return `Khám phá và trải nghiệm ${placeName || ''} trong hành trình của bạn.`;
-      }
-
-      function renderPoiServicesAccordion(place) {
-        if (!place) return '';
+      function renderPoiServices(place) {
         const services = place.services || [];
         if (!Array.isArray(services) || services.length === 0) return '';
         const priceLabel = place.price_label || 'Giá vé / chi phí dự kiến tại điểm';
 
         return `
-          <details class="poi-services-accordion">
-            <summary class="poi-services-summary">
-              <span class="poi-services-title">🧾 Chi tiết bảng giá vé & menu dịch vụ (${services.length} mục)</span>
-              <span class="poi-services-tag">${priceLabel}</span>
-            </summary>
+          <details class="stop-more">
+            <summary><span><span class="stop-icon" aria-hidden="true">🧾</span>Bảng giá và dịch vụ</span></summary>
+            <div class="stop-more-content">
+            <p>${escapeSavedPlaceText(priceLabel)}</p>
             <div class="poi-services-list">
               ${services.map(srv => {
                 const typeLabel = srv.type_label || (srv.type === 'TICKET' ? 'Vé / Phí vào' : srv.type === 'MENU' ? 'Menu / Món' : 'Dịch vụ');
@@ -2744,19 +2934,20 @@
                 return `
                   <div class="poi-service-row">
                     <div class="poi-service-info">
-                      <span class="poi-service-name">${srv.name}</span>
+                      <span class="poi-service-name">${escapeSavedPlaceText(srv.name)}</span>
                       <div class="poi-service-badges">
-                        <span class="poi-service-type-badge ${srv.type ? srv.type.toLowerCase() : ''}">${typeLabel}</span>
+                        <span class="poi-service-type-badge ${['TICKET', 'MENU', 'SERVICE'].includes(srv.type) ? srv.type.toLowerCase() : ''}">${escapeSavedPlaceText(typeLabel)}</span>
                         <span class="poi-service-status ${isEstimate ? 'included' : 'optional'}">
                           ${isEstimate ? '✓ Đã gồm trong dự kiến' : '+ Tùy chọn thêm'}
                         </span>
                       </div>
-                      ${srv.note ? `<div class="poi-service-note">${srv.note}</div>` : ''}
+                      ${srv.note ? `<div class="poi-service-note">${escapeSavedPlaceText(srv.note)}</div>` : ''}
                     </div>
                     <div class="poi-service-price">${priceTxt}</div>
                   </div>
                 `;
               }).join('')}
+            </div>
             </div>
           </details>
         `;
@@ -2779,55 +2970,25 @@
 
             <div class="timeline-items-list">
               ${day.activities.map((act, activityIndex) => {
-                const cleanTags = getCleanVibeTags(act.place.vibes);
                 const costDisplay = act.cost_vnd > 0 ? Number(act.cost_vnd).toLocaleString('vi-VN') + ' ₫' : 'Miễn phí';
-                const imgUrl = getPoiImageUrl(act.place.name, act.category);
-                const desc = getPoiDescription(act.place.name, act.note);
-                const gmapsUrl = getGoogleMapsUrl(act.place, day.city);
-
                 return `
-                <div class="poi-card">
-                  <div class="poi-card-img-wrap">
-                    <img src="${imgUrl}"
-                         alt="${act.place.name}"
-                         loading="lazy"
-                         onerror="this.parentElement.style.display='none';this.closest('.poi-card').querySelector('.poi-card-body').style.flex='1 1 100%';">
-                  </div>
-                  <div class="poi-card-body">
-                    <div class="poi-card-top">
-                      <div>
-                        <div class="poi-time-badge">${act.time} · ${act.category}</div>
-                        <div class="poi-title">${act.place.name}</div>
-                        <div class="poi-address">📌 ${act.place.new_address || act.place.old_address || day.city}</div>
-                        <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="poi-gmaps-link">🗺️ Xem trên Google Maps ↗</a>
-                      </div>
-                      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
-                        <div class="poi-price-badge">${costDisplay}</div>
-                        ${act.role !== "REST" ? `
-                          <button type="button" class="change-place-btn" onclick="window.changeItineraryPlace(${idx}, ${activityIndex})">
-                            🔄 Đổi địa điểm
-                          </button>
-                        ` : ""}
-                      </div>
+                  <article class="poi-card itinerary-stop">
+                    <span class="stop-time">${escapeSavedPlaceText(act.time)}</span>
+                    <div>
+                      <div class="stop-category">${escapeSavedPlaceText(act.category || "")}</div>
+                      <h4 class="stop-name" id="stop-name-${idx}-${activityIndex}">${escapeSavedPlaceText(act.place.name)}</h4>
                     </div>
-
-                    <p class="poi-note">${desc}</p>
-
-                    <div class="poi-meta-row">
-                      <span>⭐ ${Number(act.place.rating || 4.5).toFixed(1)}</span>
-                      <span>🧭 Cách điểm trước: ${act.distance_km} km</span>
-                      <span>🎯 Độ khớp sở thích: ${act.jaccard_match}%</span>
-                    </div>
-
-                    ${cleanTags.length > 0 ? `
-                      <div class="poi-vibe-tags">
-                        ${cleanTags.slice(0, 5).map(t => `<span class="poi-vibe-pill">${t}</span>`).join('')}
+                    <div class="stop-side">
+                      <div class="stop-cost">
+                        <span>Chi phí dự kiến</span>
+                        <strong>${costDisplay}</strong>
                       </div>
-                    ` : ''}
-
-                    ${renderPoiServicesAccordion(act.place)}
-                  </div>
-                </div>
+                      <button type="button" class="btn btn-secondary btn-sm stop-detail-button"
+                              data-stop-day="${idx}" data-stop-index="${activityIndex}" aria-haspopup="dialog" aria-describedby="stop-name-${idx}-${activityIndex}">
+                        Xem chi tiết
+                      </button>
+                    </div>
+                  </article>
                 `;
               }).join('')}
             </div>
@@ -2836,87 +2997,173 @@
       });
 
       html += `
-        <div class="action-footer-bar">
-          <button type="button" class="btn btn-primary btn-lg" id="btnSaveItinerary">
-            💾 Lưu lịch trình vào tài khoản
+        <div class="action-footer-bar planner-save-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnSaveItinerary">
+            <span class="planner-action-icon" aria-hidden="true">▣</span>
+            <span id="plannerSaveLabel">Lưu nháp</span>
           </button>
-          <button type="button" class="btn btn-secondary btn-lg" onclick="window.openFullReviewModal()">
-            🔄 Duyệt & tùy chỉnh lại
-          </button>
-          <button type="button" class="btn btn-secondary btn-lg" onclick="window.print()">
-            🖨️ In / Xuất PDF
+          <div id="plannerTripTools"></div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.openFullReviewModal()">
+            <span class="planner-action-icon" aria-hidden="true">☷</span>
+            Duyệt & tùy chỉnh lại
           </button>
         </div>
       `;
 
       container.innerHTML = html;
 
-      document.getElementById("downloadTripCalendar")?.addEventListener("click", () => {
-        try {
-          const icsContent = buildTripCalendar({
-            destination,
-            startDate: startRaw || formatYMD(new Date()),
-            days
-          });
-          const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = `lich-trinh-${destination.toLowerCase().replace(/\s+/g, "-")}.ics`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-        } catch (err) {
-          alert("Không thể xuất tệp lịch (.ics) lúc này.");
-        }
+      const stopDialog = document.getElementById("stop-detail-dialog");
+      const stopBody = document.getElementById("stop-detail-body");
+      const stopCover = document.getElementById("stop-detail-cover");
+      const stopImage = document.getElementById("stop-detail-image");
+      stopImage.addEventListener("error", () => { stopCover.hidden = true; });
+
+      container.querySelectorAll(".stop-detail-button").forEach(button => {
+        button.addEventListener("click", () => {
+          const dayIndex = Number(button.dataset.stopDay);
+          const activityIndex = Number(button.dataset.stopIndex);
+          const day = days[dayIndex];
+          const activity = day.activities[activityIndex];
+          const place = activity.place;
+          const address = place.new_address || place.old_address;
+          const tags = getCleanVibeTags(place.vibes).slice(0, 3);
+          const mapsUrl = getGoogleMapsUrl(place, day.city);
+          const rawNote = String(activity.note || "");
+          const notePrefix = rawNote.match(/^\[Cụm [^\]]*\]\s*/);
+          const noteHours = notePrefix?.[0].match(/Mở cửa\s+([0-9:]+)\s*[-–]\s*([0-9:]+)/);
+          const opening = place.open_time || noteHours?.[1];
+          const closing = place.close_time || noteHours?.[2];
+          const tip = rawNote.slice(notePrefix?.[0].length || 0).trim();
+          const isPlace = activity.role !== "REST";
+          const quickFacts = [
+            ["◷", opening && closing ? `Mở cửa ${opening}–${closing}` : ""],
+            ["★", isPlace && place.rating > 0 ? `${Number(place.rating).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} / 5` : ""],
+            ["↔", isPlace && Number(activity.distance_km) > 0 ? `Cách điểm trước ${Number(activity.distance_km).toLocaleString("vi-VN")} km` : ""]
+          ].filter(([, value]) => value);
+          stopCover.hidden = !isPlace;
+          if (isPlace) stopImage.src = getReviewImage(place.type || (activity.category ? getReplacementTypes(activity)[0] : undefined));
+          const cost = activity.cost_vnd > 0 ? Number(activity.cost_vnd).toLocaleString("vi-VN") + " ₫" : "Miễn phí";
+          document.getElementById("stop-detail-title").textContent = place.name;
+          document.getElementById("stop-detail-time").textContent = activity.time;
+          document.getElementById("stop-detail-subtitle").textContent = (activity.category || "").replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, "");
+          stopBody.innerHTML = `
+            ${place.description ? `<p>${escapeSavedPlaceText(place.description)}</p>` : ""}
+            ${address ? `<section><h3><span class="stop-icon" aria-hidden="true">📍</span>Địa chỉ</h3><p>${escapeSavedPlaceText(address)}</p></section>` : ""}
+            ${quickFacts.length ? `<ul class="stop-highlights" aria-label="Thông tin nhanh">${quickFacts.map(([icon, value]) =>
+              `<li><span class="stop-icon" aria-hidden="true">${icon}</span>${escapeSavedPlaceText(value)}</li>`).join("")}</ul>` : ""}
+            <div class="stop-summary-price"><span><span class="stop-icon" aria-hidden="true">₫</span>Chi phí dự kiến</span><strong>${cost}</strong></div>
+            ${renderPoiServices(place)}
+            ${tip || tags.length ? `
+              <details class="stop-more">
+                <summary><span><span class="stop-icon" aria-hidden="true">✦</span>Trải nghiệm và lưu ý</span></summary>
+                <div class="stop-more-content">
+                  ${tags.length ? `<div class="poi-hash-tags stop-highlight-tag">${tags.map(tag => `<span class="poi-hash-tag">${escapeSavedPlaceText(tag)}</span>`).join("")}</div>` : ""}
+                  ${tip ? `<section class="stop-tip${tags.length ? " stop-tip-after-tags" : ""}"><h3>Gợi ý cho chuyến đi</h3><p>${escapeSavedPlaceText(tip)}</p></section>` : ""}
+                </div>
+              </details>` : ""}
+          `;
+          const actions = document.getElementById("stop-detail-actions");
+          actions.replaceChildren();
+          if (activity.role !== "REST") {
+            const mapLink = document.createElement("a");
+            mapLink.href = mapsUrl;
+            mapLink.target = "_blank";
+            mapLink.rel = "noopener noreferrer";
+            mapLink.className = "btn btn-secondary btn-sm";
+            mapLink.textContent = "Google Maps ↗";
+            actions.append(mapLink);
+
+            const change = document.createElement("button");
+            change.type = "button";
+            change.className = "btn btn-primary btn-sm";
+            change.textContent = "Đổi địa điểm";
+            change.addEventListener("click", () => {
+              stopDialog.close();
+              window.changeItineraryPlace(dayIndex, activityIndex);
+            });
+            actions.append(change);
+          }
+          stopDialog.showModal();
+          stopBody.scrollTop = 0;
+        });
       });
 
-      document.getElementById("btnSaveItinerary")?.addEventListener("click", async () => {
-        const currentUser = SessionStorage.getUser();
-        if (!currentUser || !currentUser.id) {
-          if (confirm("Bạn cần đăng nhập để lưu lịch trình. Chuyển đến trang đăng nhập ngay?")) {
-            window.location.href = "login.html";
-          }
-          return;
+      const saveButton = document.getElementById("btnSaveItinerary");
+      const tripTools = document.getElementById("plannerTripTools");
+      const saveLabel = document.getElementById("plannerSaveLabel");
+      const originalSaveLabel = saveLabel.textContent;
+
+      let savingResult = null;
+      function ensureSaved(activate) {
+        if (!SessionStorage.getUser()?.id) {
+          location.href = "login.html";
+          return Promise.reject(new Error("Bạn cần đăng nhập để lưu lịch trình."));
         }
-        const saveBtn = document.getElementById("btnSaveItinerary");
-        saveBtn.disabled = true;
-        saveBtn.textContent = "Đang lưu lịch trình...";
-        try {
-          const res = await fetch("/api/itinerary/save", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              user_id: String(currentUser.id),
-              user_name: currentUser.full_name || currentUser.username || "Khách du lịch",
-              title: `${destination} (${numDays} ngày · ${partySize} người)`,
-              itinerary_data: {
-                ...data,
-                summary: {
-                  cities: [...new Set(days.map(d => d.city).filter(Boolean))],
-                  start_date: startRaw || "",
-                  end_date: endRaw || "",
-                  days: numDays,
-                  party_size: partySize,
-                  audience_label: tripInfo.audience_label || "",
-                  total_budget: userBudgetVnd,
-                  estimated_total_cost: totalProjectedSpentVnd
-                }
+        if (savedResult) return Promise.resolve(savedResult);
+        if (savingResult) return savingResult;
+        if (saveButton) {
+          saveButton.disabled = true;
+          saveLabel.textContent = "Đang lưu lịch trình…";
+        }
+        savingResult = tripRequest("/save", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            activate,
+            user_id: String(SessionStorage.getUser().id),
+            user_name: SessionStorage.getUser().name || "Khách du lịch",
+            title: `${destination} (${numDays} ngày · ${partySize} người)`,
+            itinerary_data: {
+              ...data,
+              summary: {
+                cities: [...new Set(days.map(day => day.city).filter(Boolean))],
+                start_date: startRaw || "", end_date: endRaw || "",
+                days: numDays, party_size: partySize,
+                audience_label: tripInfo.audience_label || "",
+                total_budget: userBudgetVnd, estimated_total_cost: totalProjectedSpentVnd
               }
-            })
-          });
-          const savedRes = await res.json();
-          if (res.ok && savedRes.success) {
-            saveBtn.textContent = "✓ Đã lưu vào tài khoản";
-            alert(`Đã lưu lịch trình thành công! Mã chia sẻ: ${savedRes.itinerary?.share_code || ""}`);
-          } else {
-            throw new Error(savedRes.detail || "Lỗi lưu lịch trình");
+            }
+          })
+        }).then(result => {
+          if (tripTools.isConnected) savedResult = result.itinerary;
+          return result.itinerary;
+        }).finally(() => {
+          savingResult = null;
+          if (saveButton && !savedResult) {
+            saveButton.disabled = false;
+            saveLabel.textContent = originalSaveLabel;
           }
-        } catch (err) {
-          alert("Không thể lưu lịch trình: " + err.message);
-          saveBtn.disabled = false;
-          saveBtn.textContent = "💾 Lưu lịch trình vào tài khoản";
+        });
+        return savingResult;
+      }
+
+      function showTripTools(trip) {
+        if (!tripTools.isConnected) return;
+        savedResult = trip;
+        if (saveButton && trip) {
+          saveButton.disabled = true;
+          saveLabel.textContent = trip.is_active ? "Đã lưu" : "Đã lưu nháp";
+        }
+        mountTripTools(tripTools, trip, {
+          weatherContainer: document.getElementById("plannerTripWeather"),
+          activateClass: "btn btn-primary btn-sm",
+          activateIcon: "✓",
+          activate: async () => {
+            const saved = await ensureSaved(true);
+            return saved.is_active ? saved : (await tripRequest(tripPath(saved.id, "active"), { method: "PUT" })).itinerary;
+          },
+          onUpdate: showTripTools
+        });
+      }
+      showTripTools(savedResult);
+      saveButton?.addEventListener("click", async () => {
+        try {
+          const saved = await ensureSaved(false);
+          showTripTools(savedResult);
+          if (saved.is_active) window.dispatchEvent(new Event("travel:active-trip-changed"));
+          if (saved.share_code) alert(`Đã lưu lịch trình. Mã chia sẻ: ${saved.share_code}`);
+        } catch (error) {
+          if (SessionStorage.getUser()) alert(error.message);
         }
       });
 
@@ -3022,6 +3269,64 @@
         leafletMap.fitBounds(visibleBounds, { padding: [36, 36] });
       }
     };
+    async function loadSavedPlan() {
+      const id = new URLSearchParams(location.search).get("saved");
+      if (!id) return;
+      try {
+        const response = await fetch(`/api/itinerary/saved/${encodeURIComponent(id)}`, {
+          headers: { Authorization: `Bearer ${SessionStorage.getToken() || ""}` }
+        });
+        const { itinerary, detail } = await response.json();
+        if (!response.ok || !itinerary?.itinerary_data) throw new Error(detail || "Không tìm thấy lịch trình.");
+        const data = itinerary.itinerary_data;
+        const tripInfo = data.trip_info || {};
+        const saved = {
+          destination: data.destination || tripInfo.destination || "",
+          start_date: itinerary.start_date || tripInfo.start_date || "",
+          end_date: itinerary.end_date || tripInfo.end_date || "",
+          party_size: Number(itinerary.party_size || tripInfo.party_size || 1),
+          budget_vnd: Number(itinerary.total_budget || tripInfo.user_budget_vnd || 0),
+          audience: tripInfo.audience || "",
+          vibes: Array.isArray(tripInfo.vibes) ? tripInfo.vibes : [],
+          is_rainy: Boolean(data.is_rainy ?? tripInfo.is_rainy)
+        };
+        destSelect.value = saved.destination;
+        startDateInput.value = saved.start_date;
+        endDateInput.value = saved.end_date;
+        partySizeInput.value = saved.party_size;
+        budgetInput.value = saved.budget_vnd || "";
+        if (saved.budget_vnd > 0) {
+          budgetSlider.value = saved.budget_vnd;
+          syncBudgetDisplay(saved.budget_vnd, true);
+        }
+        selectedAudience = saved.audience || undefined;
+        selectedVibes = [...saved.vibes];
+        document.getElementById("rainToggle").checked = saved.is_rainy;
+        renderVibesGrid();
+        updateDurationPill();
+        reviewRequestPayload = saved;
+        goToWizardStep(3);
+        savedResult = itinerary;
+        renderPlannerResults({ ...data, status: "success" });
+        (plannerPanelToolbar.hidden ? document.getElementById("resultsWorkspace") : plannerPanelToolbar).scrollIntoView({ block: "start" });
+        const parameters = new URLSearchParams(location.search);
+        const dayIndex = parameters.get("rainDay");
+        const activityIndex = parameters.get("rainSlot");
+        if (itinerary.is_active && dayIndex !== null && activityIndex !== null) {
+          const alerts = await tripRequest("/active/weather-alerts");
+          const alert = alerts.trip_id === itinerary.id && alerts.alerts.find(item =>
+            item.day_index === Number(dayIndex) && item.activity_index === Number(activityIndex) &&
+            item.can_change && item.alternatives.length);
+          if (alert) window.changeItineraryPlace(alert.day_index, alert.activity_index, alert);
+          else window.alert("Khung giờ này hiện chưa có gợi ý thay thế do mưa.");
+        }
+
+      } catch (error) {
+        const message = document.querySelector("#emptyState p");
+        if (message) message.textContent = error.message;
+      }
+    }
+    loadSavedPlan();
   </script>
 </body>
 </html>

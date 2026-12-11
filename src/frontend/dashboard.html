@@ -418,11 +418,21 @@
       font-size: 12.5px;
     }
 
-    .saved-trip-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 4px;
+    html:not(.is-manager) :is(#dash-kpi-container, #dash-action-title, #dash-actions-grid) {
+      display: none;
+    }
+
+    .saved-trip-actions { display: grid; gap: 8px; margin-top: auto; padding-top: 4px; }
+    .saved-trip-action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .saved-trip-action-row .btn-primary { flex: 1; justify-content: center; }
+    .saved-trip-action-row .saved-trip-review { color: #854d0e; border-color: #fde68a; background: #fffbeb; }
+    .saved-trip-pill.survey-complete { color: #166534; background: #ecfdf3; border-color: #bbf7d0; }
+    .saved-trip-action-row .saved-trip-review:disabled {
+      opacity: 1;
+      color: #64748b;
+      border-color: #e2e8f0;
+      background: #f8fafc;
+      cursor: default;
     }
 
     .saved-trip-empty {
@@ -587,6 +597,7 @@
       line-height: 1.5;
     }
   </style>
+  <link rel="stylesheet" href="./css/trip-tools.css">
 </head>
 
 <body>
@@ -617,7 +628,6 @@
       <nav class="nav-links-wrap" aria-label="Điều hướng chính">
         <a href="index.html" class="nav-item nav-home-link" data-nav="home">Trang chủ</a>
         <a href="planner.html" class="nav-item" data-nav="planner">Lập lịch trình</a>
-        <a href="survey.html" class="nav-item" data-nav="survey">Đánh giá</a>
         <a href="manager.html" id="nav-manager-link" class="nav-item" data-nav="manager" style="display:none;">Quản lý địa điểm</a>
         <a href="dashboard.html" id="nav-user-badge" class="user-badge-pill" data-nav="dashboard" style="display:none;" title="Tài khoản">
           <span aria-hidden="true">👤</span>
@@ -696,7 +706,7 @@
           <span>⭐</span> Đánh giá người dùng
         </span>
         <span class="dash-kpi-value" id="dash-kpi-satisfaction">4.6 / 5.0</span>
-        <span class="dash-kpi-sub">Thang đo Likert 10 tiêu chí</span>
+        <span class="dash-kpi-sub">Thang đo Likert</span>
       </div>
 
       <div class="dash-kpi-card emerald">
@@ -727,18 +737,6 @@
         </a>
       </div>
 
-      <!-- CARD 2: SURVEY (DU KHÁCH) -->
-      <div class="action-card" id="dash-survey-card">
-        <div class="action-icon-box icon-green">📝</div>
-        <h3 class="action-card-title">Đánh giá lịch trình</h3>
-        <p class="action-card-desc">
-          Chia sẻ cảm nhận và mức độ hài lòng của bạn qua biểu mẫu 10 câu hỏi để giúp bộ máy thuật toán không ngừng hoàn thiện chất lượng gợi ý.
-        </p>
-        <a href="survey.html" class="btn btn-secondary action-btn-link">
-          Thực hiện đánh giá →
-        </a>
-      </div>
-
       <!-- CARD 3: MANAGER POIS (QUẢN TRỊ VIÊN) -->
       <div class="action-card" id="dash-manager-card" style="display:none;">
         <div class="action-icon-box icon-purple">⚙️</div>
@@ -756,7 +754,7 @@
         <div class="action-icon-box icon-amber">⭐</div>
         <h3 class="action-card-title">Quản lý đánh giá du khách</h3>
         <p class="action-card-desc">
-          Theo dõi kết quả khảo sát 10 câu hỏi Likert, xem chi tiết ý kiến phản hồi thực tế từ người dùng và phân tích mức độ hài lòng theo nhóm tiêu chí.
+          Theo dõi kết quả khảo sát các câu hỏi Likert, xem chi tiết ý kiến phản hồi thực tế từ người dùng và phân tích mức độ hài lòng theo nhóm tiêu chí.
         </p>
         <a href="manager-reviews.html" class="btn btn-secondary action-btn-link" style="border-color:#f59e0b; color:#b45309; background:#fffbeb;">
           Mở quản lý đánh giá →
@@ -878,7 +876,6 @@
       </div>
       <div style="display:flex; gap:16px;" id="footer-links-container">
         <a href="planner.html" class="footer-traveler-link">Lập lịch trình</a>
-        <a href="survey.html" class="footer-traveler-link">Đánh giá</a>
         <a href="manager.html" id="footer-manager-link" style="display:none;">Quản lý địa điểm</a>
         <a href="manager-reviews.html" id="footer-reviews-link" style="display:none;">Quản lý đánh giá</a>
         <a href="dashboard.html">Tài khoản</a>
@@ -888,10 +885,12 @@
   </footer>
 
   <script type="module">
-    import { initGlobalNav } from "./js/nav.js?v=13";
+    import { initGlobalNav } from "./js/nav.js?v=14";
     import { SessionStorage, AuthAPI } from "./js/api.js?v=11";
 
     initGlobalNav("dashboard");
+
+    import { mountTripTools, tripPath, tripRequest } from "./js/trip-tools.js";
 
     const token = SessionStorage.getToken();
     if (!token) {
@@ -953,7 +952,7 @@
       if (!confirm("Bạn có chắc muốn xóa lịch trình này khỏi hồ sơ?")) return;
       try {
         const res = await fetch(`/api/itinerary/${encodeURIComponent(tripId)}?user_id=${encodeURIComponent(user.id)}`, {
-          method: "DELETE"
+          method: "DELETE", headers: { Authorization: `Bearer ${token}` }
         });
         const data = await res.json();
         if (data.success) {
@@ -989,13 +988,14 @@
           ${items.map(item => `
             <article class="saved-trip-card">
               <div class="saved-trip-header">
-                <h3 class="saved-trip-title">${item.title}</h3>
+                <h3 class="saved-trip-title"></h3>
                 <span class="saved-trip-code" title="Mã chia sẻ">#${item.share_code}</span>
               </div>
               <div class="saved-trip-meta">
                 <span class="saved-trip-pill">📅 ${item.start_date || "--"} → ${item.end_date || "--"}</span>
                 <span class="saved-trip-pill">👥 ${item.party_size} người</span>
                 <span class="saved-trip-pill">⏱ ${item.days} ngày</span>
+                ${item.has_survey ? '<span class="saved-trip-pill survey-complete">✓ Đã đánh giá</span>' : ""}
               </div>
               <div class="saved-trip-budget-bar">
                 <span style="color:var(--slate-600); font-weight:600;">Chi phí dự kiến:</span>
@@ -1004,14 +1004,29 @@
                 </strong>
               </div>
               <div class="saved-trip-actions">
-                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="window.viewSavedTrip('${item.id}')">Xem chi tiết</button>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="window.copyShareCode('${item.share_code}', this)">Chia sẻ mã</button>
-                <button type="button" class="btn btn-secondary btn-sm" style="color:#dc2626; border-color:#fecaca;" onclick="window.deleteSavedTrip('${item.id}')" title="Xóa lịch trình">🗑</button>
+                <div class="saved-trip-action-row">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="window.viewSavedTrip('${item.id}')">Tóm tắt chuyến đi</button>
+                  <a class="btn btn-primary btn-sm" href="planner.html?saved=${encodeURIComponent(item.id)}">Xem chi tiết</a>
+                  <a class="btn btn-secondary btn-sm saved-trip-review" href="survey.html">Đánh giá</a>
+                </div>
+                <div class="saved-trip-action-row">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="window.copyShareCode('${item.share_code}', this)">Chia sẻ mã</button>
+                  <button type="button" class="btn btn-secondary btn-sm" style="color:#dc2626; border-color:#fecaca;" onclick="window.deleteSavedTrip('${item.id}')" title="Xóa lịch trình" aria-label="Xóa lịch trình">🗑</button>
+                </div>
               </div>
+              <div class="trip-tools"></div>
             </article>
           `).join("")}
         </div>
       `;
+      container.querySelectorAll(".saved-trip-title").forEach((title, index) => { title.textContent = items[index].title; });
+      container.querySelectorAll(".trip-tools").forEach((element, index) => {
+        const trip = items[index];
+        mountTripTools(element, trip, {
+          activate: async () => (await tripRequest(tripPath(trip.id, "active"), { method: "PUT" })).itinerary,
+          onUpdate: () => loadUserSavedTrips(user.id)
+        });
+      });
     }
 
     async function loadUserSavedTrips(userId) {
@@ -1020,8 +1035,7 @@
       section.style.display = "block";
       container.innerHTML = `<div style="padding:20px; color:var(--slate-500); font-size:13.5px;">Đang tải danh sách lịch trình đã lưu...</div>`;
       try {
-        const res = await fetch(`/api/itinerary/saved?user_id=${encodeURIComponent(userId)}`);
-        const data = await res.json();
+        const data = await tripRequest(`/saved?user_id=${encodeURIComponent(userId)}`);
         savedTripsCache = data.items || [];
         renderSavedTrips(savedTripsCache);
       } catch (e) {
@@ -1068,8 +1082,6 @@
 
         const plannerCard = document.getElementById("dash-planner-card");
         if (plannerCard) plannerCard.style.display = "none";
-        const surveyCard = document.getElementById("dash-survey-card");
-        if (surveyCard) surveyCard.style.display = "none";
 
         const managerCard = document.getElementById("dash-manager-card");
         if (managerCard) managerCard.style.display = "flex";

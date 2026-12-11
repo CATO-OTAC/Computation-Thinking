@@ -3,6 +3,7 @@
  * Quản lý menu đáp ứng (mobile toggle, bàn phím, aria-expanded) và phiên đăng nhập.
  */
 import { SessionStorage } from "./api.js?v=11";
+import { mountWeatherNotifications } from "./weather-notifications.js";
 
 export function initGlobalNav(activePageKey = "") {
   const toggleBtn = document.querySelector(".nav-toggle-btn");
@@ -56,6 +57,9 @@ export function initGlobalNav(activePageKey = "") {
   const surveyLinks = document.querySelectorAll(".nav-item[data-nav='survey'], a[href*='survey.html'].nav-item");
   const homeLinks = document.querySelectorAll(".nav-item[data-nav='home'], a[href='index.html'].nav-item, a[href='/index.html'].nav-item, .nav-home-link");
   const brandLinks = document.querySelectorAll(".nav-brand");
+
+  const header = document.querySelector(".app-nav .nav-container");
+  if (user && user.role !== "manager" && header) mountWeatherNotifications(header, toggleBtn);
 
   if (user) {
     if (authLink) authLink.style.display = "none";

@@ -456,7 +456,28 @@
       color: #047857;
       letter-spacing: -0.5px;
     }
+    /* Thẻ giới thiệu tạo ảnh kỷ niệm sau khi đánh giá */
+    .photo-frame-promo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 620px;
+      margin: 0 auto 24px;
+      padding: 16px 20px;
+      text-align: left;
+      background: var(--brand-50);
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-xl);
+    }
+    .photo-frame-promo-icon { font-size: 36px; flex-shrink: 0; }
+    .photo-frame-promo-text { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+    .photo-frame-promo-text strong { font-size: 15px; color: var(--slate-900); }
+    .photo-frame-promo-text span { font-size: 13px; color: var(--slate-600); line-height: 1.45; }
+    @media (max-width: 600px) {
+      .photo-frame-promo { flex-direction: column; text-align: center; }
+    }
   </style>
+  <link rel="stylesheet" href="./css/trip-tools.css">
 </head>
 <body>
 
@@ -486,7 +507,6 @@
       <nav class="nav-links-wrap" aria-label="Điều hướng chính">
         <a href="index.html" class="nav-item nav-home-link" data-nav="home">Trang chủ</a>
         <a href="planner.html" class="nav-item" data-nav="planner">Lập lịch trình</a>
-        <a href="survey.html" class="nav-item" data-nav="survey">Đánh giá</a>
         <a href="manager.html" id="nav-manager-link" class="nav-item" data-nav="manager" style="display:none;">Quản lý địa điểm</a>
         <a href="dashboard.html" id="nav-user-badge" class="user-badge-pill" data-nav="dashboard" style="display:none;" title="Tài khoản">
           <span aria-hidden="true">👤</span>
@@ -503,7 +523,7 @@
     <section class="survey-main-card">
 
       <!-- SURVEY FORM WRAPPER -->
-      <div id="survey-form-wrap">
+      <div hidden id="survey-form-wrap">
         <span class="survey-hero-badge">Đánh giá trải nghiệm</span>
         <h1 style="font-size:24px; font-weight:800; color:var(--slate-900); letter-spacing:-0.4px; margin-bottom:6px;">
           Đánh giá lịch trình
@@ -516,7 +536,7 @@
         <div class="progress-box" aria-live="polite">
           <div class="progress-text-row">
             <span>Tiến độ hoàn thành:</span>
-            <span id="progressLabel">0 / 10 câu hỏi (0%)</span>
+            <span id="progressLabel">Đang tải câu hỏi…</span>
           </div>
           <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progressTrack">
             <div class="progress-fill" id="progressBar"></div>
@@ -567,10 +587,16 @@
           Mã phản hồi: SRV_2026...
         </div>
 
+        <div class="photo-frame-promo">
+          <div class="photo-frame-promo-icon" aria-hidden="true">🖼️</div>
+          <div class="photo-frame-promo-text">
+            <strong>Tạo ảnh kỷ niệm chuyến đi</strong>
+            <span>Ghép ảnh của bạn vào khung đẹp, thêm sticker rồi tải về hoặc in ngay.</span>
+          </div>
+          <a href="photo-frame.html" id="survey-photo-link" class="btn btn-primary">🎁 Tạo ảnh ngay</a>
+        </div>
+
         <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-          <a href="photo-frame.html" class="btn btn-primary">
-            🎁 Tạo ảnh kỷ niệm
-          </a>
           <a href="planner.html" class="btn btn-primary">
             Lập lịch trình chuyến đi mới
           </a>
@@ -595,7 +621,6 @@
       </div>
       <div style="display:flex; gap:16px;">
         <a href="planner.html">Lập lịch trình</a>
-        <a href="survey.html">Đánh giá</a>
         <a href="dashboard.html">Tài khoản</a>
         <a href="terms.html">Điều khoản</a>
       </div>
@@ -603,10 +628,77 @@
   </footer>
 
   <script type="module">
-    import { initGlobalNav } from "./js/nav.js?v=13";
+    import { initGlobalNav } from "./js/nav.js?v=14";
     import { SessionStorage } from "./js/api.js?v=11";
 
+    import { formatTripDate, tripRequest } from "./js/trip-tools.js";
+
     initGlobalNav("survey");
+    const ratedTripId = new URLSearchParams(location.search).get("trip");
+    const tripAuthorization = { Authorization: `Bearer ${SessionStorage.getToken() || ""}` };
+
+    let recapAvailable = false;
+
+    async function chooseTrip(notice) {
+      const { items } = await tripRequest("/saved");
+      notice.textContent = items.length ? "Chọn chuyến đi đã kết thúc để viết đánh giá." : "Bạn chưa có chuyến đi đã lưu.";
+      const rank = trip => trip.can_review && !trip.has_survey ? 0 : trip.is_active ? 1 : trip.is_completed ? 2 : 3;
+      const list = document.createElement("ul");
+      list.className = "trip-review-list";
+      for (const trip of [...items].sort((first, second) => rank(first) - rank(second))) {
+        const row = document.createElement("li");
+        const heading = document.createElement("strong");
+        heading.textContent = trip.title || "Chuyến đi";
+        const dates = document.createElement("small");
+        dates.textContent = [formatTripDate(trip.start_date), formatTripDate(trip.end_date), trip.is_active ? "Đang áp dụng" : ""].filter(Boolean).join(" · ");
+        const details = document.createElement("div");
+        details.append(heading, document.createElement("br"), dates);
+        const eligible = trip.can_review && !trip.has_survey;
+        const action = document.createElement(eligible ? "a" : "span");
+        if (eligible) {
+          action.className = "btn btn-primary btn-sm";
+          action.href = `survey.html?trip=${encodeURIComponent(trip.id)}`;
+        }
+        action.textContent = eligible ? "Đánh giá chuyến này" : trip.has_survey ? "Đã đánh giá" : "Chưa kết thúc";
+        row.append(details, action);
+        list.append(row);
+      }
+      notice.after(list);
+    }
+
+    async function showRatedTrip() {
+      const form = document.getElementById("survey-form-wrap");
+      const button = document.getElementById("btnSubmitSurvey");
+      const notice = document.createElement("p");
+      notice.setAttribute("role", "status");
+      notice.textContent = "Đang kiểm tra chuyến đi…";
+      form.before(notice);
+      form.hidden = true;
+      button.disabled = true;
+      try {
+        if (!ratedTripId) {
+          await chooseTrip(notice);
+          return false;
+        }
+        const response = await fetch(`/api/itinerary/saved/${encodeURIComponent(ratedTripId)}`, { headers: tripAuthorization });
+        const { itinerary, detail } = await response.json();
+        if (!response.ok || !itinerary) throw new Error(detail || "Không tìm thấy chuyến đi.");
+        if (itinerary.has_survey) throw new Error("Chuyến đi này đã được đánh giá.");
+        recapAvailable = itinerary.is_active && itinerary.is_completed;
+        if (!itinerary.can_review) throw new Error("Bạn chỉ có thể đánh giá sau khi chuyến đi kết thúc.");
+        notice.textContent = `Chuyến đi đang đánh giá: ${itinerary.title || itinerary.id}`;
+        form.hidden = false;
+        button.disabled = false;
+        return true;
+      } catch (error) {
+        notice.textContent = error.message + " ";
+        const link = document.createElement("a");
+        link.href = ratedTripId ? "survey.html" : "dashboard.html";
+        link.textContent = ratedTripId ? "Chọn chuyến đi khác" : "Về Tài khoản";
+        notice.append(link);
+        return false;
+      }
+    }
 
     // Thông báo điều hướng nhanh nếu Admin đang xem trang
     const user = SessionStorage.getUser();
@@ -630,7 +722,7 @@
         const res = await fetch("/api/survey/questions");
         questionsList = await res.json();
         renderQuestions(questionsList);
-        updateProgress(); // Khởi tạo ở 0 / 10 câu hỏi (0%)
+        updateProgress();
       } catch (e) {
         document.getElementById("questionsContainer").innerHTML = `
           <div style="text-align:center; color:var(--danger); padding:36px;">
@@ -799,9 +891,8 @@
         return;
       }
 
-      const user = SessionStorage.getUser();
       const payload = {
-        user_id: user ? user.email : "ANONYMOUS_USER",
+        trip_id: ratedTripId,
         answers: answers,
         comment: document.getElementById("surveyComment").value
       };
@@ -818,7 +909,7 @@
       try {
         const res = await fetch("/api/survey/submit", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...tripAuthorization },
           body: JSON.stringify(payload)
         });
 
@@ -828,6 +919,9 @@
           document.getElementById("successBox").style.display = "block";
           document.getElementById("displayScore").textContent = `${data.average_score} / 5.0 ⭐`;
           document.getElementById("displaySurveyId").textContent = `Mã phản hồi: ${data.survey_id}`;
+          const recapLink = document.getElementById("survey-photo-link");
+          recapLink.closest(".photo-frame-promo").style.display = recapAvailable ? "" : "none";
+          recapLink.href = `photo-frame.html?trip=${encodeURIComponent(ratedTripId)}`;
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
           alert(`❌ ${data.detail || "Không thể gửi khảo sát"}`);
@@ -841,7 +935,9 @@
       }
     });
 
-    loadQuestions();
+    showRatedTrip().then(allowed => {
+      if (allowed) loadQuestions();
+    });
   </script>
 </body>
 </html>
