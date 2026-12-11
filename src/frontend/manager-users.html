@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Người dùng | Travel Planner</title>
   <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/manager-workspace.css?v=20261211-typography">
+  <link rel="stylesheet" href="css/manager-workspace.css?v=20261211-role-dialog">
 </head>
 <body class="manager-page" data-workspace="users">
   <div class="admin-shell">
@@ -31,36 +31,42 @@
       </div>
     </aside>
   <main class="admin-workspace">
-    <div class="admin-workspace-heading">
-      <h1>Người dùng</h1>
-      <p>Tra cứu tài khoản và quản lý quyền quản trị.</p>
-    </div>
-    <section class="admin-workspace-panel" aria-label="Danh sách người dùng">
+    <section class="admin-workspace-panel admin-directory" aria-labelledby="users-title">
+      <header class="poi-overview-header">
+        <h1 id="users-title">Người dùng</h1>
+        <button type="button" id="admin-refresh" class="btn admin-btn-outline">Làm mới</button>
+      </header>
       <div class="admin-workspace-toolbar admin-users-toolbar">
-        <label>Tìm tài khoản<input type="search" id="workspace-filter" placeholder="Tên hoặc email"></label>
-        <label>Vai trò<select id="workspace-role"><option value="">Tất cả vai trò</option><option value="traveler">Du khách</option><option value="manager">Quản trị viên</option></select></label>
+        <label>Tìm kiếm<input type="search" id="workspace-filter" placeholder="Tên hoặc email"></label>
+        <label>Vai trò<select id="workspace-role"><option value="">Tất cả</option><option value="traveler">Du khách</option><option value="manager">Quản trị viên</option></select></label>
       </div>
+      <p id="workspace-status" class="admin-workspace-status" role="status">Đang tải dữ liệu…</p>
       <div class="admin-table-scroll" tabindex="0" role="region" aria-label="Bảng tài khoản">
         <table class="admin-users-table">
           <thead><tr><th scope="col">Người dùng</th><th scope="col">Email</th><th scope="col">Vai trò</th><th scope="col">Thao tác</th></tr></thead>
           <tbody id="workspace-list"></tbody>
         </table>
       </div>
-      <p id="workspace-status" class="admin-workspace-status" role="status">Đang tải dữ liệu…</p>
     </section>
   </main>
   </div>
-  <dialog id="role-dialog" class="admin-action-dialog" aria-labelledby="role-dialog-title">
+  <dialog id="role-dialog" class="admin-action-dialog role-change-dialog" aria-labelledby="role-dialog-title">
     <form method="dialog">
-      <h2 id="role-dialog-title">Đổi vai trò</h2>
-      <p id="role-dialog-user"></p>
-      <p id="role-dialog-change"></p>
-      <div class="admin-workspace-actions">
+      <header class="role-change-header">
+        <h2 id="role-dialog-title">Đổi vai trò</h2>
+        <p id="role-dialog-user"></p>
+        <p id="role-dialog-email"></p>
+      </header>
+      <dl class="role-change-comparison">
+        <div><dt>Vai trò hiện tại</dt><dd><span id="role-dialog-current" class="admin-workspace-badge"></span></dd></div>
+        <div><dt>Vai trò mới</dt><dd><span id="role-dialog-next" class="admin-workspace-badge"></span></dd></div>
+      </dl>
+      <footer class="admin-workspace-actions role-change-footer">
         <button class="btn admin-btn-outline" value="cancel" autofocus>Hủy</button>
-        <button class="btn admin-btn-primary" value="confirm">Xác nhận</button>
-      </div>
+        <button class="btn admin-btn-primary" value="confirm">Xác nhận đổi vai trò</button>
+      </footer>
     </form>
   </dialog>
-  <script type="module" src="js/manager-workspace.js"></script>
+  <script type="module" src="js/manager-workspace.js?v=20261211-role-dialog"></script>
 </body>
 </html>

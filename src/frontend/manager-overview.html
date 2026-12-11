@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tổng quan quản trị | Travel Planner</title>
   <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/manager-workspace.css?v=20261211-typography">
+  <link rel="stylesheet" href="css/manager-workspace.css?v=20261211-admin-refresh">
 </head>
 <body class="manager-page">
   <div class="admin-shell">
@@ -31,7 +31,7 @@
       </div>
     </aside>
     <main class="admin-workspace">
-      <div class="admin-workspace-heading"><h1>Tổng quan quản trị</h1></div>
+      <div class="admin-workspace-heading admin-refresh-heading"><h1>Tổng quan quản trị</h1><button type="button" id="admin-refresh" class="btn admin-btn-outline">Làm mới</button></div>
       <section class="admin-overview-grid" aria-label="Chỉ số quản trị">
         <a class="admin-overview-card" href="manager.html">
           <span>Tổng địa điểm</span><strong id="overview-places">—</strong><small>Xem địa điểm →</small>
@@ -82,6 +82,11 @@
         return;
       }
 
+      await loadOverview();
+    }
+
+    async function loadOverview() {
+      status.textContent = "Đang tải số liệu…";
       const [analytics, submissions] = await Promise.allSettled([
         loadMetric("analytics"),
         loadMetric("poi-submissions?status=pending")
@@ -100,9 +105,19 @@
         document.getElementById("overview-pending").textContent = numbers.format(submissions.value.counts.pending);
       }
       status.textContent = [analytics, submissions].some(result => result.status === "rejected")
-        ? "Một số chỉ số chưa tải được. Hãy tải lại trang để thử lại."
+        ? "Một số chỉ số chưa tải được. Hãy bấm Làm mới để thử lại."
         : "";
     }
+
+    const refreshButton = document.getElementById("admin-refresh");
+    refreshButton.addEventListener("click", async () => {
+      refreshButton.disabled = true;
+      try {
+        await loadOverview();
+      } finally {
+        refreshButton.disabled = false;
+      }
+    });
 
     initOverview();
   </script>

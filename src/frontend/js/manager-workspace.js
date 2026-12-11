@@ -58,6 +58,32 @@ let selectedStatus = "pending";
 const filterButtons = [...filter.querySelectorAll("[data-status]")];
 const filterLabels = new Map(filterButtons.map(control => [control, control.textContent]));
 
+const submissionSpaceLabels = { Indoor: "Trong nhà", Outdoor: "Ngoài trời", Both: "Trong nhà và ngoài trời" };
+const submissionDateFormat = new Intl.DateTimeFormat("vi-VN", {
+  dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh"
+});
+
+function formatSubmissionDate(value) {
+  const date = new Date(value || "");
+  return Number.isNaN(date.getTime()) ? "" : submissionDateFormat.format(date);
+}
+
+function submissionField(label, value, wide = false) {
+  return `<div${wide ? ' class="submission-note"' : ""}><dt>${label}</dt><dd>${value ? escapeText(value) : '<span class="submission-missing">Chưa cung cấp</span>'}</dd></div>`;
+}
+
+function submissionLink(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === "http:" || url.protocol === "https:") {
+      return `<div class="submission-note"><dt>Liên kết tham khảo</dt><dd><a href="${escapeText(url.href)}" target="_blank" rel="noopener noreferrer">${escapeText(url.href)}</a></dd></div>`;
+    }
+  } catch {
+    return submissionField("Liên kết tham khảo", value, true);
+  }
+  return submissionField("Liên kết tham khảo", value, true);
+}
+
 function renderSubmissions(counts) {
   for (const control of filterButtons) {
     const count = counts?.[control.dataset.status];
@@ -66,28 +92,56 @@ function renderSubmissions(counts) {
   status.textContent = items.length ? numberFormat.format(items.length) + " đề xuất" : "Không có đề xuất trong mục này.";
   list.innerHTML = items.map(item => `<details class="submission-item">
     <summary>
-      <span><strong>${escapeText(item.name)}</strong><small>${escapeText(item.city)} · ${escapeText(typeLabels[item.type] || item.type)}</small></span>
-      <span class="admin-workspace-badge">${statusLabels[item.status] || ""}</span>
+      <span class="submission-heading"><strong>${escapeText(item.name)}</strong><small>${escapeText(item.city)} · ${escapeText(typeLabels[item.type] || item.type)}</small></span>
+      <span class="admin-workspace-badge submission-status" data-status="${escapeText(item.status)}">${statusLabels[item.status] || ""}</span>
     </summary>
     <div class="submission-detail">
-      <dl>
-        <div><dt>Khu vực</dt><dd>${escapeText(item.area || "Trung tâm")}</dd></div>
-        <div><dt>Chi phí dự kiến</dt><dd>${numberFormat.format(Number(item.avg_price || 0))} ₫</dd></div>
-        <div><dt>Địa chỉ</dt><dd>${escapeText(item.new_address || "Chưa cung cấp")}</dd></div>
-        <div><dt>Người gửi</dt><dd>${escapeText(item.submitted_by_name || item.submitted_by)}</dd></div>
-        ${item.review_note ? `<div><dt>Ghi chú</dt><dd>${escapeText(item.review_note)}</dd></div>` : ""}
-      </dl>
-      ${item.status === "pending" ? `<div class="admin-workspace-actions">
-        ${button("approve", item.id, "Duyệt và thêm", true)}${button("reject", item.id, "Từ chối")}
-      </div>` : ""}
+      <div class="submission-groups">
+        <section class="submission-group">
+          <h2>Địa điểm</h2>
+          <dl>
+            ${submissionField("Thành phố", item.city)}
+            ${submissionField("Loại hình", typeLabels[item.type] || item.type)}
+            ${submissionField("Khu vực", item.area)}
+            ${submissionField("Không gian hoạt động", submissionSpaceLabels[item.weather_suitability] || item.weather_suitability)}
+            ${submissionField("Địa chỉ", item.new_address, true)}
+            ${submissionLink(item.link)}
+          </dl>
+        </section>
+        <section class="submission-group">
+          <h2>Thông tin hoạt động</h2>
+          <dl>
+            ${submissionField("Chi phí dự kiến", item.avg_price == null || item.avg_price === "" ? "" : `${numberFormat.format(item.avg_price)} ₫`)}
+            ${submissionField("Giờ mở cửa", item.open_time)}
+            ${submissionField("Giờ đóng cửa", item.close_time)}
+            ${submissionField("Điểm đánh giá", item.rating ? `${numberFormat.format(item.rating)} / 5` : "")}
+            ${submissionField("Thẻ sở thích", Array.isArray(item.vibes) ? item.vibes.join(", ") : "", true)}
+          </dl>
+        </section>
+        <section class="submission-group">
+          <h2>Thông tin gửi và duyệt</h2>
+          <dl>
+            ${submissionField("Người gửi", item.submitted_by_name || item.submitted_by)}
+            ${submissionField("Thời gian gửi", formatSubmissionDate(item.submitted_at))}
+            ${item.status !== "pending" ? submissionField("Người xử lý", item.reviewed_by) + submissionField("Thời gian xử lý", formatSubmissionDate(item.reviewed_at)) : ""}
+            ${item.review_note ? submissionField("Ghi chú xử lý", item.review_note, true) : ""}
+          </dl>
+        </section>
+      </div>
+      ${item.status === "pending" ? `<footer class="admin-workspace-actions submission-actions">
+        ${button("reject", item.id, "Từ chối")}
+        ${button("approve", item.id, "Duyệt", true)}
+      </footer>` : ""}
     </div>
   </details>`).join("");
 }
 
 function confirmRoleChange(user, nextRole) {
   const dialog = document.getElementById("role-dialog");
-  document.getElementById("role-dialog-user").textContent = [user.name, user.email].filter(Boolean).join(" · ");
-  document.getElementById("role-dialog-change").textContent = roleLabel(user.role) + " → " + roleLabel(nextRole);
+  document.getElementById("role-dialog-user").textContent = user.name || "Người dùng";
+  document.getElementById("role-dialog-email").textContent = user.email || "—";
+  document.getElementById("role-dialog-current").textContent = roleLabel(user.role);
+  document.getElementById("role-dialog-next").textContent = roleLabel(nextRole);
   dialog.returnValue = "cancel";
   dialog.showModal();
   return new Promise(resolve => {
@@ -95,8 +149,24 @@ function confirmRoleChange(user, nextRole) {
   });
 }
 
+function requestRejectionNote(submission) {
+  const dialog = document.getElementById("reject-dialog");
+  const note = document.getElementById("reject-note");
+  document.getElementById("reject-place").textContent = submission.name;
+  note.value = "";
+  dialog.returnValue = "cancel";
+  dialog.showModal();
+  return new Promise(resolve => {
+    dialog.addEventListener("close", () => {
+      resolve(dialog.returnValue === "confirm" ? note.value.trim() : null);
+    }, { once: true });
+  });
+}
+
 async function load() {
   const id = ++requestId;
+  const refreshButton = document.getElementById("admin-refresh");
+  refreshButton.disabled = true;
   status.textContent = "Đang tải dữ liệu…";
   list.replaceChildren();
   try {
@@ -108,10 +178,13 @@ async function load() {
     else renderSubmissions(data.counts);
   } catch (error) {
     if (id === requestId) status.textContent = error.message;
+  } finally {
+    if (id === requestId) refreshButton.disabled = false;
   }
 }
 
 async function init() {
+  document.getElementById("admin-refresh").addEventListener("click", load);
   try {
     const { user } = await AuthAPI.getMe();
     if (user?.role !== "manager") throw new Error();
@@ -147,9 +220,11 @@ async function init() {
       const user = items.find(item => String(item.id) === id);
       if (!user || !await confirmRoleChange(user, action)) return;
     } else if (action === "reject") {
-      note = prompt("Lý do từ chối (tùy chọn)");
+      const submission = items.find(item => String(item.id) === id);
+      if (!submission) return;
+      note = await requestRejectionNote(submission);
       if (note === null) return;
-    } else if (!confirm("Duyệt và thêm điểm này vào danh mục?")) {
+    } else if (!confirm("Duyệt và thêm điểm này vào danh sách địa điểm ?")) {
       return;
     }
     const encodedId = encodeURIComponent(id);

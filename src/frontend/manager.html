@@ -1387,7 +1387,6 @@
     .manager-page .metric-card-modern::after { display: none; }
     .manager-page .metric-label-modern { color: #334155 !important; }
     .manager-page .metric-val-modern { color: var(--manager-primary) !important; margin: 0 !important; }
-    .manager-page #stat-weather-indoor { font-size: 18px !important; }
 
     .manager-page .city-segmented,
     .manager-page .view-mode-wrap { background: var(--manager-tint) !important; }
@@ -1429,7 +1428,7 @@
       .manager-page .view-mode-wrap { flex-wrap: wrap; }
     }
   </style>
-  <link rel="stylesheet" href="css/manager-workspace.css?v=20261211-poi-form-sections">
+  <link rel="stylesheet" href="css/manager-workspace.css?v=20261211-poi-tags">
 </head>
 
 <body class="manager-page">
@@ -1460,14 +1459,12 @@
 
   <main class="manager-layout animate-fade-in">
 
-    <!-- HEADER / OPERATIONS HERO -->
-    <section class="admin-hero" aria-labelledby="manager-title">
-      <div class="admin-hero-copy">
+    <section class="poi-overview" aria-labelledby="manager-title">
+      <header class="poi-overview-header">
         <h1 id="manager-title">Địa điểm</h1>
-      </div>
-      <div class="admin-hero-actions">
-        <button type="button" class="btn btn-primary admin-add-btn" onclick="openSmartAddModal()"
-          style="padding:10px 18px; font-weight:800; display:flex; align-items:center; gap:8px;">
+        <div class="admin-refresh-actions">
+          <button type="button" id="admin-refresh" class="btn admin-btn-outline">Làm mới</button>
+        <button type="button" class="btn btn-primary admin-add-btn" onclick="openSmartAddModal()">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
             aria-hidden="true">
             <line x1="12" y1="5" x2="12" y2="19" />
@@ -1475,6 +1472,32 @@
           </svg>
           <span>Thêm địa điểm</span>
         </button>
+        </div>
+      </header>
+      <div class="poi-overview-grid">
+        <article class="poi-overview-card">
+          <h2>Tổng số địa điểm</h2>
+          <p class="poi-overview-value" id="stat-total-pois">—</p>
+          <p class="poi-overview-note poi-overview-city-lines" id="stat-pois-split"></p>
+        </article>
+        <article class="poi-overview-card">
+          <h2>Điểm đánh giá địa điểm</h2>
+          <p class="poi-overview-value"><span id="stat-avg-rating">—</span><small> / 5</small></p>
+          <p class="poi-overview-note poi-overview-city-lines" id="stat-city-ratings"></p>
+        </article>
+        <article class="poi-overview-card">
+          <h2>Không gian hoạt động</h2>
+          <dl class="poi-overview-spaces">
+            <div><dt>Trong nhà</dt><dd id="stat-weather-indoor">—</dd></div>
+            <div><dt>Ngoài trời</dt><dd id="stat-weather-outdoor">—</dd></div>
+            <div><dt>Trong nhà và ngoài trời</dt><dd id="stat-weather-both">—</dd></div>
+          </dl>
+        </article>
+        <article class="poi-overview-card">
+          <h2>Mức độ hài lòng</h2>
+          <p class="poi-overview-value"><span id="stat-satisfaction">—</span><small> / 5</small></p>
+          <p class="poi-overview-note" id="stat-survey-count"></p>
+        </article>
       </div>
     </section>
 
@@ -1528,7 +1551,7 @@
             <line x1="21" x2="16.65" y1="21" y2="16.65" />
           </svg>
           <input type="text" id="poiSearchInput" class="search-field-modern"
-            placeholder="Tìm tên, khu vực hoặc thẻ" oninput="handlePoiSearch()"
+            placeholder="Tìm tên, địa chỉ, khu vực hoặc thẻ" oninput="handlePoiSearch()"
             aria-label="Tìm kiếm địa điểm">
           </div>
         </div>
@@ -1536,7 +1559,7 @@
         <label class="poi-toolbar-field">
           <span class="poi-toolbar-label">Loại hình</span>
           <select id="poiTypeFilter" onchange="setTypeFilter(this.value)">
-            <option value="ALL">Tất cả loại hình</option>
+            <option value="ALL">Tất cả</option>
             <option value="Attraction">Tham quan</option>
             <option value="Restaurant">Ăn uống</option>
             <option value="Café">Cà phê</option>
@@ -1546,13 +1569,15 @@
         <label class="poi-toolbar-field">
           <span class="poi-toolbar-label">Không gian hoạt động</span>
           <select id="poiWeatherFilter" onchange="setWeatherFilter(this.value)">
-            <option value="ALL">Mọi không gian</option>
+            <option value="ALL">Tất cả</option>
             <option value="Indoor">Trong nhà</option>
             <option value="Outdoor">Ngoài trời</option>
           </select>
         </label>
       </div>
     </section>
+
+    <p id="poi-result-count" class="poi-result-count" role="status"></p>
 
     <!-- VIEW 1: DATA TABLE -->
     <div class="table-container-modern" id="tableViewContainer">
@@ -1582,54 +1607,6 @@
     <!-- VIEW 3: INTERACTIVE LEAFLET OPENSTREETMAP -->
     <div id="managerMapContainer"></div>
 
-    <details class="admin-summary"><summary>Thống kê địa điểm</summary>
-<!-- 4 METRIC CARDS (REAL DATA 100%) -->
-    <section class="metric-grid-4" aria-label="Thống kê cơ sở dữ liệu thực tế">
-      <!-- Card 1: Tổng số địa điểm -->
-      <div class="metric-card-modern">
-        <div class="metric-card-header">
-          <span class="metric-label-modern">Tổng số địa điểm</span>
-        </div>
-        <div class="metric-val-modern" id="stat-total-pois">--</div>
-        <div class="metric-subtext" id="stat-pois-split">
-          <span>Đang nạp dữ liệu...</span>
-        </div>
-      </div>
-
-      <!-- Card 2: Đánh giá POI trung bình (Thực tế) -->
-      <div class="metric-card-modern">
-        <div class="metric-card-header">
-          <span class="metric-label-modern">Đánh giá POI trung bình</span>
-        </div>
-        <div class="metric-val-modern" id="stat-avg-rating">--</div>
-        <div class="metric-subtext" id="stat-city-ratings">
-          <span>Tính toán từ toàn bộ POI trong database</span>
-        </div>
-      </div>
-
-      <!-- Card 3: Thống kê không gian hoạt động -->
-      <div class="metric-card-modern">
-        <div class="metric-card-header">
-          <span class="metric-label-modern">Không gian hoạt động</span>
-        </div>
-        <div class="metric-val-modern" id="stat-weather-indoor">--</div>
-        <div class="metric-subtext" id="stat-weather-breakdown">
-          <span>Đang nạp thống kê không gian</span>
-        </div>
-      </div>
-
-      <!-- Card 4: Điểm hài lòng du khách thực tế -->
-      <div class="metric-card-modern">
-        <div class="metric-card-header">
-          <span class="metric-label-modern">Hài lòng khách hàng</span>
-        </div>
-        <div class="metric-val-modern" id="stat-satisfaction">--</div>
-        <div class="metric-subtext" id="stat-survey-count">
-          <span>Dữ liệu khảo sát Likert thực</span>
-        </div>
-      </div>
-    </section>
-    </details>
   </main>
   </div>
 
@@ -1722,16 +1699,7 @@
 
         <details class="poi-edit-tags">
           <summary>Thẻ sở thích</summary>
-          <div class="poi-edit-tag-list">
-            <label><input type="checkbox" class="poi-edit-vibe" value="Chill" checked> Thư giãn</label>
-            <label><input type="checkbox" class="poi-edit-vibe" value="Nature" checked> Thiên nhiên</label>
-            <label><input type="checkbox" class="poi-edit-vibe" value="Photography" checked> Chụp ảnh</label>
-            <label><input type="checkbox" class="poi-edit-vibe" value="Culinary"> Ẩm thực</label>
-            <label><input type="checkbox" class="poi-edit-vibe" value="Cultural"> Văn hóa</label>
-            <label><input type="checkbox" class="poi-edit-vibe" value="View_Hunting"> Ngắm cảnh</label>
-            <label><input type="checkbox" class="poi-edit-vibe" value="Adventure"> Phiêu lưu</label>
-            <label><input type="checkbox" class="poi-edit-vibe" value="Luxury"> Nghỉ dưỡng</label>
-          </div>
+          <div id="poi-edit-vibe-groups"></div>
         </details>
 
         <input type="hidden" id="modal-lat">
@@ -1854,22 +1822,23 @@
 
     function renderAnalytics(data) {
       document.getElementById("stat-total-pois").textContent = data.total_pois;
-      document.getElementById("stat-pois-split").textContent = `${data.pois_by_city['Đà Lạt']} Đà Lạt · ${data.pois_by_city['Nha Trang']} Nha Trang`;
+      document.getElementById("stat-pois-split").textContent = `${data.pois_by_city['Đà Lạt']} Đà Lạt\n${data.pois_by_city['Nha Trang']} Nha Trang`;
       document.getElementById("badge-count-dalat").textContent = data.pois_by_city['Đà Lạt'];
       document.getElementById("badge-count-nhatrang").textContent = data.pois_by_city['Nha Trang'];
 
       // Đánh giá POI trung bình thực tế từ database
-      document.getElementById("stat-avg-rating").textContent = `⭐ ${data.average_poi_rating} / 5.0`;
-      document.getElementById("stat-city-ratings").textContent = `Đà Lạt: ${data.city_poi_ratings['Đà Lạt']} ⭐ · Nha Trang: ${data.city_poi_ratings['Nha Trang']} ⭐`;
+      document.getElementById("stat-avg-rating").textContent = data.average_poi_rating;
+      document.getElementById("stat-city-ratings").textContent = `Đà Lạt: ${data.city_poi_ratings['Đà Lạt']}\nNha Trang: ${data.city_poi_ratings['Nha Trang']}`;
 
       // Thống kê theo không gian hoạt động
       const w = data.weather_stats;
-      document.getElementById("stat-weather-indoor").textContent = `${w.Indoor} Trong nhà · ${w.Outdoor} Ngoài trời`;
-      document.getElementById("stat-weather-breakdown").textContent = `${w.Both} ${activitySpaceLabels.Both.toLowerCase()}`;
+      document.getElementById("stat-weather-indoor").textContent = w.Indoor;
+      document.getElementById("stat-weather-outdoor").textContent = w.Outdoor;
+      document.getElementById("stat-weather-both").textContent = w.Both;
 
       // Đánh giá phản hồi từ khách hàng thực tế (khảo sát Likert)
-      document.getElementById("stat-satisfaction").textContent = `${data.average_customer_satisfaction} / 5.0 ⭐`;
-      document.getElementById("stat-survey-count").textContent = `Tổng hợp từ ${data.total_survey_responses} phản hồi khảo sát thật`;
+      document.getElementById("stat-satisfaction").textContent = data.average_customer_satisfaction;
+      document.getElementById("stat-survey-count").textContent = `${data.total_survey_responses} phản hồi khảo sát`;
     }
 
     // 1. NẠP DỮ LIỆU THỐNG KÊ (KPIs 100% THỰC TẾ)
@@ -1919,18 +1888,25 @@
     };
 
     // 4. NẠP DANH SÁCH POIs TỪ SERVER
+    let poiRequestId = 0;
     async function loadPois() {
+      const requestId = ++poiRequestId;
+      const city = currentCity;
       const tbody = document.getElementById("poi-table-body");
       tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:36px; color:var(--slate-400);">Đang tải danh sách ${currentCity}...</td></tr>`;
 
       try {
-        const res = await managerFetch(`/api/manager/pois?city=${encodeURIComponent(currentCity)}`);
+        const res = await managerFetch(`/api/manager/pois?city=${encodeURIComponent(city)}`);
         if (res.ok) {
-          allCurrentPois = await res.json();
+          const places = await res.json();
+          if (requestId !== poiRequestId) return;
+          allCurrentPois = places;
           applyFilterAndRender();
           return;
         }
       } catch (err) { }
+
+      if (requestId !== poiRequestId) return;
 
       // Fallback tức thì khi mở file cục bộ hoặc không có máy chủ
       if (EMBEDDED_POIS[currentCity]) {
@@ -1957,8 +1933,82 @@
       applyFilterAndRender();
     };
 
+    const poiVibeGroups = [
+      ["Thiên nhiên và khám phá", [
+        ["Nature", "Thiên nhiên", ["Natural"]], ["Sightseeing", "Tham quan"],
+        ["View_Hunting", "Ngắm cảnh"], ["Sunrise-view", "Ngắm bình minh"],
+        ["Photography", "Chụp ảnh"], ["Adventure", "Phiêu lưu"]
+      ]],
+      ["Ẩm thực và văn hóa", [
+        ["Culinary", "Ẩm thực"], ["Local_Food", "Ẩm thực địa phương"],
+        ["Sweet", "Món ngọt"], ["Cultural", "Văn hóa"], ["Historical", "Lịch sử"],
+        ["Traditional", "Truyền thống"], ["Artistic", "Nghệ thuật"], ["Vintage", "Hoài cổ"]
+      ]],
+      ["Phong cách chuyến đi", [
+        ["Chill", "Thư giãn", ["Relaxation", "Relaxing"]], ["Healing", "Chữa lành"],
+        ["Luxury", "Nghỉ dưỡng cao cấp"], ["Budget_Friendly", "Tiết kiệm"],
+        ["Romantic", "Lãng mạn"], ["Cozy", "Ấm cúng"], ["Casual", "Thoải mái"],
+        ["Playful", "Vui chơi"], ["Trending", "Thịnh hành"], ["Vibrant", "Sôi động"]
+      ]]
+    ];
+    const poiVibesByCode = new Map(poiVibeGroups.flatMap(([, options]) =>
+      options.flatMap(([code, label, aliases = []]) =>
+        [code, ...aliases].map(value => [value, { code, label }])
+      )
+    ));
+
+    function poiVibeLabel(code) {
+      return poiVibesByCode.get(code)?.label || code;
+    }
+
+    function renderPoiVibeOptions(vibes) {
+      const selected = new Set(vibes.map(vibe => poiVibesByCode.get(vibe)?.code || vibe));
+      const container = document.getElementById("poi-edit-vibe-groups");
+      const legacyOptions = [...selected].filter(code => !poiVibesByCode.has(code)).map(code => [code, code]);
+      const groups = legacyOptions.length ? [...poiVibeGroups, ["Thẻ khác", legacyOptions]] : poiVibeGroups;
+      container.replaceChildren();
+      for (const [title, options] of groups) {
+        const group = document.createElement("fieldset");
+        group.className = "poi-vibe-group";
+        const legend = document.createElement("legend");
+        legend.textContent = title;
+        const list = document.createElement("div");
+        list.className = "poi-edit-tag-list";
+        const ordered = [...options].sort(([a], [b]) => Number(selected.has(b)) - Number(selected.has(a)));
+        for (const [code, label] of ordered) {
+          const wrapper = document.createElement("label");
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.className = "poi-edit-vibe";
+          checkbox.value = code;
+          checkbox.checked = selected.has(code);
+          wrapper.append(checkbox, label);
+          list.append(wrapper);
+        }
+        group.append(legend, list);
+        container.append(group);
+      }
+    }
+
+    function resolveSavedPoiVibes(selected, existing) {
+      return selected.flatMap(code => {
+        const originalCodes = existing.filter(value => (poiVibesByCode.get(value)?.code || value) === code);
+        return originalCodes.length ? originalCodes : [code];
+      });
+    }
+
+    function normalizePoiSearch(value) {
+      return String(value ?? "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/\p{M}/gu, "")
+        .replace(/đ/g, "d")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    }
+
     function applyFilterAndRender() {
-      const q = (document.getElementById("poiSearchInput").value || "").trim().toLowerCase();
+      const q = normalizePoiSearch(document.getElementById("poiSearchInput").value);
       let filtered = allCurrentPois.filter(p => {
         // Lọc Type
         if (currentTypeFilter !== "ALL" && p.type !== currentTypeFilter) return false;
@@ -1969,15 +2019,18 @@
         }
         // Tìm kiếm
         if (q) {
-          const matchName = (p.name || "").toLowerCase().includes(q);
-          const matchArea = (p.area || "").toLowerCase().includes(q);
-          const matchAddr = (p.new_address || "").toLowerCase().includes(q);
-          const matchVibes = (p.vibes || []).some(v => v.toLowerCase().includes(q));
-          if (!matchName && !matchArea && !matchAddr && !matchVibes) return false;
+          const vibes = p.vibes || [];
+          const searchableFields = [
+            p.name, p.area, formatAreaDisplay(p.area), p.new_address, p.old_address,
+            ...vibes, ...vibes.map(poiVibeLabel)
+          ];
+          if (!searchableFields.some(value => normalizePoiSearch(value).includes(q))) return false;
         }
         return true;
       });
 
+      document.getElementById("poi-result-count").textContent =
+        `${filtered.length.toLocaleString("vi-VN")} địa điểm phù hợp`;
       renderTableView(filtered);
       renderCardsView(filtered);
       if (currentViewMode === "map") {
@@ -2154,7 +2207,7 @@
         ? "Chưa có đánh giá" : Number(place.rating).toLocaleString("vi-VN") + " / 5";
       const tags = document.getElementById("poi-details-tags");
       tags.replaceChildren();
-      for (const tag of new Set(place.vibes || [])) {
+      for (const tag of new Set((place.vibes || []).map(poiVibeLabel))) {
         const chip = document.createElement("span");
         chip.className = "admin-workspace-badge";
         chip.textContent = tag;
@@ -2197,6 +2250,7 @@
         ? "Ví dụ: 12 Lê Đại Hành, Phường 1, Đà Lạt"
         : "Ví dụ: 78 Trần Phú, Phường Lộc Thọ, Nha Trang";
       populateAreaOptions(currentCity);
+      renderPoiVibeOptions(["Chill", "Nature", "Photography"]);
       showPoiEditor(modal, "Thêm địa điểm");
     };
 
@@ -2223,9 +2277,7 @@
       document.getElementById("modal-lng").value = p.lng ?? "";
       selectModalType(p.type);
       document.getElementById("modal-weather").value = p.weather_suitability || "Both";
-      document.querySelectorAll(".poi-edit-vibe").forEach(chip => {
-        chip.checked = (p.vibes || []).includes(chip.value);
-      });
+      renderPoiVibeOptions(p.vibes || []);
       const priceInput = document.getElementById("modal-price");
       priceInput.value = p.avg_price ?? 0;
       document.getElementById("modal-rating").value = p.rating ?? "";
@@ -2297,10 +2349,7 @@
       const selectedVibes = Array.from(document.querySelectorAll(".poi-edit-vibe:checked"), input => input.value);
 
       const original = allCurrentPois.find(item => Number(item.stt) === editingPoiStt);
-      const editableVibes = new Set(Array.from(document.querySelectorAll(".poi-edit-vibe"), input => input.value));
-      const savedVibes = original
-        ? [...(original.vibes || []).filter(vibe => !editableVibes.has(vibe)), ...selectedVibes]
-        : selectedVibes;
+      const savedVibes = resolveSavedPoiVibes(selectedVibes, original?.vibes || []);
       const payload = {
         city: city,
         name: name,
@@ -2380,6 +2429,16 @@
     });
 
     // Khởi chạy ban đầu
+    const refreshButton = document.getElementById("admin-refresh");
+    refreshButton.addEventListener("click", async () => {
+      refreshButton.disabled = true;
+      try {
+        await Promise.all([loadAnalytics(), loadPois()]);
+      } finally {
+        refreshButton.disabled = false;
+      }
+    });
+
     loadAnalytics();
     loadPois();
   </script>

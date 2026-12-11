@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Duyệt đề xuất | Travel Planner</title>
   <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/manager-workspace.css?v=20261211-typography">
+  <link rel="stylesheet" href="css/manager-workspace.css?v=20261211-admin-refresh">
 </head>
 <body class="manager-page" data-workspace="submissions">
   <div class="admin-shell">
@@ -31,11 +31,11 @@
       </div>
     </aside>
   <main class="admin-workspace">
-    <div class="admin-workspace-heading">
-      <h1>Duyệt đề xuất</h1>
-      <p>Xem xét địa điểm do du khách gửi trước khi thêm vào danh mục.</p>
-    </div>
-    <section class="admin-workspace-panel" aria-label="Danh sách duyệt đề xuất">
+    <section class="admin-workspace-panel" aria-labelledby="submissions-title">
+      <header class="poi-overview-header">
+        <h1 id="submissions-title">Duyệt đề xuất</h1>
+        <button type="button" id="admin-refresh" class="btn admin-btn-outline">Làm mới</button>
+      </header>
       <div class="admin-workspace-toolbar" id="workspace-filter" role="group" aria-label="Lọc theo trạng thái">
         <button type="button" data-status="pending" aria-pressed="true">Chờ duyệt</button>
         <button type="button" data-status="approved" aria-pressed="false">Đã duyệt</button>
@@ -47,6 +47,19 @@
     </section>
   </main>
   </div>
-  <script type="module" src="js/manager-workspace.js"></script>
+  <dialog id="reject-dialog" class="admin-action-dialog submission-reject-dialog"
+    aria-labelledby="reject-title" aria-describedby="reject-place">
+    <form method="dialog">
+      <h2 id="reject-title">Từ chối đề xuất</h2>
+      <p id="reject-place"></p>
+      <label for="reject-note">Lý do từ chối <span>(tùy chọn)</span></label>
+      <textarea id="reject-note" rows="4" placeholder="Ví dụ: Cần bổ sung địa chỉ cụ thể" autofocus></textarea>
+      <div class="admin-workspace-actions">
+        <button type="submit" value="cancel" class="btn admin-btn-outline">Hủy</button>
+        <button type="submit" value="confirm" class="btn admin-btn-primary submission-reject-confirm">Xác nhận từ chối</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="js/manager-workspace.js?v=20261211-admin-refresh"></script>
 </body>
 </html>
