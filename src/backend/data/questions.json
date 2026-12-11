@@ -68,5 +68,135 @@
     "tag": "Recommendation",
     "group": "Nhóm 3: Mức độ hài lòng của người dùng",
     "options": ["Chắc chắn không", "Có lẽ không", "Chưa chắc chắn", "Có thể có", "Chắc chắn có"]
+  },
+  {
+    "id": "Q11",
+    "text": "Lịch trình phù hợp với sở thích và phong cách du lịch mà tôi đã chọn.",
+    "tag": "Style_Match",
+    "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+    "options": [
+      "Hoàn toàn không đồng ý",
+      "Không đồng ý",
+      "Trung lập",
+      "Đồng ý",
+      "Hoàn toàn đồng ý"
+    ]
+  },
+  {
+    "id": "Q12",
+    "text": "Thứ tự các địa điểm trong ngày hợp lý, hầu như không phải đi vòng lại.",
+    "tag": "Route_Order",
+    "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+    "options": [
+      "Hoàn toàn không đồng ý",
+      "Không đồng ý",
+      "Trung lập",
+      "Đồng ý",
+      "Hoàn toàn đồng ý"
+    ]
+  },
+  {
+    "id": "Q13",
+    "text": "Thời gian dành cho mỗi địa điểm vừa đủ, không quá gấp cũng không quá dư.",
+    "tag": "Visit_Duration",
+    "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+    "options": [
+      "Hoàn toàn không đồng ý",
+      "Không đồng ý",
+      "Trung lập",
+      "Đồng ý",
+      "Hoàn toàn đồng ý"
+    ]
+  },
+  {
+    "id": "Q14",
+    "text": "Quãng đường và thời gian di chuyển giữa các điểm trong ngày là chấp nhận được.",
+    "tag": "Travel_Time",
+    "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+    "options": [
+      "Hoàn toàn không đồng ý",
+      "Không đồng ý",
+      "Trung lập",
+      "Đồng ý",
+      "Hoàn toàn đồng ý"
+    ]
+  },
+  {
+    "id": "Q15",
+    "text": "Chi phí dự kiến sát thực tế và nằm trong ngân sách tôi đã đặt ra.",
+    "tag": "Budget_Fit",
+    "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+    "options": [
+      "Hoàn toàn không đồng ý",
+      "Không đồng ý",
+      "Trung lập",
+      "Đồng ý",
+      "Hoàn toàn đồng ý"
+    ]
+  },
+  {
+    "id": "Q16",
+    "text": "Các quán ăn / bữa ăn được gợi ý phù hợp với khẩu vị và ngân sách của nhóm.",
+    "tag": "Dining_Fit",
+    "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+    "options": [
+      "Hoàn toàn không đồng ý",
+      "Không đồng ý",
+      "Trung lập",
+      "Đồng ý",
+      "Hoàn toàn đồng ý"
+    ]
+  },
+  {
+    "id": "Q17",
+    "text": "Nơi lưu trú và phương tiện di chuyển được gợi ý phù hợp với nhu cầu của tôi.",
+    "tag": "Stay_Transport_Fit",
+    "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+    "options": [
+      "Hoàn toàn không đồng ý",
+      "Không đồng ý",
+      "Trung lập",
+      "Đồng ý",
+      "Hoàn toàn đồng ý"
+    ]
+  },
+  {
+    "id": "Q18",
+    "text": "Lịch trình cân đối giữa tham quan, ăn uống và nghỉ ngơi trong từng ngày.",
+    "tag": "Daily_Balance",
+    "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+    "options": [
+      "Hoàn toàn không đồng ý",
+      "Không đồng ý",
+      "Trung lập",
+      "Đồng ý",
+      "Hoàn toàn đồng ý"
+    ]
+  },
+  {
+    "id": "Q19",
+    "text": "Tính năng đổi địa điểm / duyệt khung giờ giúp tôi tùy chỉnh lịch trình dễ dàng.",
+    "tag": "Customization",
+    "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+    "options": [
+      "Hoàn toàn không đồng ý",
+      "Không đồng ý",
+      "Trung lập",
+      "Đồng ý",
+      "Hoàn toàn đồng ý"
+    ]
+  },
+  {
+    "id": "Q20",
+    "text": "Tôi sẵn sàng dùng lịch trình này (hoặc chỉnh sửa nhẹ) cho chuyến đi thật.",
+    "tag": "Plan_Adoption",
+    "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+    "options": [
+      "Hoàn toàn không đồng ý",
+      "Không đồng ý",
+      "Trung lập",
+      "Đồng ý",
+      "Hoàn toàn đồng ý"
+    ]
   }
 ]

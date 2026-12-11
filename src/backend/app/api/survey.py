@@ -1,7 +1,7 @@
 """API Router cho tính năng Khảo Sát & Đánh Giá Chất Lượng Thuật Toán (Survey Loop - F10 / ft4).
 
 Hỗ trợ:
-- GET  /api/survey/questions: Lấy bộ 10 câu hỏi chuẩn hóa Likert 1-5
+- GET  /api/survey/questions: Lấy bộ câu hỏi chuẩn hóa Likert 1-5
 - POST /api/survey/submit: Ghi nhận kết quả khảo sát đồng thời vào JSON và CSV (UTF-8 BOM)
 """
 
@@ -11,8 +11,10 @@ import os
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
+from src.backend.app.api.auth import get_current_user_from_token
+from src.backend.app.api.itinerary import _saved_transaction, get_owned_saved_itinerary
 
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
 QUESTIONS_FILE = DATA_DIR / "questions.json"
@@ -22,7 +24,7 @@ SURVEY_CSV_FILE = DATA_DIR / "survey_responses.csv"
 router = APIRouter(prefix="/api/survey", tags=["Survey & Feedback Loop"])
 
 class SurveySubmitPayload(BaseModel):
-    user_id: Optional[str] = Field("ANONYMOUS", description="Mã người dùng hoặc email")
+    trip_id: Optional[str] = None
     answers: Dict[str, int] = Field(..., description="Từ điển câu trả lời: {'Q1': 5, 'Q2': 4, ...}")
     comment: Optional[str] = Field("", description="Ý kiến đóng góp phản hồi")
 
@@ -40,16 +42,26 @@ def load_questions_data() -> List[Dict[str, Any]]:
 
 @router.get("/questions")
 def get_survey_questions() -> List[Dict[str, Any]]:
-    """Trả về bộ 10 câu hỏi chuẩn hóa Likert."""
+    """Trả về bộ câu hỏi chuẩn hóa Likert."""
     return load_questions_data()
 
 @router.post("/submit")
-def submit_survey_response(payload: SurveySubmitPayload) -> Dict[str, Any]:
+@_saved_transaction
+def submit_survey_response(payload: SurveySubmitPayload, user=Depends(get_current_user_from_token)) -> Dict[str, Any]:
     """Tiếp nhận câu trả lời khảo sát và ghi nhận vào cả JSON và CSV."""
+    trip_id = (payload.trip_id or "").strip()
+    if not trip_id:
+        raise HTTPException(400, "Hãy chọn một chuyến đi đã kết thúc trong trang Tài khoản để đánh giá.")
+    trip = get_owned_saved_itinerary(trip_id, user)
+    if trip["has_survey"]:
+        raise HTTPException(409, "Chuyến đi này đã được đánh giá.")
+    if not trip["can_review"]:
+        raise HTTPException(403, "Bạn chỉ có thể đánh giá sau khi chuyến đi kết thúc.")
+    author = user.get("email") or str(user["id"])
     questions = load_questions_data()
     q_map = {q["id"]: q for q in questions}
 
-    if len(payload.answers) < len(questions):
+    if set(payload.answers) != set(q_map):
         raise HTTPException(
             status_code=400,
             detail=f"Vui lòng trả lời đầy đủ tất cả {len(questions)} câu hỏi khảo sát!"
@@ -78,12 +90,14 @@ def submit_survey_response(payload: SurveySubmitPayload) -> Dict[str, Any]:
 
     survey_entry = {
         "survey_id": survey_id,
-        "user_id": payload.user_id,
+        "user_id": author,
         "timestamp": timestamp,
         "average_score": avg_score,
         "comment": payload.comment or "",
         "responses": formatted_responses
     }
+
+    survey_entry.update(trip_id=trip["id"], trip_title=trip.get("title", ""))
 
     # 1. Ghi tệp JSON
     json_data = []
@@ -100,24 +114,38 @@ def submit_survey_response(payload: SurveySubmitPayload) -> Dict[str, Any]:
     with open(SURVEY_JSON_FILE, "w", encoding="utf-8") as f:
         json.dump(json_data, f, ensure_ascii=False, indent=2)
 
-    # 2. Ghi tệp CSV (UTF-8 BOM để Excel hiển thị tiếng Việt không lỗi font)
-    file_exists = SURVEY_CSV_FILE.exists()
-    with open(SURVEY_CSV_FILE, "a", newline="", encoding="utf-8-sig") as f:
-        writer = csv.writer(f)
-        if not file_exists:
-            header = ["Survey_ID", "User_ID", "Timestamp", "Average_Score", "Comment"]
-            for q in questions:
-                header.append(f"{q['id']}_{q.get('tag', '')}")
-            writer.writerow(header)
+    # Bổ sung cột mới khi bộ câu hỏi được mở rộng. Các phản hồi cũ để trống phần bổ sung.
+    header = ["Survey_ID", "User_ID", "Timestamp", "Average_Score", "Comment"]
+    header += [f"{q['id']}_{q.get('tag', '')}" for q in questions]
+    row = [survey_id, author, timestamp, avg_score, payload.comment or ""]
+    row += [payload.answers[q["id"]] for q in questions]
+    existing_header = []
+    if SURVEY_CSV_FILE.exists():
+        with SURVEY_CSV_FILE.open(newline="", encoding="utf-8-sig") as f:
+            existing_header = next(csv.reader(f), [])
 
-        row = [survey_id, payload.user_id, timestamp, avg_score, payload.comment or ""]
-        for q in questions:
-            row.append(payload.answers.get(q["id"], ""))
-        writer.writerow(row)
+    if existing_header and existing_header != header:
+        with SURVEY_CSV_FILE.open(newline="", encoding="utf-8-sig") as f:
+            previous_rows = list(csv.DictReader(f))
+        merged_header = list(dict.fromkeys(existing_header + header))
+        temporary = SURVEY_CSV_FILE.with_suffix(".tmp")
+        with temporary.open("w", newline="", encoding="utf-8-sig") as f:
+            writer = csv.DictWriter(f, fieldnames=merged_header)
+            writer.writeheader()
+            writer.writerows(previous_rows)
+            writer.writerow(dict(zip(header, row)))
+        temporary.replace(SURVEY_CSV_FILE)
+    else:
+        with SURVEY_CSV_FILE.open("a", newline="", encoding="utf-8-sig") as f:
+            writer = csv.writer(f)
+            if not existing_header:
+                writer.writerow(header)
+            writer.writerow(row)
 
     return {
         "status": "success",
         "message": "Cảm ơn bạn! Đã lưu kết quả đánh giá thành công để tối ưu thuật toán.",
         "survey_id": survey_id,
+        "trip_title": survey_entry["trip_title"],
         "average_score": avg_score
     }

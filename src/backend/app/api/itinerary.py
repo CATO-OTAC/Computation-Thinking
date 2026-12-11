@@ -1,14 +1,18 @@
 import inspect
 import json
 import uuid
+from functools import wraps
+from threading import RLock
+from zoneinfo import ZoneInfo
 from datetime import datetime, date
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
 import src.backend.app.algorithms.planner as planner_algo
+from src.backend.app.api.auth import get_current_user_from_token
 
 
 router = APIRouter(prefix="/api/itinerary", tags=["Itinerary"])
@@ -17,6 +21,7 @@ CURRENT_FILE = Path(__file__).resolve()
 BACKEND_DIR = CURRENT_FILE.parents[2]
 DATA_DIR = BACKEND_DIR / "data"
 SAVED_ITINERARIES_FILE = DATA_DIR / "saved_itineraries.json"
+SURVEY_RESPONSES_FILE = DATA_DIR / "survey_responses.json"
 
 
 class GenerateItineraryRequest(BaseModel):
@@ -41,6 +46,7 @@ class GenerateItineraryRequest(BaseModel):
 
 class SaveItineraryRequest(BaseModel):
     user_id: str = Field(...)
+    activate: bool = False
     user_name: Optional[str] = Field("Khách du lịch")
     title: Optional[str] = Field(None)
     itinerary_data: Dict[str, Any] = Field(...)
@@ -56,25 +62,42 @@ def _read_saved_itineraries() -> List[Dict[str, Any]]:
     if not SAVED_ITINERARIES_FILE.exists():
         return []
     try:
-        with open(SAVED_ITINERARIES_FILE, "r", encoding="utf-8") as f:
-            content = json.load(f)
-            if isinstance(content, list):
-                return content
-            if isinstance(content, dict) and "items" in content:
-                return content["items"]
-            return []
-    except Exception:
-        return []
+        content = json.loads(SAVED_ITINERARIES_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise HTTPException(503, "Tạm thời không đọc được dữ liệu lịch trình đã lưu.") from exc
+    if isinstance(content, dict):
+        content = content.get("items")
+    if not isinstance(content, list):
+        raise HTTPException(503, "Dữ liệu lịch trình đã lưu có định dạng không hợp lệ.")
+    return content
+
+
+TRIP_TIMEZONE = ZoneInfo("Asia/Ho_Chi_Minh")
+_saved_lock = RLock()
+
+
+def _saved_transaction(function):
+    @wraps(function)
+    def locked(*args, **kwargs):
+        with _saved_lock:
+            return function(*args, **kwargs)
+    return locked
 
 
 def _write_saved_itineraries(items: List[Dict[str, Any]]) -> None:
     SAVED_ITINERARIES_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(SAVED_ITINERARIES_FILE, "w", encoding="utf-8") as f:
-        json.dump(items, f, ensure_ascii=False, indent=2)
+    temporary = SAVED_ITINERARIES_FILE.with_name(f".saved-{uuid.uuid4().hex}.tmp")
+    try:
+        temporary.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+        temporary.replace(SAVED_ITINERARIES_FILE)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
-def _evaluate_trip_status(end_date_str: str) -> Dict[str, Any]:
-    today = date.today()
+def _evaluate_trip_status(end_date_str: str, ended_at=None) -> Dict[str, Any]:
+    if ended_at:
+        return {"is_completed": True, "can_review": True, "days_remaining": 0}
+    today = datetime.now(TRIP_TIMEZONE).date()
     try:
         end_dt = datetime.strptime(str(end_date_str)[:10], "%Y-%m-%d").date()
     except ValueError:
@@ -185,7 +208,9 @@ def create_itinerary(payload: GenerateItineraryRequest):
 
 
 @router.post("/save")
-def save_itinerary(payload: SaveItineraryRequest):
+@_saved_transaction
+def save_itinerary(payload: SaveItineraryRequest, user=Depends(get_current_user_from_token)):
+    owner = _require_owner(user, payload.user_id)
     if not payload.user_id or not payload.user_id.strip():
         raise HTTPException(status_code=401, detail="Bạn cần đăng nhập để lưu lịch trình.")
 
@@ -204,7 +229,8 @@ def save_itinerary(payload: SaveItineraryRequest):
     record = {
         "id": new_id,
         "share_code": share_code,
-        "user_id": payload.user_id.strip(),
+        "user_id": owner,
+        "is_active": payload.activate,
         "user_name": payload.user_name,
         "title": default_title,
         "created_at": datetime.now().isoformat(timespec="seconds"),
@@ -221,6 +247,8 @@ def save_itinerary(payload: SaveItineraryRequest):
     }
 
     items = _read_saved_itineraries()
+    if payload.activate:
+        _activate_trip(items, owner, record)
     items.insert(0, record)
     _write_saved_itineraries(items)
 
@@ -231,15 +259,47 @@ def save_itinerary(payload: SaveItineraryRequest):
     }
 
 
+def _surveyed_trip_ids() -> set[str]:
+    try:
+        with SURVEY_RESPONSES_FILE.open(encoding="utf-8") as file:
+            responses = json.load(file)
+    except (OSError, ValueError):
+        return set()
+    if not isinstance(responses, list):
+        return set()
+    return {
+        str(response["trip_id"])
+        for response in responses
+        if isinstance(response, dict) and response.get("trip_id")
+    }
+
+
 @router.get("/saved")
-def list_saved_itineraries(user_id: str = Query(...)):
+def list_saved_itineraries(user_id: Optional[str] = Query(None), user=Depends(get_current_user_from_token)):
+    user_id = _require_owner(user, user_id)
     items = _read_saved_itineraries()
+    surveyed = _surveyed_trip_ids()
     user_items = []
     for item in items:
         if str(item.get("user_id")) == str(user_id):
-            status_info = _evaluate_trip_status(item.get("end_date", ""))
-            user_items.append({**item, **status_info})
+            status_info = _evaluate_trip_status(item.get("end_date", ""), item.get("ended_at"))
+            user_items.append({**item, **status_info, "has_survey": str(item.get("id")) in surveyed})
     return {"items": user_items}
+
+
+def get_owned_saved_itinerary(itinerary_id: str, user: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    if not user:
+        raise HTTPException(401, "Bạn cần đăng nhập.")
+    for item in _read_saved_itineraries():
+        if item.get("id") == itinerary_id and str(item.get("user_id")) == str(user["id"]):
+            return {**item, **_evaluate_trip_status(item.get("end_date", ""), item.get("ended_at")),
+                    "has_survey": itinerary_id in _surveyed_trip_ids()}
+    raise HTTPException(404, "Không tìm thấy lịch trình đã lưu.")
+
+
+@router.get("/saved/{itinerary_id}")
+def get_saved_itinerary(itinerary_id: str, user=Depends(get_current_user_from_token)):
+    return {"itinerary": get_owned_saved_itinerary(itinerary_id, user)}
 
 
 @router.get("/shared/{share_code}")
@@ -247,13 +307,16 @@ def get_shared_itinerary(share_code: str):
     items = _read_saved_itineraries()
     for item in items:
         if str(item.get("share_code", "")).upper() == share_code.strip().upper():
-            status_info = _evaluate_trip_status(item.get("end_date", ""))
-            return {"success": True, "itinerary": {**item, **status_info}}
+            public = {key: value for key, value in item.items()
+                      if key not in {"is_active", "ended_at", "check_ins", "user_id", "review"}}
+            return {"success": True, "itinerary": {**public, **_evaluate_trip_status(item.get("end_date", ""))}}
     raise HTTPException(status_code=404, detail="Không tìm thấy lịch trình được chia sẻ.")
 
 
 @router.delete("/{itinerary_id}")
-def delete_itinerary(itinerary_id: str, user_id: str = Query(...)):
+@_saved_transaction
+def delete_itinerary(itinerary_id: str, user_id: str = Query(...), user=Depends(get_current_user_from_token)):
+    user_id = _require_owner(user, user_id)
     items = _read_saved_itineraries()
     new_items = []
     deleted = False
@@ -271,11 +334,13 @@ def delete_itinerary(itinerary_id: str, user_id: str = Query(...)):
 
 
 @router.post("/{itinerary_id}/review")
-def submit_itinerary_review(itinerary_id: str, payload: ReviewItineraryRequest):
+@_saved_transaction
+def submit_itinerary_review(itinerary_id: str, payload: ReviewItineraryRequest, user=Depends(get_current_user_from_token)):
+    owner = _require_owner(user, payload.user_id)
     items = _read_saved_itineraries()
     target_idx = -1
     for idx, item in enumerate(items):
-        if item.get("id") == itinerary_id and str(item.get("user_id")) == str(payload.user_id):
+        if item.get("id") == itinerary_id and str(item.get("user_id")) == owner:
             target_idx = idx
             break
 
@@ -283,7 +348,7 @@ def submit_itinerary_review(itinerary_id: str, payload: ReviewItineraryRequest):
         raise HTTPException(status_code=404, detail="Không tìm thấy lịch trình cần đánh giá.")
 
     target = items[target_idx]
-    status_info = _evaluate_trip_status(target.get("end_date", ""))
+    status_info = _evaluate_trip_status(target.get("end_date", ""), target.get("ended_at"))
     if not status_info["can_review"]:
         raise HTTPException(
             status_code=403,
@@ -303,3 +368,210 @@ def submit_itinerary_review(itinerary_id: str, payload: ReviewItineraryRequest):
         "message": "Cảm ơn bạn đã gửi đánh giá chuyến đi!",
         "itinerary": {**target, **status_info},
     }
+
+
+def _require_owner(user, requested_id=None) -> str:
+    if not user:
+        raise HTTPException(401, "Bạn cần đăng nhập.")
+    owner = str(user["id"])
+    if requested_id is not None and str(requested_id) != owner:
+        raise HTTPException(403, "Bạn không có quyền truy cập lịch trình này.")
+    return owner
+
+
+def _activate_trip(items, owner, target):
+    for item in items:
+        if str(item.get("user_id")) == owner and item.get("is_active"):
+            item["is_active"] = False
+    target["is_active"] = True
+
+
+def _owned_record(items, owner, itinerary_id):
+    for item in items:
+        if str(item.get("user_id")) == owner and item.get("id") == itinerary_id:
+            return item
+    raise HTTPException(404, "Không tìm thấy lịch trình đã lưu.")
+
+
+@router.put("/saved/{itinerary_id}/active")
+@_saved_transaction
+def activate_saved_trip(itinerary_id: str, user=Depends(get_current_user_from_token)):
+    owner = _require_owner(user)
+    items = _read_saved_itineraries()
+    target = _owned_record(items, owner, itinerary_id)
+    _activate_trip(items, owner, target)
+    _write_saved_itineraries(items)
+    return {"itinerary": get_owned_saved_itinerary(itinerary_id, user)}
+
+
+@router.put("/saved/{itinerary_id}/finish")
+@_saved_transaction
+def finish_saved_trip(itinerary_id: str, user=Depends(get_current_user_from_token)):
+    items = _read_saved_itineraries()
+    trip = _owned_record(items, _require_owner(user), itinerary_id)
+    if not trip.get("is_active"):
+        raise HTTPException(409, "Hãy áp dụng lịch trình trước.")
+    if not _evaluate_trip_status(trip.get("end_date", ""), trip.get("ended_at"))["is_completed"]:
+        trip["ended_at"] = datetime.now(TRIP_TIMEZONE).isoformat()
+        _write_saved_itineraries(items)
+    return {"itinerary": get_owned_saved_itinerary(itinerary_id, user)}
+
+
+class TripCheckIns(BaseModel):
+    places: List[str] = Field(default_factory=list, max_length=100)
+
+
+def _recap_places(trip):
+    return list(dict.fromkeys(
+        str(activity["place"]["name"])
+        for day in trip["itinerary_data"].get("daily_itinerary", [])
+        for activity in day.get("activities", [])
+        if activity.get("role") != "REST" and (activity.get("place") or {}).get("name")
+    ))
+
+
+def _trip_recap(trip):
+    if not trip.get("is_active") or not _evaluate_trip_status(trip.get("end_date", ""), trip.get("ended_at"))["is_completed"]:
+        raise HTTPException(409, "Frame chỉ mở khi chuyến đi đang áp dụng đã kết thúc.")
+    end_date = (trip.get("ended_at") or trip.get("end_date") or "")[:10]
+    start_date = trip.get("start_date") or ""
+    return {
+        "title": trip.get("title"), "start_date": start_date if start_date <= end_date else "",
+        "end_date": end_date,
+        "places": _recap_places(trip), "check_ins": trip.get("check_ins", []),
+    }
+
+
+@router.get("/saved/{itinerary_id}/recap")
+def read_trip_recap(itinerary_id: str, user=Depends(get_current_user_from_token)):
+    return _trip_recap(get_owned_saved_itinerary(itinerary_id, user))
+
+
+@router.put("/saved/{itinerary_id}/recap")
+@_saved_transaction
+def save_trip_check_ins(itinerary_id: str, payload: TripCheckIns, user=Depends(get_current_user_from_token)):
+    items = _read_saved_itineraries()
+    trip = _owned_record(items, _require_owner(user), itinerary_id)
+    recap = _trip_recap(trip)
+    if not set(payload.places).issubset(recap["places"]):
+        raise HTTPException(422, "Chỉ có thể check-in địa điểm thuộc lịch trình.")
+    trip["check_ins"] = list(dict.fromkeys(payload.places))
+    _write_saved_itineraries(items)
+    return _trip_recap(trip)
+
+
+@router.get("/saved/{itinerary_id}/weather")
+def get_trip_weather(itinerary_id: str, user=Depends(get_current_user_from_token)):
+    from src.backend.app.api.trip_weather import forecast_for_trip
+
+    trip = get_owned_saved_itinerary(itinerary_id, user)
+    if not trip.get("is_active"):
+        raise HTTPException(409, "Trợ lý thời tiết chỉ theo dõi lịch trình đang áp dụng.")
+    if trip["is_completed"]:
+        return {"status": "completed"}
+    return forecast_for_trip(trip, datetime.now(TRIP_TIMEZONE).date())
+
+
+
+@router.get("/active/weather-alerts")
+def active_weather_alerts(user=Depends(get_current_user_from_token)):
+    from src.backend.app.api.trip_weather import forecast_for_trip
+
+    owner = _require_owner(user)
+    trip = next((item for item in _read_saved_itineraries()
+                 if str(item.get("user_id")) == owner and item.get("is_active")), None)
+    if not trip:
+        return {"status": "no_active_trip", "alerts": []}
+    if _evaluate_trip_status(trip.get("end_date", ""), trip.get("ended_at"))["is_completed"]:
+        return {"status": "completed", "alerts": []}
+
+    today = datetime.now(TRIP_TIMEZONE).date()
+    forecast = forecast_for_trip(trip, today, today_only=True)
+    return {"status": forecast["status"], "alerts": forecast.get("alerts", []),
+            "trip_id": trip["id"], "trip_title": trip.get("title"), "date": today.isoformat()}
+
+
+class ActiveTripUpdate(BaseModel):
+    itinerary_data: Dict[str, Any]
+
+
+@router.put("/saved/{itinerary_id}/active-plan")
+@_saved_transaction
+def update_active_plan(itinerary_id: str, payload: ActiveTripUpdate, user=Depends(get_current_user_from_token)):
+    items = _read_saved_itineraries()
+    trip = _owned_record(items, _require_owner(user), itinerary_id)
+    if not trip.get("is_active") or _evaluate_trip_status(trip.get("end_date", ""), trip.get("ended_at"))["is_completed"]:
+        raise HTTPException(409, "Chuyến đi hiện không thể cập nhật.")
+    data = payload.itinerary_data
+    if any(data.get(key) != trip.get(key) for key in ("start_date", "end_date")) or not isinstance(data.get("daily_itinerary"), list):
+        raise HTTPException(422, "Lịch trình cập nhật phải giữ nguyên ngày đi và ngày về.")
+    old_summary = trip["itinerary_data"].get("summary", {})
+    estimated = data.get("total_projected_spent", trip.get("estimated_total_cost", 0))
+    trip["itinerary_data"] = {**data, "summary": {**old_summary, "estimated_total_cost": estimated}}
+    trip["estimated_total_cost"] = estimated
+    _write_saved_itineraries(items)
+    return {"itinerary": get_owned_saved_itinerary(itinerary_id, user)}
+
+
+class WeatherScheduleSwap(BaseModel):
+    day_index: int = Field(ge=0)
+    activity_index: int = Field(ge=0)
+    swap_index: int = Field(ge=0)
+
+
+@router.post("/saved/{itinerary_id}/weather-swap")
+def apply_weather_schedule_swap(itinerary_id: str, payload: WeatherScheduleSwap, user=Depends(get_current_user_from_token)):
+    from src.backend.app.api.trip_weather import _coordinates, forecast_for_trip
+
+    owner = _require_owner(user)
+    trip = get_owned_saved_itinerary(itinerary_id, user)
+    if not trip.get("is_active") or trip["is_completed"]:
+        raise HTTPException(409, "Chuyến đi hiện không thể đổi lịch.")
+    today = datetime.now(TRIP_TIMEZONE).date()
+    forecast = forecast_for_trip(trip, today, today_only=True)
+    match = any(
+        alert["day_index"] == payload.day_index and alert["activity_index"] == payload.activity_index
+        and (alert.get("schedule_swap") or {}).get("activity_index") == payload.swap_index
+        for alert in forecast.get("alerts", [])
+    )
+    if not match:
+        raise HTTPException(409, "Gợi ý đổi lịch không còn phù hợp. Hãy xem lại thông báo.")
+
+    with _saved_lock:
+        items = _read_saved_itineraries()
+        target = _owned_record(items, owner, itinerary_id)
+        if not target.get("is_active") or target.get("ended_at") or target["itinerary_data"] != trip["itinerary_data"]:
+            raise HTTPException(409, "Lịch trình đã thay đổi. Hãy mở lại thông báo.")
+        data = target["itinerary_data"]
+        day = data["daily_itinerary"][payload.day_index]
+        activities = day["activities"]
+        first, second = activities[payload.activity_index], activities[payload.swap_index]
+        positions = ("time", "order", "slot_index")
+        activities[payload.activity_index] = {**second, **{key: first[key] for key in positions if key in first}}
+        activities[payload.swap_index] = {**first, **{key: second[key] for key in positions if key in second}}
+
+        previous = _coordinates(day.get("hotel") or {})
+        for activity in activities:
+            point = _coordinates(activity.get("place") or {})
+            activity["distance_km"] = round(planner_algo.calculate_haversine(*previous, *point), 2) if previous and point else 0
+            previous = point or previous
+        distance = round(sum(float(activity.get("distance_km") or 0) for item in data["daily_itinerary"]
+                             for activity in item.get("activities", [])), 1)
+        data["total_travel_distance_km"] = distance
+        data.setdefault("algorithm_transparency", {})["total_distance_km"] = distance
+        _write_saved_itineraries(items)
+
+    return {"itinerary": get_owned_saved_itinerary(itinerary_id, user)}
+
+
+def refresh_active_trip_forecasts(today):
+    from src.backend.app.api.trip_weather import forecast_for_trip
+
+    for trip in _read_saved_itineraries():
+        if not trip.get("is_active") or _evaluate_trip_status(trip.get("end_date", ""), trip.get("ended_at"))["is_completed"]:
+            continue
+        try:
+            forecast_for_trip(trip, today)
+        except HTTPException:
+            # A transient upstream failure can be retried when the traveler opens the trip.
+            continue

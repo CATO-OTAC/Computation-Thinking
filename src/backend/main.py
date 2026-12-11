@@ -9,9 +9,17 @@ Tích hợp tất cả các phân hệ:
 6. Phục vụ Web Frontend tĩnh (HTML/CSS/JS) tại địa chỉ gốc /
 """
 
+import asyncio
+import logging
+import mimetypes
+from contextlib import asynccontextmanager, suppress
 import os
 import sys
+from datetime import datetime
 from pathlib import Path
+
+mimetypes.add_type("application/javascript", ".js")
+mimetypes.add_type("application/javascript", ".mjs")
 
 # Thêm thư mục gốc dự án vào sys.path để luôn import được 'src' bất kể chạy từ đâu
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
@@ -31,11 +39,36 @@ from fastapi.staticfiles import StaticFiles
 
 from src.backend.app.api.auth import router as auth_router
 from src.backend.app.api.chat import router as chat_router
-from src.backend.app.api.itinerary import router as itinerary_router
+from src.backend.app.api.itinerary import TRIP_TIMEZONE, refresh_active_trip_forecasts, router as itinerary_router
 from src.backend.app.api.manager import router as manager_router
 from src.backend.app.api.survey import router as survey_router
 
+async def update_trip_weather_daily():
+    last_refresh = None
+    while True:
+        today = datetime.now(TRIP_TIMEZONE).date()
+        if today != last_refresh:
+            try:
+                await asyncio.to_thread(refresh_active_trip_forecasts, today)
+                last_refresh = today
+            except Exception:
+                logging.getLogger(__name__).exception("Không thể cập nhật thời tiết chuyến đi.")
+        await asyncio.sleep(60)
+
+
+@asynccontextmanager
+async def lifespan(app):
+    task = asyncio.create_task(update_trip_weather_daily())
+    try:
+        yield
+    finally:
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="Smart Travel Planner Assistant - Group 02",
     description="Hệ thống Trợ lý Ảo Lập Kế hoạch Du lịch Cá nhân hóa dựa trên Tư duy tính toán (Computational Thinking).",
     version="2.0.0",
