@@ -22,7 +22,7 @@ ERRORS = {
 
 
 def call(operation, payload, *, ignore_missing_email=False):
-    api_key = os.getenv("FIREBASE_API_KEY", "").strip() or "AIzaSyANRe3TuL01F_MDIMUMEHVmmSjAIaeEJNg"
+    api_key = os.getenv("FIREBASE_API_KEY", "").strip()
     if not api_key:
         raise HTTPException(503, "Máy chủ chưa cấu hình Firebase Authentication.")
     query = urlencode({"key": api_key})

@@ -74,22 +74,13 @@ pip install -r src/backend/requirements.txt
 
 ### 4. Cấu hình biến môi trường (`.env`)
 
-> **💡 LƯU Ý QUAN TRỌNG:**  
-> **Bạn KHÔNG BẮT BUỘC phải tạo file `.env` để chạy dự án.**  
-> Hệ thống đã được tích hợp sẵn cấu hình fallback mặc định (bao gồm kết nối Firebase Authentication dự án nhóm). Người khác chỉ cần clone về, cài thư viện và bấm chạy là toàn bộ chức năng sẽ hoạt động ngay lập tức (Zero-configuration).
+Sao chép tệp cấu hình mẫu nếu máy chưa có `.env`:
 
-Nếu muốn tùy biến cấu hình theo môi trường riêng:
 ```bash
-# Sao chép tệp mẫu sang tệp cấu hình chính thức
-cp .env.example .env
+cp -n .env.example .env
 ```
-Nội dung tệp `.env` mẫu:
-```env
-FIREBASE_API_KEY=AIzaSyANRe3TuL01F_MDIMUMEHVmmSjAIaeEJNg
-APP_ENV=production
-ENABLE_DEMO_LOGIN=0
-AUTH_DATA_FILE=.runtime/auth_data.json
-```
+
+Điền `FIREBASE_API_KEY` để dùng đăng nhập Firebase và `OPENWEATHER_API_KEY` để dùng dự báo thời tiết. Khởi động lại backend sau khi đổi key. Khi triển khai, đặt hai biến này trong môi trường chạy backend.
 
 ---
 
