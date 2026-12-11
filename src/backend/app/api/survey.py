@@ -56,7 +56,7 @@ def submit_survey_response(payload: SurveySubmitPayload, user=Depends(get_curren
     if trip["has_survey"]:
         raise HTTPException(409, "Chuyến đi này đã được đánh giá.")
     if not trip["can_review"]:
-        raise HTTPException(403, "Bạn chỉ có thể đánh giá sau khi chuyến đi kết thúc.")
+        raise HTTPException(403, "Chỉ có thể đánh giá chuyến đi đã được áp dụng trước khi kết thúc.")
     author = user.get("email") or str(user["id"])
     questions = load_questions_data()
     q_map = {q["id"]: q for q in questions}

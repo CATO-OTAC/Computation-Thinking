@@ -106,6 +106,7 @@ function renderSubmissions(counts) {
             ${submissionField("Không gian hoạt động", submissionSpaceLabels[item.weather_suitability] || item.weather_suitability)}
             ${submissionField("Địa chỉ", item.new_address, true)}
             ${submissionLink(item.link)}
+            ${item.description ? submissionField("Lý do đề xuất", item.description, true) : ""}
           </dl>
         </section>
         <section class="submission-group">

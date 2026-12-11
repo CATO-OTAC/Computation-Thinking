@@ -79,14 +79,52 @@ def _alternatives(places, origin, planned_names, start, end):
         name = candidate.get("name")
         if not point or not name or name in planned_names or candidate.get("weather_suitability") != "Indoor":
             continue
-        if candidate.get("type") in ("Hotel", "Transport"):
+        if candidate.get("type") in ("Accommodation", "Hotel", "Transport"):
             continue
         if candidate.get("open_time", "00:00")[:5] > start or candidate.get("close_time", "23:59")[:5] < end:
             continue
         distance = planner.calculate_haversine(*origin, *point)
         if distance <= 5:
-            nearby.append((distance, name))
-    return [name for _, name in sorted(nearby)[:3]]
+            nearby.append((distance, candidate))
+    details = []
+    seen_names = set()
+    for distance, place in sorted(nearby, key=lambda entry: (entry[0], entry[1]["name"])):
+        if place["name"] in seen_names:
+            continue
+        seen_names.add(place["name"])
+        details.append({
+            **{key: place.get(key) for key in (
+                "name", "type", "description", "open_time", "close_time", "avg_price", "rating"
+            )},
+            "address": place.get("new_address") or place.get("old_address"),
+            "distance_km": round(distance, 2),
+        })
+        if len(details) == 3:
+            break
+    return details
+
+
+def _packing_items(activity, city, start, hours):
+    place = activity.get("place") or {}
+    # Match the place name and activity text so café stops do not inherit beach or hiking gear just from the city.
+    text = " ".join(str(value or "") for value in (
+        place.get("name"), activity.get("category"), place.get("description")
+    )).casefold()
+    is_outdoor = place.get("weather_suitability") != "Indoor"
+    beach = any(word in text for word in ("bãi biển", "tắm biển", "beach", "snorkel", "lặn biển"))
+    hiking = any(word in text for word in ("leo núi", "trekking", "hiking", "langbiang", "đỉnh núi", "mountain"))
+    temperatures = [sample[1] for sample in hours if sample[1] is not None]
+    conditions = _alert(hours)
+    if "Có khả năng mưa" in conditions:
+        yield "raincoat", "Áo mưa gọn nhẹ", "Có khả năng mưa trong khung giờ hoạt động hoặc di chuyển."
+    if is_outdoor and (beach or hiking or (temperatures and max(temperatures) >= 28)) and "08:00" <= start < "17:00":
+        yield "sunscreen", "Kem chống nắng và mũ", "Dùng khi tham gia hoạt động ngoài trời ban ngày."
+    if temperatures and city == "Đà Lạt" and start >= "17:00" and min(temperatures) <= 18:
+        yield "warm-layer", "Áo ấm mỏng", "Dự báo Đà Lạt buổi tối từ 18 °C trở xuống."
+    if hiking and is_outdoor:
+        yield "trail-shoes", "Giày bám tốt và nước uống", "Dành cho lịch đi bộ hoặc leo núi."
+    if beach and is_outdoor:
+        yield "beach-gear", "Khăn nhanh khô và túi chống nước", "Dành cho hoạt động ở biển."
 
 
 def _slot_forecast(samples, day, start, end):
@@ -181,6 +219,7 @@ def forecast_for_trip(trip, today, *, today_only=False):
 
     alerts = []
     summaries = {}
+    packing = {}
     now = datetime.now(LOCAL_TIMEZONE).replace(tzinfo=None)
     for slot in slots:
         day, city, name, point, (start, end), space, day_index, activity_index = slot
@@ -190,6 +229,12 @@ def forecast_for_trip(trip, today, *, today_only=False):
         daily = summaries.setdefault(day, {"temperatures": [], "rain": []})
         daily["temperatures"].extend(sample[1] for sample in hours if sample[1] is not None)
         daily["rain"].extend(sample[2] for sample in hours if sample[2] is not None)
+        if not today_only:
+            activity = itinerary[day_index]["activities"][activity_index]
+            for key, title, reason in _packing_items(activity, city, start, hours):
+                item = packing.setdefault(key, {"id": key, "title": title, "reason": reason, "dates": []})
+                if day not in item["dates"]:
+                    item["dates"].append(day)
         conditions = _alert(hours)
         if not conditions or (today_only and "Có khả năng mưa" not in conditions):
             continue
@@ -201,11 +246,12 @@ def forecast_for_trip(trip, today, *, today_only=False):
             suggestions = _alternatives(city_places[city], point, planned_names, start, end)
         swap = _suggest_schedule_swap(slot, slots, itinerary, forecasts, now) if today_only and can_change else None
         alerts.append({"date": day, "time": f"{start}–{end}", "place": name,
-                       "conditions": conditions, "alternatives": suggestions, "day_index": day_index,
+                       "conditions": conditions, "alternatives": [place["name"] for place in suggestions],
+                       "alternative_places": suggestions, "city": city, "day_index": day_index,
                        "activity_index": activity_index, "can_change": can_change, "schedule_swap": swap})
     days = [
         {"date": day, "min": min(values["temperatures"], default=None),
          "max": max(values["temperatures"], default=None), "rain": max(values["rain"], default=None)}
         for day, values in summaries.items()
     ]
-    return {"status": "ready" if days else "unavailable", "updated_on": today.isoformat(), "days": days, "alerts": alerts}
+    return {"status": "ready" if days else "unavailable", "updated_on": today.isoformat(), "days": days, "alerts": alerts, "packing": list(packing.values())}

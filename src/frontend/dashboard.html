@@ -21,14 +21,11 @@
     /* Quản trị viên: Ẩn triệt để Trang chủ và các tính năng du khách */
     html.is-manager .nav-home-link,
     html.is-manager [data-nav="planner"],
-    html.is-manager [data-nav="survey"],
-    html.is-manager .footer-traveler-link {
+    html.is-manager [data-nav="survey"] {
       display: none !important;
     }
     html.is-manager #nav-manager-link,
-    html.is-manager #nav-manager-reviews-link,
-    html.is-manager #footer-manager-link,
-    html.is-manager #footer-reviews-link {
+    html.is-manager #nav-manager-reviews-link {
       display: inline-flex !important;
     }
 
@@ -380,17 +377,6 @@
       line-height: 1.3;
     }
 
-    .saved-trip-code {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      background: #f1f5f9;
-      color: var(--slate-600);
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
     .saved-trip-meta {
       display: flex;
       flex-wrap: wrap;
@@ -422,18 +408,22 @@
       display: none;
     }
 
-    .saved-trip-actions { display: grid; gap: 8px; margin-top: auto; padding-top: 4px; }
-    .saved-trip-action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .saved-trip-action-row .btn-primary { flex: 1; justify-content: center; }
-    .saved-trip-action-row .saved-trip-review { color: #854d0e; border-color: #fde68a; background: #fffbeb; }
-    .saved-trip-pill.survey-complete { color: #166534; background: #ecfdf3; border-color: #bbf7d0; }
-    .saved-trip-action-row .saved-trip-review:disabled {
-      opacity: 1;
-      color: #64748b;
-      border-color: #e2e8f0;
-      background: #f8fafc;
-      cursor: default;
+    .saved-trip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 4px; }
+    .saved-trip-actions .btn { min-height: 36px; }
+    .saved-trip-actions .btn-primary { flex: 1; justify-content: center; }
+    .saved-trip-actions .saved-trip-review:disabled {
+      cursor: not-allowed;
+      opacity: .5;
+      box-shadow: none;
+      filter: grayscale(.25);
+      transform: none;
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #334155;
     }
+    .saved-trip-actions .saved-trip-delete { color: #b91c1c; border-color: #fecaca; margin-inline-start: auto; }
+    .saved-trip-actions .saved-trip-delete:hover { background: #fef2f2; }
+    .saved-trip-pill.survey-complete { color: #166534; background: #ecfdf3; border-color: #bbf7d0; }
 
     .saved-trip-empty {
       background: var(--surface);
@@ -448,7 +438,8 @@
     /* TRIP DETAIL DIALOG */
     .trip-detail-dialog {
       width: min(680px, calc(100vw - 28px));
-      max-height: 85vh;
+      max-height: 85dvh;
+      overflow: hidden;
       margin: auto;
       padding: 0;
       border: 1px solid var(--border-light);
@@ -456,6 +447,7 @@
       background: #fff;
       box-shadow: 0 24px 64px rgba(15, 23, 42, .25);
     }
+    .trip-detail-dialog[open] { display: flex; flex-direction: column; }
     .trip-detail-dialog::backdrop {
       background: rgba(15, 23, 42, .45);
       backdrop-filter: blur(3px);
@@ -466,18 +458,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      position: sticky;
-      top: 0;
+      gap: 12px;
       background: #fff;
-      z-index: 2;
     }
     .trip-dialog-body {
-      padding: 20px 24px;
+      padding: 20px clamp(14px, 4vw, 24px);
+      min-height: 0;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
+    .trip-dialog-body > * { flex-shrink: 0; }
+    .trip-dialog-footer { display: flex; justify-content: flex-end; padding: 12px 24px; border-top: 1px solid var(--border-light); }
 
     /* SECTION TITLE */
     .dash-section-title {
@@ -548,56 +541,9 @@
       color: var(--slate-900);
     }
 
-    /* COMPUTATIONAL THINKING SUMMARY */
-    .ct-summary-box {
-      background: var(--surface);
-      border: 1px solid #e2eaf4;
-      border-radius: 18px;
-      padding: 26px 28px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, .035);
-    }
-
-    .ct-pill-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    @media (max-width: 900px) {
-      .ct-pill-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 500px) {
-      .ct-pill-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .ct-pill-card {
-      background: #f8fbff;
-      border: 1px solid #e2eaf4;
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .ct-pill-card h4 {
-      margin: 0 0 6px;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--brand-700);
-    }
-
-    .ct-pill-card p {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--slate-600);
-      line-height: 1.5;
-    }
   </style>
-  <link rel="stylesheet" href="./css/trip-tools.css">
+  <link rel="stylesheet" href="./css/trip-tools.css?v=2">
+  <link rel="stylesheet" href="./css/place-suggestions.css?v=6">
 </head>
 
 <body>
@@ -774,6 +720,26 @@
       <div id="saved-trips-container"></div>
     </section>
 
+    <section id="place-suggestions" class="place-suggestions" aria-labelledby="place-suggestions-title" hidden>
+      <h2 id="place-suggestions-title" class="dash-section-title"><span aria-hidden="true">📍</span> Đề xuất địa điểm</h2>
+      <div class="details-box">
+        <div class="details-box-title">Địa điểm ở Đà Lạt và Nha Trang</div>
+        <div class="place-suggestions-header">
+          <p>Giới thiệu địa điểm bạn yêu thích.</p>
+          <div class="place-suggestions-actions">
+            <button type="button" id="toggle-place-suggestion-history" class="btn btn-secondary btn-sm"
+                    aria-controls="place-suggestion-history" aria-expanded="false">Đề xuất của tôi</button>
+            <button type="button" id="open-place-suggestion" class="btn btn-primary btn-sm"
+                    aria-haspopup="dialog" aria-controls="place-suggestion-dialog"><span aria-hidden="true">+</span> Gửi đề xuất</button>
+          </div>
+        </div>
+        <p id="place-suggestion-confirmation" class="place-suggestion-confirmation" role="status"></p>
+        <div id="place-suggestion-history" class="place-suggestion-history" hidden>
+          <ul id="my-place-suggestions" aria-live="polite"><li>Đang tải đề xuất…</li></ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ACCOUNT DETAILS GRID -->
     <h2 class="dash-section-title">
       <span>📋</span> Chi tiết hồ sơ tài khoản
@@ -825,72 +791,105 @@
       </div>
     </div>
 
-    <!-- 4 PILLARS SUMMARY -->
-    <div class="ct-summary-box">
-      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-        <h3 style="font-size:16px; font-weight:800; color:var(--slate-900); margin:0;">
-          Ứng dụng 4 trụ cột Tư duy tính toán (Computational Thinking)
-        </h3>
-        <span style="font-size:12px; color:var(--slate-500); font-weight:700;">CSC10014 · Nhóm 02</span>
-      </div>
-
-      <div class="ct-pill-grid">
-        <div class="ct-pill-card">
-          <h4>1. Phân rã (Decomposition)</h4>
-          <p>Tách bài toán chuyến đi thành 5 phân nhóm chi phí và lịch trình từng ngày khoa học.</p>
-        </div>
-        <div class="ct-pill-card">
-          <h4>2. Nhận diện mẫu (Pattern Recognition)</h4>
-          <p>Áp dụng tỷ lệ phân bổ ngân sách tối ưu và gom cụm không gian giảm di chuyển vòng quanh.</p>
-        </div>
-        <div class="ct-pill-card">
-          <h4>3. Trừu tượng hóa (Abstraction)</h4>
-          <p>Mô hình hóa thông tin địa điểm theo tọa độ, giá vé và điều kiện thời tiết trong nhà / ngoài trời.</p>
-        </div>
-        <div class="ct-pill-card">
-          <h4>4. Thiết kế giải thuật (Algorithm Design)</h4>
-          <p>Tính cự ly địa lý, đối sánh mức độ phù hợp sở thích và xử lý thích ứng thời tiết linh hoạt.</p>
-        </div>
-      </div>
-    </div>
-
   </main>
 
   <!-- MODAL XEM CHI TIẾT LỊCH TRÌNH ĐÃ LƯU -->
+  <dialog id="place-suggestion-dialog" class="place-suggestion-dialog" aria-labelledby="place-suggestion-dialog-title">
+    <form id="place-suggestion-form" class="place-suggestion-form">
+      <header class="place-suggestion-header">
+        <div>
+          <h2 id="place-suggestion-dialog-title">Đề xuất địa điểm</h2>
+          <p>Chia sẻ một nơi bạn đã ghé và muốn giới thiệu cho người khác.</p>
+        </div>
+        <button type="button" class="place-suggestion-close" data-close-place-suggestion aria-label="Đóng">×</button>
+      </header>
+      <div class="place-suggestion-body">
+        <fieldset class="place-suggestion-group">
+          <legend>Thông tin địa điểm</legend>
+          <div class="place-suggestion-grid">
+            <label class="place-suggestion-wide">Tên địa điểm
+              <input name="name" placeholder="Ví dụ: Tiệm cà phê Đồi Gió" required minlength="2" maxlength="120">
+            </label>
+            <label>Thành phố
+              <select name="city" required>
+                <option value="">Chọn thành phố</option>
+                <option>Đà Lạt</option><option>Nha Trang</option>
+              </select>
+            </label>
+            <label>Loại hình
+              <select name="type" required>
+                <option value="">Chọn loại hình</option>
+                <option value="Attraction">Tham quan</option><option value="Restaurant">Ăn uống</option>
+                <option value="Café">Cà phê</option><option value="Accommodation">Lưu trú</option>
+              </select>
+            </label>
+            <label class="place-suggestion-wide">Địa chỉ
+              <input name="new_address" placeholder="Số nhà, tên đường, phường hoặc xã" required minlength="5" maxlength="240" autocomplete="street-address">
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="place-suggestion-group">
+          <legend>Chi phí và giờ hoạt động</legend>
+          <div class="place-suggestion-grid">
+            <label>Không gian hoạt động
+              <select name="weather_suitability" required>
+                <option value="">Chọn không gian</option>
+                <option value="Indoor">Trong nhà</option><option value="Outdoor">Ngoài trời</option>
+                <option value="Both">Trong nhà và ngoài trời</option>
+              </select>
+            </label>
+            <label>Chi phí dự kiến mỗi người (₫)
+              <input name="avg_price" type="number" min="0" max="100000000" step="1" required>
+              <small>Nhập 0 nếu miễn phí.</small>
+            </label>
+            <label>Giờ mở cửa (tùy chọn)<input name="open_time" type="time"></label>
+            <label>Giờ đóng cửa (tùy chọn)<input name="close_time" type="time"></label>
+          </div>
+        </fieldset>
+        <fieldset class="place-suggestion-group">
+          <legend>Chia sẻ trải nghiệm</legend>
+          <div class="place-suggestion-grid">
+            <label class="place-suggestion-wide">Vì sao bạn đề xuất địa điểm này?
+              <textarea name="description" required minlength="10" maxlength="600" rows="3"
+                        placeholder="Ví dụ: Có chỗ ngồi trong nhà, phù hợp với gia đình khi trời mưa."></textarea>
+            </label>
+            <label class="place-suggestion-wide">Liên kết tham khảo (tùy chọn)
+              <input name="link" type="url" maxlength="2083" placeholder="https://…">
+            </label>
+          </div>
+        </fieldset>
+      </div>
+      <footer class="place-suggestion-footer">
+        <p id="place-suggestion-notice" role="status"></p>
+        <button type="button" class="btn btn-secondary" data-close-place-suggestion>Hủy</button>
+        <button type="submit" class="btn btn-primary">Gửi đề xuất</button>
+      </footer>
+    </form>
+  </dialog>
+
   <dialog id="saved-trip-dialog" class="trip-detail-dialog" aria-labelledby="saved-trip-dialog-title">
     <div class="trip-dialog-head">
       <div>
-        <h3 id="saved-trip-dialog-title" style="margin:0; font-size:18px; font-weight:800; color:var(--slate-900);">Chi tiết lịch trình</h3>
+        <h3 id="saved-trip-dialog-title" style="margin:0; font-size:18px; font-weight:800; color:var(--slate-900);">Tóm tắt lịch trình</h3>
         <p id="saved-trip-dialog-sub" style="margin:4px 0 0; font-size:12.5px; color:var(--slate-500);"></p>
       </div>
-      <button type="button" id="close-trip-dialog" class="btn btn-secondary btn-sm" style="border-radius:50%; width:32px; height:32px; padding:0;">✕</button>
+      <button type="button" id="close-trip-dialog" aria-label="Đóng tóm tắt" class="btn btn-secondary btn-sm" style="border-radius:50%; width:32px; height:32px; padding:0;">✕</button>
     </div>
-    <div class="trip-dialog-body" id="saved-trip-dialog-body"></div>
+    <div id="saved-trip-dialog-body" class="trip-dialog-body"></div>
+    <div class="trip-dialog-footer">
+      <a id="saved-trip-detail-link" class="btn btn-primary btn-sm">Xem lịch trình chi tiết <span aria-hidden="true">→</span></a>
+    </div>
   </dialog>
 
   <!-- UNIFIED FOOTER -->
-  <footer class="app-footer">
-    <div class="footer-content">
-      <div>
-        <strong>Travel Planner</strong> · Đề tài Tư duy tính toán (CSC10014) · Nhóm 02
-      </div>
-      <div style="display:flex; gap:16px;" id="footer-links-container">
-        <a href="planner.html" class="footer-traveler-link">Lập lịch trình</a>
-        <a href="manager.html" id="footer-manager-link" style="display:none;">Quản lý địa điểm</a>
-        <a href="manager-reviews.html" id="footer-reviews-link" style="display:none;">Quản lý đánh giá</a>
-        <a href="dashboard.html">Tài khoản</a>
-        <a href="terms.html">Điều khoản</a>
-      </div>
-    </div>
-  </footer>
-
   <script type="module">
-    import { initGlobalNav } from "./js/nav.js?v=14";
+    import { initGlobalNav } from "./js/nav.js?v=15";
     import { SessionStorage, AuthAPI } from "./js/api.js?v=11";
+    import { initPlaceSuggestions } from "./js/place-suggestions.js?v=5";
 
     initGlobalNav("dashboard");
 
-    import { mountTripTools, tripPath, tripRequest } from "./js/trip-tools.js";
+    import { tripRequest } from "./js/trip-tools.js?v=2";
 
     const token = SessionStorage.getToken();
     if (!token) {
@@ -901,14 +900,17 @@
     let savedTripsCache = [];
 
     const tripDialog = document.getElementById("saved-trip-dialog");
-    document.getElementById("close-trip-dialog")?.addEventListener("click", () => tripDialog.close());
+    document.getElementById("close-trip-dialog").addEventListener("click", () => tripDialog.close());
 
-    window.viewSavedTrip = function(tripId) {
-      const trip = savedTripsCache.find(t => t.id === tripId);
-      if (!trip) return;
-      document.getElementById("saved-trip-dialog-title").textContent = trip.title;
+    function escapeSummaryText(value) {
+      return String(value ?? "").replace(/[&<>]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[char]);
+    }
+
+    function viewSavedTrip(trip) {
+      document.getElementById("saved-trip-dialog-title").textContent = trip.title || "Tóm tắt lịch trình";
       document.getElementById("saved-trip-dialog-sub").textContent =
         `${trip.start_date || "--"} → ${trip.end_date || "--"} · ${trip.days} ngày · ${trip.party_size} người`;
+      document.getElementById("saved-trip-detail-link").href = `planner.html?saved=${encodeURIComponent(trip.id)}`;
 
       const daily = trip.itinerary_data?.daily_itinerary || [];
       const body = document.getElementById("saved-trip-dialog-body");
@@ -919,15 +921,15 @@
         body.innerHTML = daily.map(day => `
           <div style="border:1px solid #e2e8f0; border-radius:14px; overflow:hidden;">
             <div style="background:#f1f5f9; padding:10px 14px; font-weight:800; font-size:14px; color:var(--slate-800);">
-              📍 ${day.day_title || `Ngày ${day.day_number}`}
+              📍 ${escapeSummaryText(day.day_title || `Ngày ${day.day_number}`)}
             </div>
             <div style="padding:10px 14px; display:flex; flex-direction:column; gap:8px;">
               ${(day.activities || []).map(act => `
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:13px; padding-bottom:8px; border-bottom:1px dashed #f1f5f9;">
                   <div>
-                    <span style="font-weight:700; color:var(--brand-700);">${act.time}</span> ·
-                    <strong>${act.place?.name || "Địa điểm"}</strong>
-                    <div style="font-size:11.5px; color:var(--slate-500);">${act.category}</div>
+                    <span style="font-weight:700; color:var(--brand-700);">${escapeSummaryText(act.time)}</span> ·
+                    <strong>${escapeSummaryText(act.place?.name || "Địa điểm")}</strong>
+                    <div style="font-size:11.5px; color:var(--slate-500);">${escapeSummaryText(act.category)}</div>
                   </div>
                   <span style="font-family:var(--font-mono); font-weight:700; color:var(--slate-700); white-space:nowrap;">
                     ${act.cost_vnd > 0 ? Number(act.cost_vnd).toLocaleString("vi-VN") + " ₫" : "Miễn phí"}
@@ -939,16 +941,10 @@
         `).join("");
       }
       tripDialog.showModal();
-    };
+      body.scrollTop = 0;
+    }
 
-    window.copyShareCode = function(code, btnEl) {
-      navigator.clipboard?.writeText(code);
-      const orig = btnEl.textContent;
-      btnEl.textContent = "✓ Đã chép";
-      setTimeout(() => { btnEl.textContent = orig; }, 1500);
-    };
-
-    window.deleteSavedTrip = async function(tripId) {
+    async function deleteSavedTrip(tripId) {
       if (!confirm("Bạn có chắc muốn xóa lịch trình này khỏi hồ sơ?")) return;
       try {
         const res = await fetch(`/api/itinerary/${encodeURIComponent(tripId)}?user_id=${encodeURIComponent(user.id)}`, {
@@ -958,13 +954,14 @@
         if (data.success) {
           savedTripsCache = savedTripsCache.filter(t => t.id !== tripId);
           renderSavedTrips(savedTripsCache);
+          window.dispatchEvent(new Event("travel:active-trip-changed"));
         } else {
           alert(data.detail || "Không thể xóa lịch trình.");
         }
       } catch (e) {
         alert("Lỗi kết nối khi xóa lịch trình.");
       }
-    };
+    }
 
     function renderSavedTrips(items) {
       const container = document.getElementById("saved-trips-container");
@@ -989,7 +986,7 @@
             <article class="saved-trip-card">
               <div class="saved-trip-header">
                 <h3 class="saved-trip-title"></h3>
-                <span class="saved-trip-code" title="Mã chia sẻ">#${item.share_code}</span>
+                ${item.is_active ? '<span class="trip-active-badge">Đang áp dụng</span>' : ""}
               </div>
               <div class="saved-trip-meta">
                 <span class="saved-trip-pill">📅 ${item.start_date || "--"} → ${item.end_date || "--"}</span>
@@ -1004,28 +1001,29 @@
                 </strong>
               </div>
               <div class="saved-trip-actions">
-                <div class="saved-trip-action-row">
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="window.viewSavedTrip('${item.id}')">Tóm tắt chuyến đi</button>
-                  <a class="btn btn-primary btn-sm" href="planner.html?saved=${encodeURIComponent(item.id)}">Xem chi tiết</a>
-                  <a class="btn btn-secondary btn-sm saved-trip-review" href="survey.html">Đánh giá</a>
-                </div>
-                <div class="saved-trip-action-row">
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="window.copyShareCode('${item.share_code}', this)">Chia sẻ mã</button>
-                  <button type="button" class="btn btn-secondary btn-sm" style="color:#dc2626; border-color:#fecaca;" onclick="window.deleteSavedTrip('${item.id}')" title="Xóa lịch trình" aria-label="Xóa lịch trình">🗑</button>
-                </div>
+                <button type="button" class="btn btn-primary btn-sm saved-trip-open" aria-haspopup="dialog">Lịch trình</button>
+                ${item.can_review && !item.has_survey
+                  ? `<a class="btn btn-secondary btn-sm" href="survey.html?trip=${encodeURIComponent(item.id)}">Đánh giá</a>`
+                  : `<button type="button" class="btn btn-secondary btn-sm saved-trip-review" disabled
+                       title="${item.has_survey ? 'Chuyến đi đã được đánh giá' : 'Chỉ đánh giá chuyến đã áp dụng trước khi kết thúc'}">
+                       ${item.has_survey ? "Đã đánh giá" : "Đánh giá"}
+                     </button>`}
+                <button type="button" class="btn btn-secondary btn-sm saved-trip-delete" title="Xóa lịch trình" aria-label="Xóa lịch trình">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/>
+                  </svg>
+                </button>
               </div>
-              <div class="trip-tools"></div>
             </article>
           `).join("")}
         </div>
       `;
-      container.querySelectorAll(".saved-trip-title").forEach((title, index) => { title.textContent = items[index].title; });
-      container.querySelectorAll(".trip-tools").forEach((element, index) => {
+      container.querySelectorAll(".saved-trip-card").forEach((card, index) => {
         const trip = items[index];
-        mountTripTools(element, trip, {
-          activate: async () => (await tripRequest(tripPath(trip.id, "active"), { method: "PUT" })).itinerary,
-          onUpdate: () => loadUserSavedTrips(user.id)
-        });
+        card.querySelector(".saved-trip-title").textContent = trip.title;
+        card.querySelector(".saved-trip-open").addEventListener("click", () => viewSavedTrip(trip));
+        card.querySelector(".saved-trip-delete").addEventListener("click", () => deleteSavedTrip(trip.id));
       });
     }
 
@@ -1088,12 +1086,6 @@
         const reviewsCard = document.getElementById("dash-reviews-card");
         if (reviewsCard) reviewsCard.style.display = "flex";
 
-        document.querySelectorAll(".footer-traveler-link").forEach(el => el.style.display = "none");
-        const fMgr = document.getElementById("footer-manager-link");
-        if (fMgr) fMgr.style.display = "inline";
-        const fRev = document.getElementById("footer-reviews-link");
-        if (fRev) fRev.style.display = "inline";
-
         fetch("/api/manager/analytics", {
           headers: { "Authorization": `Bearer ${token}` }
         })
@@ -1108,6 +1100,7 @@
       } else if (user.id) {
         // Tải danh sách lịch trình đã lưu cho Du khách
         loadUserSavedTrips(user.id);
+        initPlaceSuggestions(token);
       }
     }
 

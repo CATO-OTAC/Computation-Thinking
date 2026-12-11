@@ -1,4 +1,5 @@
-import { tripPath, tripRequest } from "./trip-tools.js";
+import { tripPath, tripRequest } from "./trip-tools.js?v=2";
+import { renderWeatherAlternatives } from "./weather-place-details.js";
 
 export function mountWeatherNotifications(header, menuButton) {
   if (header.querySelector(".weather-notifications")) return;
@@ -95,9 +96,7 @@ export function mountWeatherNotifications(header, menuButton) {
           }
         });
       }
-      if (alert.alternatives.length) {
-        text(card, "p", `Gợi ý trong nhà: ${alert.alternatives.join(", ")}`);
-      }
+      renderWeatherAlternatives(card, alert);
       if (alert.can_change && alert.alternatives.length) {
         const url = new URL("./planner.html", location.href);
         url.search = new URLSearchParams({ saved: data.trip_id, rainDay: alert.day_index, rainSlot: alert.activity_index });

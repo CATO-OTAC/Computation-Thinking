@@ -477,7 +477,7 @@
       .photo-frame-promo { flex-direction: column; text-align: center; }
     }
   </style>
-  <link rel="stylesheet" href="./css/trip-tools.css">
+  <link rel="stylesheet" href="./css/trip-tools.css?v=2">
 </head>
 <body>
 
@@ -614,24 +614,11 @@
   </main>
 
   <!-- UNIFIED FOOTER -->
-  <footer class="app-footer">
-    <div class="footer-content">
-      <div>
-        <strong>Travel Planner</strong> · Đề tài Tư duy tính toán (CSC10014) · Nhóm 02
-      </div>
-      <div style="display:flex; gap:16px;">
-        <a href="planner.html">Lập lịch trình</a>
-        <a href="dashboard.html">Tài khoản</a>
-        <a href="terms.html">Điều khoản</a>
-      </div>
-    </div>
-  </footer>
-
   <script type="module">
-    import { initGlobalNav } from "./js/nav.js?v=14";
+    import { initGlobalNav } from "./js/nav.js?v=15";
     import { SessionStorage } from "./js/api.js?v=11";
 
-    import { formatTripDate, tripRequest } from "./js/trip-tools.js";
+    import { formatTripDate, tripRequest } from "./js/trip-tools.js?v=2";
 
     initGlobalNav("survey");
     const ratedTripId = new URLSearchParams(location.search).get("trip");
@@ -641,7 +628,7 @@
 
     async function chooseTrip(notice) {
       const { items } = await tripRequest("/saved");
-      notice.textContent = items.length ? "Chọn chuyến đi đã kết thúc để viết đánh giá." : "Bạn chưa có chuyến đi đã lưu.";
+      notice.textContent = items.length ? "Chọn chuyến đi đã được áp dụng và kết thúc để đánh giá." : "Bạn chưa có chuyến đi đã lưu.";
       const rank = trip => trip.can_review && !trip.has_survey ? 0 : trip.is_active ? 1 : trip.is_completed ? 2 : 3;
       const list = document.createElement("ul");
       list.className = "trip-review-list";
@@ -659,7 +646,7 @@
           action.className = "btn btn-primary btn-sm";
           action.href = `survey.html?trip=${encodeURIComponent(trip.id)}`;
         }
-        action.textContent = eligible ? "Đánh giá chuyến này" : trip.has_survey ? "Đã đánh giá" : "Chưa kết thúc";
+        action.textContent = eligible ? "Đánh giá chuyến này" : trip.has_survey ? "Đã đánh giá" : trip.has_been_applied && !trip.is_completed ? "Chưa kết thúc" : "Chưa áp dụng trước khi kết thúc";
         row.append(details, action);
         list.append(row);
       }
@@ -685,7 +672,7 @@
         if (!response.ok || !itinerary) throw new Error(detail || "Không tìm thấy chuyến đi.");
         if (itinerary.has_survey) throw new Error("Chuyến đi này đã được đánh giá.");
         recapAvailable = itinerary.is_active && itinerary.is_completed;
-        if (!itinerary.can_review) throw new Error("Bạn chỉ có thể đánh giá sau khi chuyến đi kết thúc.");
+        if (!itinerary.can_review) throw new Error("Chỉ có thể đánh giá chuyến đi đã được áp dụng trước khi kết thúc.");
         notice.textContent = `Chuyến đi đang đánh giá: ${itinerary.title || itinerary.id}`;
         form.hidden = false;
         button.disabled = false;

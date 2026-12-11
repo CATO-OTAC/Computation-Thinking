@@ -4,12 +4,21 @@ import json
 import threading
 import uuid
 from datetime import datetime, timezone
+from functools import wraps
 from pathlib import Path
 from typing import Any, Dict, List
 
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
 SUBMISSIONS_FILE = DATA_DIR / "poi_submissions.json"
 _LOCK = threading.RLock()
+
+
+def submission_transaction(function):
+    @wraps(function)
+    def run(*args, **kwargs):
+        with _LOCK:
+            return function(*args, **kwargs)
+    return run
 
 
 def load_submissions() -> List[Dict[str, Any]]:
@@ -21,16 +30,20 @@ def load_submissions() -> List[Dict[str, Any]]:
             with open(SUBMISSIONS_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
                 return data if isinstance(data, list) else []
-        except (json.JSONDecodeError, OSError):
-            return []
+        except (json.JSONDecodeError, OSError) as exc:
+            raise ValueError("Không thể đọc dữ liệu đề xuất địa điểm.") from exc
 
 
 def save_submissions(items: List[Dict[str, Any]]) -> None:
     """Ghi danh sách đề xuất địa điểm ra tệp JSON."""
     with _LOCK:
         SUBMISSIONS_FILE.parent.mkdir(parents=True, exist_ok=True)
-        with open(SUBMISSIONS_FILE, "w", encoding="utf-8") as f:
-            json.dump(items, f, ensure_ascii=False, indent=2)
+        temporary = SUBMISSIONS_FILE.with_name(f".submissions-{uuid.uuid4().hex}.tmp")
+        try:
+            temporary.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+            temporary.replace(SUBMISSIONS_FILE)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def add_submission(

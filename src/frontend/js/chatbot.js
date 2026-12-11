@@ -84,30 +84,6 @@
     document.body.appendChild(fab);
     document.body.appendChild(panel);
 
-    const footer = document.querySelector(".app-footer");
-    if (footer) {
-      let framePending = false;
-      const updateFooterOffset = () => {
-        framePending = false;
-        const offset = Math.max(0, Math.ceil(window.innerHeight - footer.getBoundingClientRect().top));
-        fab.style.setProperty("--travel-chat-footer-offset", offset + "px");
-        panel.style.setProperty("--travel-chat-footer-offset", offset + "px");
-      };
-      const scheduleFooterUpdate = () => {
-        if (framePending) return;
-        framePending = true;
-        window.requestAnimationFrame(updateFooterOffset);
-      };
-      window.addEventListener("scroll", scheduleFooterUpdate, { passive: true });
-      window.addEventListener("resize", scheduleFooterUpdate);
-      if (typeof ResizeObserver !== "undefined") {
-        const observer = new ResizeObserver(scheduleFooterUpdate);
-        observer.observe(document.body);
-        observer.observe(footer);
-      }
-      updateFooterOffset();
-    }
-
     const messagesEl = panel.querySelector("#travelChatMessages");
     const suggestionsEl = panel.querySelector("#travelChatSuggestions");
     const formEl = panel.querySelector("#travelChatForm");

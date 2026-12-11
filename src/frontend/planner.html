@@ -460,14 +460,38 @@
       font-weight: 700;
     }
 
+    #resultsWorkspace { min-width: 0; }
     .empty-state-wrap {
-      padding: clamp(24px, 4vw, 48px);
-      background: var(--surface);
+      display: grid;
+      place-items: center;
+      min-height: 280px;
+      padding: clamp(22px, 4vw, 44px);
       border: 1px solid var(--border-light);
-      border-radius: 16px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(150deg, #f3f9fe, var(--surface) 62%);
+      box-shadow: var(--shadow-xs);
+      text-align: center;
     }
-    .empty-state-wrap h2 { margin: 0 0 8px; color: var(--slate-900); font-size: 20px; }
-    .empty-state-wrap p { max-width: 50ch; margin: 0 0 16px; color: var(--slate-600); font-size: 14px; }
+    .empty-state-wrap[hidden] { display: none; }
+    .empty-state-content { display: grid; justify-items: center; gap: 12px; }
+    .empty-state-icon {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border: 1px solid #cfe2f5;
+      border-radius: 15px;
+      background: var(--brand-50);
+      color: var(--brand-700);
+    }
+    .empty-state-wrap h2 { margin: 0; color: var(--slate-900); font-size: clamp(20px, 2.4vw, 26px); }
+    .empty-state-wrap p { max-width: 42ch; margin: 0; color: var(--slate-600); font-size: 14px; line-height: 1.6; }
+    @media (min-width: 1025px) {
+      #resultsWorkspace:has(.empty-state-wrap:not([hidden])) {
+        display: grid;
+        align-self: stretch;
+      }
+    }
 
     .planner-layout {
       grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
@@ -477,29 +501,6 @@
     @media (max-width: 1024px) {
       .planner-layout { grid-template-columns: minmax(0, 1fr); }
     }
-
-    .planner-layout.planner-sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
-    #planner-controls[hidden], .planner-panel-toolbar[hidden] { display: none; }
-    .planner-panel-toolbar {
-      position: sticky;
-      top: 72px;
-      z-index: 500;
-      grid-column: 1 / -1;
-      justify-self: start;
-      margin-bottom: -12px;
-      scroll-margin-top: 80px;
-    }
-    .planner-panel-toolbar .planner-panel-toggle { background: #fff; }
-    .planner-panel-toolbar .planner-panel-toggle:hover { background: var(--brand-50); }
-    @media (min-width: 1025px) {
-      .planner-panel-toolbar:not([hidden]) + .control-sidebar {
-        top: 120px;
-        max-height: calc(100dvh - 136px);
-      }
-    }
-    .planner-panel-toolbar:not([hidden]) + .control-sidebar { scroll-margin-top: 120px; }
-    .planner-panel-toggle { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; }
-    @media print { .planner-panel-toolbar { display: none; } }
 
     .trip-wizard-card {
       overflow: hidden;
@@ -646,6 +647,7 @@
       line-height: 1;
     }
     #plannerTripWeather:empty { display: none; }
+    #plannerTripWeather .trip-weather { scroll-margin-top: 76px; }
     .results-facts { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 16px 0 0; }
     .results-facts dt, .results-transport h3 { margin: 0; color: var(--slate-600); font-size: 12px; font-weight: 700; }
     .results-facts dd { margin: 3px 0 0; color: var(--slate-900); font-size: 14px; font-weight: 600; }
@@ -820,7 +822,7 @@
     .review-empty { padding: 34px 12px; color: var(--slate-500); font-size: 13px; text-align: center; }
 
     @media print {
-      .app-nav, .control-sidebar, .map-floating-controls, .action-footer-bar, .app-footer {
+      .app-nav, .control-sidebar, .map-floating-controls, .action-footer-bar {
         display: none !important;
       }
       body { background: #fff; }
@@ -829,7 +831,7 @@
       .map-wrapper { height: 260px; }
     }
   </style>
-  <link rel="stylesheet" href="./css/trip-tools.css">
+  <link rel="stylesheet" href="./css/trip-tools.css?v=2">
 </head>
 <body>
 
@@ -868,18 +870,8 @@
   </header>
 
   <main class="planner-layout">
-    <div id="planner-panel-toolbar" class="planner-panel-toolbar" hidden>
-      <button type="button" id="planner-panel-toggle" class="btn btn-secondary btn-sm planner-panel-toggle"
-              aria-controls="planner-controls" aria-expanded="true" aria-label="Ẩn khung lập lịch" title="Ẩn khung lập lịch">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
-    </div>
-    
     <!-- LEFT PANEL: CONTROLS & FORM -->
-    <aside id="planner-controls" class="control-sidebar" tabindex="0" aria-labelledby="trip-wizard-title">
+    <aside class="control-sidebar" tabindex="0" aria-labelledby="trip-wizard-title">
       <div class="card-ui trip-wizard-card">
         <div class="trip-wizard-header">
           <h1 id="trip-wizard-title" class="trip-wizard-title">Lập lịch trình</h1>
@@ -1000,12 +992,21 @@
 
     <!-- RIGHT PANEL: WORKSPACE & OUTPUT -->
     <section id="resultsWorkspace">
-      <div id="emptyState" class="empty-state-wrap">
-        <h2>Lịch trình của bạn</h2>
-        <p>Kết quả sẽ xuất hiện tại đây sau khi bạn hoàn tất các bước và bấm <strong>Lập lịch trình</strong>.</p>
-        <button type="button" class="btn btn-secondary btn-lg" onclick="triggerDefaultDemo()">
-          Thử lịch trình mẫu
-        </button>
+      <div id="emptyState" class="empty-state-wrap" aria-labelledby="empty-state-title">
+        <div class="empty-state-content">
+          <span class="empty-state-icon" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="m15.8 8.2-2.1 5.5-5.5 2.1 2.1-5.5 5.5-2.1Z"/>
+            </svg>
+          </span>
+          <h2 id="empty-state-title">Lịch trình của bạn</h2>
+          <p>Tạo lịch trình để xem kết quả.</p>
+          <button type="button" class="btn btn-secondary" onclick="triggerDefaultDemo()">
+            Thử lịch trình mẫu <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
 
       <div id="activeItineraryContent" style="display:none;" class="animate-fade-in"></div>
@@ -1043,27 +1044,14 @@
     <div id="stop-detail-actions" class="stop-detail-actions"></div>
   </dialog>
 
-  <footer class="app-footer">
-    <div class="footer-content">
-      <div>
-        <strong>Travel Planner</strong> · Đề tài Tư duy tính toán (CSC10014) · Nhóm 02
-      </div>
-      <div style="display:flex; gap:16px;">
-        <a href="planner.html">Lập lịch trình</a>
-        <a href="dashboard.html">Tài khoản</a>
-        <a href="terms.html">Điều khoản</a>
-      </div>
-    </div>
-  </footer>
-
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   
   <script type="module">
-    import { initGlobalNav } from "./js/nav.js?v=14";
+    import { initGlobalNav } from "./js/nav.js?v=15";
     import { SessionStorage } from "./js/api.js?v=12";
     initGlobalNav("planner");
 
-    import { mountTripTools, tripPath, tripRequest } from "./js/trip-tools.js";
+    import { mountTripTools, tripPath, tripRequest } from "./js/trip-tools.js?v=3";
 
     const user = SessionStorage.getUser();
     let savedResult = null;
@@ -1398,30 +1386,6 @@
     });
 
     let leafletMap = null;
-    const plannerControls = document.getElementById("planner-controls");
-    const plannerPanelToolbar = document.getElementById("planner-panel-toolbar");
-    const plannerPanelButton = document.getElementById("planner-panel-toggle");
-    const plannerLayout = plannerControls.closest(".planner-layout");
-
-    function setPlannerSidebarCollapsed(collapsed) {
-      const focusedInSidebar = plannerControls.contains(document.activeElement);
-      plannerPanelButton.setAttribute("aria-expanded", String(!collapsed));
-      const label = collapsed ? "Hiện khung lập lịch" : "Ẩn khung lập lịch";
-      plannerPanelButton.setAttribute("aria-label", label);
-      plannerPanelButton.title = label;
-      if (collapsed && focusedInSidebar) plannerPanelButton.focus({ preventScroll: true });
-      plannerControls.hidden = collapsed;
-      plannerLayout.classList.toggle("planner-sidebar-collapsed", collapsed);
-      requestAnimationFrame(() => leafletMap?.invalidateSize({ pan: false }));
-    }
-
-    plannerPanelButton.addEventListener("click", () => {
-      const opening = plannerControls.hidden;
-      setPlannerSidebarCollapsed(!opening);
-      if (opening && window.matchMedia("(max-width: 1024px)").matches) {
-        plannerControls.scrollIntoView({ block: "start" });
-      }
-    });
     let mapMarkers = [];
     let mapPolylines = [];
     let cachedDaysData = [];
@@ -2476,7 +2440,7 @@
         savedResult = updatedTrip;
         if (updatedTrip) window.dispatchEvent(new Event("travel:active-trip-changed"));
         renderPlannerResults(data);
-        (plannerPanelToolbar.hidden ? document.getElementById("resultsWorkspace") : plannerPanelToolbar).scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("resultsWorkspace").scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (error) {
         finalizationInProgress = false;
         const message = document.createElement("p");
@@ -2498,7 +2462,7 @@
       skipReviewForSampleOnce = true;
       customOverrides = { roomTotal: null, diningTotal: null, ticketTotal: null, transportTotal: null };
       destSelect.value = "Đà Lạt";
-      
+
       const today = new Date();
       const futureDate = new Date();
       futureDate.setDate(today.getDate() + 2);
@@ -2663,9 +2627,7 @@
         savedResult = null;
         renderPlannerResults(data);
         const generated = res.ok && data.status === "success";
-        if (generated) setPlannerSidebarCollapsed(true);
-        const scrollTarget = plannerPanelToolbar.hidden ? document.getElementById("resultsWorkspace") : plannerPanelToolbar;
-        scrollTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("resultsWorkspace").scrollIntoView({ behavior: "smooth", block: "start" });
 
         if (generated && !skipReviewForSampleOnce) {
           startItineraryReview(data);
@@ -2681,7 +2643,7 @@
 
     function renderPlannerResults(data) {
       lastPlannerData = data;
-      document.getElementById("emptyState").style.display = "none";
+      document.getElementById("emptyState").hidden = true;
       const container = document.getElementById("activeItineraryContent");
       container.style.display = "block";
 
@@ -2710,8 +2672,6 @@
         `;
         return;
       }
-
-      plannerPanelToolbar.hidden = false;
 
       const tripInfo = data.trip_info || {};
       const transInfo = data.algorithm_transparency || {};
@@ -2859,7 +2819,7 @@
         <!-- HÀNH LÝ KHUYÊN DÙNG -->
         <div class="packing-card">
           <h3 style="margin:0; font-size:16px; font-weight:700; color:#14532d; display:flex; align-items:center; gap:8px;">
-            <span>🎒</span> Danh sách hành lý khuyên dùng (${isRainy ? "Đang bật chế độ trời mưa" : "Thời tiết tiêu chuẩn"})
+            <span>🎒</span> Hành lý cơ bản${isRainy ? " · Mô phỏng trời mưa" : ""}
           </h3>
           <div class="checklist-2col">
             ${pack.map(p => `
@@ -3308,7 +3268,7 @@
         goToWizardStep(3);
         savedResult = itinerary;
         renderPlannerResults({ ...data, status: "success" });
-        (plannerPanelToolbar.hidden ? document.getElementById("resultsWorkspace") : plannerPanelToolbar).scrollIntoView({ block: "start" });
+        document.getElementById("resultsWorkspace").scrollIntoView({ block: "start" });
         const parameters = new URLSearchParams(location.search);
         const dayIndex = parameters.get("rainDay");
         const activityIndex = parameters.get("rainSlot");

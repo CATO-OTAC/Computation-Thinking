@@ -96,18 +96,32 @@ def _write_saved_itineraries(items: List[Dict[str, Any]]) -> None:
 
 def _evaluate_trip_status(end_date_str: str, ended_at=None) -> Dict[str, Any]:
     if ended_at:
-        return {"is_completed": True, "can_review": True, "days_remaining": 0}
+        return {"is_completed": True, "days_remaining": 0}
     today = datetime.now(TRIP_TIMEZONE).date()
     try:
         end_dt = datetime.strptime(str(end_date_str)[:10], "%Y-%m-%d").date()
     except ValueError:
-        return {"is_completed": False, "can_review": False, "days_remaining": None}
+        return {"is_completed": False, "days_remaining": None}
     is_completed = today > end_dt
     days_remaining = (end_dt - today).days + 1 if not is_completed else 0
     return {
         "is_completed": is_completed,
-        "can_review": is_completed,
         "days_remaining": max(0, days_remaining),
+    }
+
+
+def _owned_trip_status(trip):
+    end_date = trip.get("end_date") or ""
+    ended_at = trip.get("ended_at")
+    status = _evaluate_trip_status(end_date, ended_at)
+    applied_at = trip.get("applied_at")
+    has_been_applied = bool(applied_at or trip.get("is_active") or trip.get("was_applied") or ended_at)
+    # Preserve legacy active trips, which did not record the time of activation.
+    applied_before_completion = not applied_at or bool(ended_at) or str(applied_at)[:10] <= str(end_date)[:10]
+    return {
+        **status,
+        "has_been_applied": has_been_applied,
+        "can_review": status["is_completed"] and has_been_applied and applied_before_completion,
     }
 
 
@@ -224,13 +238,12 @@ def save_itinerary(payload: SaveItineraryRequest, user=Depends(get_current_user_
     new_id = f"itin_{uuid.uuid4().hex[:10]}"
     share_code = uuid.uuid4().hex[:8].upper()
     end_date_str = summary.get("end_date", "")
-    status_info = _evaluate_trip_status(end_date_str)
 
     record = {
         "id": new_id,
         "share_code": share_code,
         "user_id": owner,
-        "is_active": payload.activate,
+        "is_active": False,
         "user_name": payload.user_name,
         "title": default_title,
         "created_at": datetime.now().isoformat(timespec="seconds"),
@@ -243,12 +256,12 @@ def save_itinerary(payload: SaveItineraryRequest, user=Depends(get_current_user_
         "estimated_total_cost": summary.get("estimated_total_cost", 0),
         "itinerary_data": payload.itinerary_data,
         "review": None,
-        **status_info,
     }
 
     items = _read_saved_itineraries()
     if payload.activate:
         _activate_trip(items, owner, record)
+    record.update(_owned_trip_status(record))
     items.insert(0, record)
     _write_saved_itineraries(items)
 
@@ -282,7 +295,7 @@ def list_saved_itineraries(user_id: Optional[str] = Query(None), user=Depends(ge
     user_items = []
     for item in items:
         if str(item.get("user_id")) == str(user_id):
-            status_info = _evaluate_trip_status(item.get("end_date", ""), item.get("ended_at"))
+            status_info = _owned_trip_status(item)
             user_items.append({**item, **status_info, "has_survey": str(item.get("id")) in surveyed})
     return {"items": user_items}
 
@@ -292,7 +305,7 @@ def get_owned_saved_itinerary(itinerary_id: str, user: Optional[Dict[str, Any]])
         raise HTTPException(401, "Bạn cần đăng nhập.")
     for item in _read_saved_itineraries():
         if item.get("id") == itinerary_id and str(item.get("user_id")) == str(user["id"]):
-            return {**item, **_evaluate_trip_status(item.get("end_date", ""), item.get("ended_at")),
+            return {**item, **_owned_trip_status(item),
                     "has_survey": itinerary_id in _surveyed_trip_ids()}
     raise HTTPException(404, "Không tìm thấy lịch trình đã lưu.")
 
@@ -308,7 +321,7 @@ def get_shared_itinerary(share_code: str):
     for item in items:
         if str(item.get("share_code", "")).upper() == share_code.strip().upper():
             public = {key: value for key, value in item.items()
-                      if key not in {"is_active", "ended_at", "check_ins", "user_id", "review"}}
+                      if key not in {"is_active", "ended_at", "applied_at", "was_applied", "has_been_applied", "can_review", "check_ins", "user_id", "review"}}
             return {"success": True, "itinerary": {**public, **_evaluate_trip_status(item.get("end_date", ""))}}
     raise HTTPException(status_code=404, detail="Không tìm thấy lịch trình được chia sẻ.")
 
@@ -348,11 +361,11 @@ def submit_itinerary_review(itinerary_id: str, payload: ReviewItineraryRequest, 
         raise HTTPException(status_code=404, detail="Không tìm thấy lịch trình cần đánh giá.")
 
     target = items[target_idx]
-    status_info = _evaluate_trip_status(target.get("end_date", ""), target.get("ended_at"))
+    status_info = _owned_trip_status(target)
     if not status_info["can_review"]:
         raise HTTPException(
             status_code=403,
-            detail=f"Chức năng đánh giá chỉ mở sau khi kết thúc chuyến đi (sau ngày {target.get('end_date')}).",
+            detail="Chỉ có thể đánh giá chuyến đi đã được áp dụng trước khi kết thúc.",
         )
 
     target["review"] = {
@@ -380,8 +393,12 @@ def _require_owner(user, requested_id=None) -> str:
 
 
 def _activate_trip(items, owner, target):
+    if not _owned_trip_status(target)["has_been_applied"]:
+        target["applied_at"] = datetime.now(TRIP_TIMEZONE).isoformat()
     for item in items:
         if str(item.get("user_id")) == owner and item.get("is_active"):
+            if not item.get("applied_at"):
+                item["was_applied"] = True
             item["is_active"] = False
     target["is_active"] = True
 

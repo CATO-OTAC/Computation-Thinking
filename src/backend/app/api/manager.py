@@ -28,7 +28,7 @@ from src.backend.app.api.auth import require_manager, resolve_role_for_email
 from src.backend.app.database import get_auth_repository
 from src.backend.app.database.base import AuthRepositoryBase
 from src.backend.app.algorithms.planner import build_default_services, get_default_price_label, infer_area_from_address
-from src.backend.app.core.poi_submissions import load_submissions, save_submissions
+from src.backend.app.core.poi_submissions import load_submissions, save_submissions, submission_transaction
 
 router = APIRouter(prefix="/api/manager", tags=["Manager Operations"], dependencies=[Depends(require_manager)])
 
@@ -70,6 +70,7 @@ class POICreateUpdateModel(BaseModel):
     lng: Optional[float] = Field(None, description="Kinh độ (tự động gợi ý nếu để trống)")
     new_address: Optional[str] = Field("", description="Địa chỉ chi tiết (tự động gợi ý nếu để trống)")
     link: Optional[str] = Field("", description="Google Maps link")
+    description: Optional[str] = Field(None, max_length=600)
 
 
 def parse_location_query(query: str) -> Dict[str, Any]:
@@ -426,6 +427,9 @@ def insert_poi_record(payload: POICreateUpdateModel) -> Dict[str, Any]:
         "link": payload.link or f"https://maps.google.com/?q={payload.name.replace(' ', '+')}"
     }
 
+    if payload.description:
+        new_poi["description"] = payload.description
+
     data.append(new_poi)
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
@@ -470,6 +474,7 @@ def list_poi_submissions(
 
 
 @router.post("/poi-submissions/{submission_id}/approve")
+@submission_transaction
 def approve_poi_submission(
     submission_id: str,
     payload: Optional[SubmissionReviewModel] = None,
@@ -496,6 +501,7 @@ def approve_poi_submission(
         rating=float(target.get("rating", 4.5) or 4.5),
         new_address=target.get("new_address", ""),
         link=target.get("link", ""),
+        description=target.get("description"),
     )
     created_poi = insert_poi_record(poi_payload)
 
@@ -515,6 +521,7 @@ def approve_poi_submission(
 
 
 @router.post("/poi-submissions/{submission_id}/reject")
+@submission_transaction
 def reject_poi_submission(
     submission_id: str,
     payload: Optional[SubmissionReviewModel] = None,

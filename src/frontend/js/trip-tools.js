@@ -1,4 +1,5 @@
 import { SessionStorage } from "./api.js?v=12";
+import { renderWeatherAlternatives } from "./weather-place-details.js";
 
 export async function tripRequest(path, options = {}) {
   const response = await fetch("/api/itinerary" + path, {
@@ -67,7 +68,21 @@ export function mountTripTools(container, trip, { activate, onUpdate, weatherCon
     return;
   }
   addText(actions, "span", "Đang áp dụng", "trip-active-badge");
+  const weather = document.createElement("section");
+  weather.className = "trip-weather";
+  weather.tabIndex = -1;
+  addText(weather, "h3", "Trợ lý thời tiết");
+  weatherContainer.append(weather);
+  if (weatherContainer !== container) {
+    const viewWeather = addText(actions, "button", "Xem thời tiết", "btn btn-secondary btn-sm");
+    viewWeather.type = "button";
+    viewWeather.addEventListener("click", () => {
+      weather.focus({ preventScroll: true });
+      weather.scrollIntoView({ block: "start" });
+    });
+  }
   if (trip.is_completed) {
+    addText(weather, "p", "Chuyến đi đã kết thúc. Dự báo và gợi ý hành lý áp dụng cho các chuyến đi sắp tới hoặc đang diễn ra.");
     const recap = addText(actions, "a", "Xuất Frame", "btn btn-primary btn-sm");
     recap.href = `photo-frame.html?trip=${encodeURIComponent(trip.id)}`;
     return;
@@ -79,11 +94,7 @@ export function mountTripTools(container, trip, { activate, onUpdate, weatherCon
     return result.itinerary;
   });
 
-  const weather = document.createElement("section");
-  weather.className = "trip-weather";
-  addText(weather, "h3", "Trợ lý thời tiết");
   const forecast = addText(weather, "div", "Đang tải dự báo…");
-  weatherContainer.append(weather);
   let lastRequestedDay = "";
 
   async function refresh() {
@@ -105,14 +116,33 @@ export function mountTripTools(container, trip, { activate, onUpdate, weatherCon
           const rain = entry.rain == null ? "" : ` · Khả năng mưa đến ${entry.rain}%`;
           addText(daily, "li", formatTripDate(entry.date) + temperature + rain);
         }
+        if (!data.alerts.length) addText(forecast, "p", "Chưa có cảnh báo cho các khung giờ đã có dự báo.");
         for (const alert of data.alerts) {
           const card = document.createElement("article");
           card.className = "trip-weather-alert";
           forecast.append(card);
           addText(card, "strong", `${formatTripDate(alert.date)} · ${alert.time} · ${alert.place}`);
           addText(card, "p", alert.conditions.join(" · "));
-          if (alert.alternatives.length) addText(card, "p", "Gợi ý trong nhà gần đó: " + alert.alternatives.join(", "));
+          renderWeatherAlternatives(card, alert);
           if (alert.conditions.includes("Dông hoặc gió giật mạnh")) addText(card, "p", "Cân nhắc hoãn di chuyển và theo dõi cảnh báo địa phương.");
+        }
+        if (data.packing?.length) {
+          const packing = document.createElement("section");
+          packing.className = "trip-weather-packing";
+          forecast.append(packing);
+          addText(packing, "h4", "Hành lý theo thời tiết");
+          for (const item of data.packing) {
+            const label = document.createElement("label");
+            const check = document.createElement("input");
+            check.type = "checkbox";
+            const copy = document.createElement("span");
+            addText(copy, "strong", item.title);
+            addText(copy, "small", item.reason + " " + item.dates.map(formatTripDate).join(", "));
+            label.append(check, copy);
+            packing.append(label);
+          }
+        } else {
+          addText(forecast, "p", "Chưa có gợi ý hành lý bổ sung theo dự báo.");
         }
         const source = addText(forecast, "a", "Dữ liệu dự báo từ OpenWeather · mỗi 3 giờ");
         source.href = "https://openweathermap.org/api/forecast5";

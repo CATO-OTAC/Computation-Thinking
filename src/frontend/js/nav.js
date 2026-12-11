@@ -3,7 +3,7 @@
  * Quản lý menu đáp ứng (mobile toggle, bàn phím, aria-expanded) và phiên đăng nhập.
  */
 import { SessionStorage } from "./api.js?v=11";
-import { mountWeatherNotifications } from "./weather-notifications.js";
+import { mountWeatherNotifications } from "./weather-notifications.js?v=2";
 
 export function initGlobalNav(activePageKey = "") {
   const toggleBtn = document.querySelector(".nav-toggle-btn");

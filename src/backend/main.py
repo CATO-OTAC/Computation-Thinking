@@ -42,6 +42,7 @@ from src.backend.app.api.chat import router as chat_router
 from src.backend.app.api.itinerary import TRIP_TIMEZONE, refresh_active_trip_forecasts, router as itinerary_router
 from src.backend.app.api.manager import router as manager_router
 from src.backend.app.api.survey import router as survey_router
+from src.backend.app.api.poi_submissions import router as poi_submissions_router
 
 async def update_trip_weather_daily():
     last_refresh = None
@@ -89,6 +90,7 @@ app.include_router(auth_router)
 app.include_router(itinerary_router)
 app.include_router(manager_router)
 app.include_router(survey_router)
+app.include_router(poi_submissions_router)
 app.include_router(chat_router)
 
 

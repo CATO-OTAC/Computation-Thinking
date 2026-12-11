@@ -1,0 +1,37 @@
+.weather-place-options { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; }
+.weather-place-option {
+  padding: 5px 8px;
+  border: 1px solid #cbdff2;
+  border-radius: 8px;
+  background: #fff;
+  color: #075985;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.weather-place-option:hover { background: #eef7ff; }
+.weather-place-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(500px, calc(100% - 24px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #dbe5ef;
+  border-radius: 16px;
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 18px 54px rgb(15 23 42 / .26);
+}
+.weather-place-dialog::backdrop { background: rgb(15 23 42 / .45); }
+.weather-place-dialog header { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 14px 18px; background: #eef7ff; }
+.weather-place-dialog h2 { margin: 0; font-size: 19px; overflow-wrap: anywhere; }
+.weather-place-close { width: 32px; height: 32px; flex: none; border: 1px solid #cbdff2; border-radius: 8px; background: #fff; font-size: 20px; cursor: pointer; }
+.weather-place-body { display: grid; gap: 10px; padding: 14px 18px; font-size: 14px; }
+.weather-place-body p, .weather-place-body dl { margin: 0; }
+.weather-place-meta, .weather-place-body dt { color: #475569; }
+.weather-place-body dl { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.weather-place-body dl div { padding: 8px; border-radius: 8px; background: #f6f8fb; }
+.weather-place-body dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.weather-place-body a { justify-self: start; }
