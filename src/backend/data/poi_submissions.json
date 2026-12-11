@@ -1,0 +1,52 @@
+[
+  {
+    "id": "sub_3558953f0a",
+    "status": "pending",
+    "submitted_by": "nban23@clc.fitus.edu.vn",
+    "submitted_by_name": "Nguyễn Bình An",
+    "submitted_at": "2026-12-08T15:03:59.795989+00:00",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "",
+    "city": "Đà Lạt",
+    "name": "Tiệm cafe An",
+    "type": "Café",
+    "area": "Trung tâm & Chợ Đêm",
+    "weather_suitability": "Both",
+    "vibes": [
+      "Chill",
+      "Sightseeing"
+    ],
+    "avg_price": 50000.0,
+    "open_time": "08:00",
+    "close_time": "21:00",
+    "rating": 4.5,
+    "new_address": "",
+    "link": ""
+  },
+  {
+    "id": "sub_3229973293",
+    "status": "pending",
+    "submitted_by": "Khách du lịch",
+    "submitted_by_name": "Khách du lịch",
+    "submitted_at": "2026-12-08T14:31:33.288399+00:00",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_note": "",
+    "city": "Đà Lạt",
+    "name": "bánh mì crossant",
+    "type": "Restaurant",
+    "area": "Trung tâm & Chợ Đêm",
+    "weather_suitability": "Both",
+    "vibes": [
+      "Chill",
+      "Sightseeing"
+    ],
+    "avg_price": 50000.0,
+    "open_time": "08:00",
+    "close_time": "21:00",
+    "rating": 4.5,
+    "new_address": "",
+    "link": ""
+  }
+]

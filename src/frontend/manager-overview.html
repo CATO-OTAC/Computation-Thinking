@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tổng quan quản trị | Travel Planner</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/manager-workspace.css?v=20261211-typography">
+</head>
+<body class="manager-page">
+  <div class="admin-shell">
+    <aside class="admin-shell-sidebar">
+      <a class="admin-shell-brand" href="manager-overview.html">
+        <span aria-hidden="true">TP</span> <strong>Travel Planner<small>Quản trị</small></strong>
+      </a>
+    <nav class="admin-shell-nav" aria-label="Điều hướng quản trị">
+      <a href="manager-overview.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Tổng quan</span></a>
+      <a href="manager.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Địa điểm</span></a>
+      <a href="manager-submissions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg><span>Duyệt đề xuất</span></a>
+      <a href="manager-users.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3M17 5a3 3 0 0 1 0 6m1 3a4 4 0 0 1 3 4v2"/></svg><span>Người dùng</span></a>
+      <a href="manager-reviews.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a7 7 0 0 1-7 7H4l2-4a7 7 0 1 1 14-3Z"/><path d="M9 11h6"/></svg><span>Đánh giá</span></a>
+    </nav>
+      <div class="admin-shell-account">
+        <details class="admin-account-menu">
+          <summary><span id="nav-username">Tài khoản</span> <span aria-hidden="true">⌃</span></summary>
+          <div class="admin-account-links">
+            <a href="manager-profile.html">Hồ sơ của tôi</a>
+            <a id="manager-logout" href="login.html">Đăng xuất</a>
+          </div>
+        </details>
+      </div>
+    </aside>
+    <main class="admin-workspace">
+      <div class="admin-workspace-heading"><h1>Tổng quan quản trị</h1></div>
+      <section class="admin-overview-grid" aria-label="Chỉ số quản trị">
+        <a class="admin-overview-card" href="manager.html">
+          <span>Tổng địa điểm</span><strong id="overview-places">—</strong><small>Xem địa điểm →</small>
+        </a>
+        <a class="admin-overview-card" href="manager-submissions.html">
+          <span>Đề xuất chờ duyệt</span><strong id="overview-pending">—</strong><small>Mở hàng chờ →</small>
+        </a>
+        <a class="admin-overview-card" href="manager-reviews.html">
+          <span>Số phản hồi</span><strong id="overview-responses">—</strong><small>Xem phản hồi →</small>
+        </a>
+        <a class="admin-overview-card" href="manager-reviews.html">
+          <span>Điểm hài lòng trung bình</span><strong id="overview-score">—</strong><small>Xem đánh giá →</small>
+        </a>
+      </section>
+      <p id="overview-status" role="status">Đang tải số liệu…</p>
+    </main>
+  </div>
+
+  <script type="module">
+    import { AuthAPI, SessionStorage } from "./js/api.js?v=11";
+
+    const status = document.getElementById("overview-status");
+    const numbers = new Intl.NumberFormat("vi-VN");
+    const scores = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
+
+    document.getElementById("manager-logout").addEventListener("click", async event => {
+      event.preventDefault();
+      await AuthAPI.logout();
+      location.assign("login.html");
+    });
+
+    async function loadMetric(path) {
+      const response = await fetch("/api/manager/" + path, {
+        headers: { Authorization: "Bearer " + SessionStorage.getToken() }
+      });
+      if (response.status === 401 || response.status === 403) location.replace("login.html");
+      if (!response.ok) throw new Error("Không thể tải số liệu");
+      return response.json();
+    }
+
+    async function initOverview() {
+      try {
+        const { user } = await AuthAPI.getMe();
+        if (user?.role !== "manager") throw new Error();
+        document.getElementById("nav-username").textContent = user.name;
+      } catch {
+        location.replace("login.html");
+        return;
+      }
+
+      const [analytics, submissions] = await Promise.allSettled([
+        loadMetric("analytics"),
+        loadMetric("poi-submissions?status=pending")
+      ]);
+      if (analytics.status === "fulfilled") {
+        const data = analytics.value;
+        document.getElementById("overview-places").textContent = numbers.format(data.total_pois);
+        document.getElementById("overview-responses").textContent = numbers.format(data.total_survey_responses);
+        if (data.total_survey_responses > 0) {
+          document.getElementById("overview-score").textContent = scores.format(data.average_customer_satisfaction) + " / 5";
+        } else {
+          document.getElementById("overview-score").textContent = "Chưa có";
+        }
+      }
+      if (submissions.status === "fulfilled") {
+        document.getElementById("overview-pending").textContent = numbers.format(submissions.value.counts.pending);
+      }
+      status.textContent = [analytics, submissions].some(result => result.status === "rejected")
+        ? "Một số chỉ số chưa tải được. Hãy tải lại trang để thử lại."
+        : "";
+    }
+
+    initOverview();
+  </script>
+</body>
+</html>
