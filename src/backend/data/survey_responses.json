@@ -619,5 +619,136 @@
         "score": 5
       }
     ]
+  },
+  {
+    "survey_id": "SRV_20261211_140042",
+    "user_id": "nban23@clc.fitus.edu.vn",
+    "timestamp": "2026-12-11T14:00:42.380034",
+    "average_score": 5.0,
+    "comment": "",
+    "responses": [
+      {
+        "question_id": "Q1",
+        "tag": "UI",
+        "group": "Nhóm 1: Trải nghiệm sử dụng ứng dụng",
+        "score": 5
+      },
+      {
+        "question_id": "Q2",
+        "tag": "Performance",
+        "group": "Nhóm 1: Trải nghiệm sử dụng ứng dụng",
+        "score": 5
+      },
+      {
+        "question_id": "Q3",
+        "tag": "Input_Usability",
+        "group": "Nhóm 1: Trải nghiệm sử dụng ứng dụng",
+        "score": 5
+      },
+      {
+        "question_id": "Q4",
+        "tag": "Destination",
+        "group": "Nhóm 2: Chất lượng gợi ý của ứng dụng",
+        "score": 5
+      },
+      {
+        "question_id": "Q5",
+        "tag": "Schedule",
+        "group": "Nhóm 2: Chất lượng gợi ý của ứng dụng",
+        "score": 5
+      },
+      {
+        "question_id": "Q6",
+        "tag": "Rest_Time",
+        "group": "Nhóm 2: Chất lượng gợi ý của ứng dụng",
+        "score": 5
+      },
+      {
+        "question_id": "Q7",
+        "tag": "Cost",
+        "group": "Nhóm 2: Chất lượng gợi ý của ứng dụng",
+        "score": 5
+      },
+      {
+        "question_id": "Q8",
+        "tag": "Satisfaction",
+        "group": "Nhóm 3: Mức độ hài lòng của người dùng",
+        "score": 5
+      },
+      {
+        "question_id": "Q9",
+        "tag": "Retention",
+        "group": "Nhóm 3: Mức độ hài lòng của người dùng",
+        "score": 5
+      },
+      {
+        "question_id": "Q10",
+        "tag": "Recommendation",
+        "group": "Nhóm 3: Mức độ hài lòng của người dùng",
+        "score": 5
+      },
+      {
+        "question_id": "Q11",
+        "tag": "Style_Match",
+        "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+        "score": 5
+      },
+      {
+        "question_id": "Q12",
+        "tag": "Route_Order",
+        "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+        "score": 5
+      },
+      {
+        "question_id": "Q13",
+        "tag": "Visit_Duration",
+        "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+        "score": 5
+      },
+      {
+        "question_id": "Q14",
+        "tag": "Travel_Time",
+        "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+        "score": 5
+      },
+      {
+        "question_id": "Q15",
+        "tag": "Budget_Fit",
+        "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+        "score": 5
+      },
+      {
+        "question_id": "Q16",
+        "tag": "Dining_Fit",
+        "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+        "score": 5
+      },
+      {
+        "question_id": "Q17",
+        "tag": "Stay_Transport_Fit",
+        "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+        "score": 5
+      },
+      {
+        "question_id": "Q18",
+        "tag": "Daily_Balance",
+        "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+        "score": 5
+      },
+      {
+        "question_id": "Q19",
+        "tag": "Customization",
+        "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+        "score": 5
+      },
+      {
+        "question_id": "Q20",
+        "tag": "Plan_Adoption",
+        "group": "Nhóm 4: Mức độ phù hợp của lịch trình",
+        "score": 5
+      }
+    ],
+    "trip_id": "itin_91554869f9",
+    "trip_title": "Đà Lạt (3 ngày · 2 người)"
   }
 ]
