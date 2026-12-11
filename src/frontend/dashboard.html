@@ -200,76 +200,6 @@
       flex-wrap: wrap;
     }
 
-    /* KPI STRIP */
-    .dash-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 30px;
-    }
-
-    @media (max-width: 1024px) {
-      .dash-kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 560px) {
-      .dash-kpi-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .dash-kpi-card {
-      background: var(--surface);
-      border: 1px solid #e2eaf4;
-      border-radius: 16px;
-      padding: 18px 20px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, .035);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .dash-kpi-card::after {
-      position: absolute;
-      right: 0;
-      top: 0;
-      width: 4px;
-      height: 100%;
-      content: "";
-    }
-
-    .dash-kpi-card.blue::after { background: var(--brand-500); }
-    .dash-kpi-card.purple::after { background: #8b5cf6; }
-    .dash-kpi-card.amber::after { background: #f59e0b; }
-    .dash-kpi-card.emerald::after { background: #10b981; }
-
-    .dash-kpi-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--slate-500);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-
-    .dash-kpi-value {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--slate-900);
-      letter-spacing: -0.02em;
-    }
-
-    .dash-kpi-sub {
-      font-size: 11.5px;
-      color: var(--slate-500);
-    }
-
     /* ACTION CARDS GRID */
     .action-grid {
       display: grid;
@@ -537,55 +467,6 @@
       font-weight: 700;
       color: var(--slate-900);
     }
-
-    /* COMPUTATIONAL THINKING SUMMARY */
-    .ct-summary-box {
-      background: var(--surface);
-      border: 1px solid #e2eaf4;
-      border-radius: 18px;
-      padding: 26px 28px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, .035);
-    }
-
-    .ct-pill-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    @media (max-width: 900px) {
-      .ct-pill-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 500px) {
-      .ct-pill-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .ct-pill-card {
-      background: #f8fbff;
-      border: 1px solid #e2eaf4;
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .ct-pill-card h4 {
-      margin: 0 0 6px;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--brand-700);
-    }
-
-    .ct-pill-card p {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--slate-600);
-      line-height: 1.5;
-    }
   </style>
 </head>
 
@@ -670,41 +551,6 @@
           </svg>
           Đăng xuất
         </button>
-      </div>
-    </div>
-
-    <!-- STATS STRIP -->
-    <div class="dash-kpi-grid" id="dash-kpi-container">
-      <div class="dash-kpi-card blue">
-        <span class="dash-kpi-label">
-          <span>📍</span> Điểm đến hỗ trợ
-        </span>
-        <span class="dash-kpi-value">Đà Lạt & Nha Trang</span>
-        <span class="dash-kpi-sub">Cơ sở dữ liệu tọa độ thực tế</span>
-      </div>
-
-      <div class="dash-kpi-card purple">
-        <span class="dash-kpi-label">
-          <span>⚙️</span> Bộ máy giải thuật
-        </span>
-        <span class="dash-kpi-value">Đa ràng buộc</span>
-        <span class="dash-kpi-sub">Knapsack + Jaccard + Gom cụm</span>
-      </div>
-
-      <div class="dash-kpi-card amber">
-        <span class="dash-kpi-label">
-          <span>⭐</span> Đánh giá người dùng
-        </span>
-        <span class="dash-kpi-value" id="dash-kpi-satisfaction">4.6 / 5.0</span>
-        <span class="dash-kpi-sub">Thang đo Likert 10 tiêu chí</span>
-      </div>
-
-      <div class="dash-kpi-card emerald">
-        <span class="dash-kpi-label">
-          <span>🛡️</span> Xác thực & Phiên
-        </span>
-        <span class="dash-kpi-value">7 Ngày</span>
-        <span class="dash-kpi-sub">Token mã hóa an toàn</span>
       </div>
     </div>
 
@@ -823,35 +669,6 @@
         <div class="details-row">
           <span class="details-label">Quyền hạn truy cập</span>
           <span class="details-value" id="detail-permissions">Quyền xem lịch trình</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4 PILLARS SUMMARY -->
-    <div class="ct-summary-box">
-      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-        <h3 style="font-size:16px; font-weight:800; color:var(--slate-900); margin:0;">
-          Ứng dụng 4 trụ cột Tư duy tính toán (Computational Thinking)
-        </h3>
-        <span style="font-size:12px; color:var(--slate-500); font-weight:700;">CSC10014 · Nhóm 02</span>
-      </div>
-
-      <div class="ct-pill-grid">
-        <div class="ct-pill-card">
-          <h4>1. Phân rã (Decomposition)</h4>
-          <p>Tách bài toán chuyến đi thành 5 phân nhóm chi phí và lịch trình từng ngày khoa học.</p>
-        </div>
-        <div class="ct-pill-card">
-          <h4>2. Nhận diện mẫu (Pattern Recognition)</h4>
-          <p>Áp dụng tỷ lệ phân bổ ngân sách tối ưu và gom cụm không gian giảm di chuyển vòng quanh.</p>
-        </div>
-        <div class="ct-pill-card">
-          <h4>3. Trừu tượng hóa (Abstraction)</h4>
-          <p>Mô hình hóa thông tin địa điểm theo tọa độ, giá vé và điều kiện thời tiết trong nhà / ngoài trời.</p>
-        </div>
-        <div class="ct-pill-card">
-          <h4>4. Thiết kế giải thuật (Algorithm Design)</h4>
-          <p>Tính cự ly địa lý, đối sánh mức độ phù hợp sở thích và xử lý thích ứng thời tiết linh hoạt.</p>
         </div>
       </div>
     </div>
@@ -1081,18 +898,6 @@
         if (fMgr) fMgr.style.display = "inline";
         const fRev = document.getElementById("footer-reviews-link");
         if (fRev) fRev.style.display = "inline";
-
-        fetch("/api/manager/analytics", {
-          headers: { "Authorization": `Bearer ${token}` }
-        })
-          .then(res => res.json())
-          .then(data => {
-            if (data && data.average_customer_satisfaction) {
-              const satEl = document.getElementById("dash-kpi-satisfaction");
-              if (satEl) satEl.textContent = `${data.average_customer_satisfaction} / 5.0`;
-            }
-          })
-          .catch(() => {});
       } else if (user.id) {
         // Tải danh sách lịch trình đã lưu cho Du khách
         loadUserSavedTrips(user.id);

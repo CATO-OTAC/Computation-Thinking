@@ -171,58 +171,6 @@
       margin-bottom: 34px;
     }
 
-    /* Trust Metrics Strip */
-    .metrics-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      border-radius: var(--radius-xl);
-      padding: 16px 20px;
-      box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
-    }
-
-    @media (max-width: 640px) {
-      .metrics-bar {
-        grid-template-columns: 1fr;
-      }
-      .metric-cell:not(:last-child) {
-        border-right: none;
-        border-bottom: 1px solid var(--border-light);
-        padding-bottom: 12px;
-      }
-    }
-
-    .metric-cell {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .metric-cell:not(:last-child) {
-      border-right: 1px solid var(--border-light);
-      padding-right: 12px;
-    }
-
-    .metric-value {
-      font-size: 23px;
-      font-weight: 850;
-      color: var(--brand-600);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      line-height: 1.2;
-    }
-
-    .metric-caption {
-      font-size: 12.5px;
-      color: var(--slate-600);
-      font-weight: 600;
-      margin-top: 4px;
-      line-height: 1.35;
-    }
-
     /* ==========================================================================
        FLOATING QUICK-PLAN BOOKING WIDGET (AIRBNB / HOPPER STYLE)
        ========================================================================== */
@@ -936,70 +884,6 @@
     }
 
     /* ==========================================================================
-       COMPUTATIONAL THINKING 4 PILLARS BENTO GRID
-       ========================================================================== */
-    .bento-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      width: 100%;
-    }
-
-    @media (max-width: 1040px) {
-      .bento-grid-4 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .bento-grid-4 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .bento-pillar-card {
-      background: #ffffff;
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      border-radius: 18px;
-      padding: 26px 22px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
-      transition: all var(--transition-fast);
-    }
-
-    .bento-pillar-card:hover {
-      border-color: var(--brand-400);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px -4px rgba(2, 132, 199, 0.1);
-    }
-
-    .bento-icon-sq {
-      width: 46px;
-      height: 46px;
-      border-radius: var(--radius-lg);
-      background: #f0f9ff;
-      color: var(--brand-600);
-      font-size: 22px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 16px;
-    }
-
-    .bento-card-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 8px;
-    }
-
-    .bento-card-text {
-      font-size: 13.5px;
-      color: #64748b;
-      line-height: 1.6;
-    }
-
-    /* ==========================================================================
        USER FEEDBACK & SURVEY RATINGS (SOCIAL PROOF)
        ========================================================================== */
     .reviews-grid-3 {
@@ -1242,7 +1126,7 @@
           </h1>
 
           <p class="hero-lead-text">
-            Tự động cân đối ngân sách 5 nhóm theo <b>trần cứng (Hard Budget Ceiling)</b>, thuật toán gom cụm giảm <b>30% cự ly di chuyển (Zero Zigzagging)</b> và linh hoạt đổi lịch trình sang không gian trong nhà khi thời tiết mưa gió.
+            Lập kế hoạch khám phá Đà Lạt và Nha Trang gọn gàng, tối ưu lộ trình và chi phí cho từng chuyến đi.
           </p>
 
           <div class="hero-cta-group">
@@ -1252,22 +1136,6 @@
             <a href="planner.html?demo=true" class="btn btn-secondary btn-lg" onclick="sessionStorage.setItem('trigger_demo', '1');">
               ✨ Trải nghiệm Demo tức thì
             </a>
-          </div>
-
-          <!-- TRUST METRICS STRIP -->
-          <div class="metrics-bar">
-            <div class="metric-cell">
-              <span class="metric-value">100%</span>
-              <span class="metric-caption">Tuân thủ nghiêm ngặt trần chi phí đã đặt</span>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-value">Zero-Zigzag</span>
-              <span class="metric-caption">Gom cụm không gian tiết kiệm cự ly</span>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-value" id="stat-total-places">64</span>
-              <span class="metric-caption">Địa điểm chọn lọc (cập nhật thời gian thực)</span>
-            </div>
           </div>
         </div>
 
@@ -1460,7 +1328,7 @@
     <section class="section-container">
       <div class="section-intro-center">
         <span class="kicker-tag">Tại sao chọn Travel Planner?</span>
-        <h2 class="section-headline">Giải quyết triệt để những bực bội khi đi du lịch</h2>
+        <h2 class="section-headline">Giải quyết những rắc rối khi đi du lịch</h2>
         <p class="section-subtext">Khác biệt giữa việc tự lên lịch thủ công mò mẫm và việc sử dụng tư duy tính toán thông minh.</p>
       </div>
 
@@ -1635,49 +1503,6 @@
           <h3 class="step-card-title">Nhận lịch trình & Bản đồ số</h3>
           <p class="step-card-desc">
             Xem timeline chi tiết từng giờ, bảng phân bổ ngân sách 5 nhóm minh bạch và lộ trình tương tác trên bản đồ Leaflet không lòng vòng.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPUTATIONAL THINKING 4 PILLARS (BENTO GRID) -->
-    <section class="section-container">
-      <div class="section-intro-center">
-        <span class="kicker-tag">Nền tảng khoa học máy tính</span>
-        <h2 class="section-headline">Ứng dụng 4 Trụ Cột Tư Duy Tính Toán</h2>
-        <p class="section-subtext">Giải pháp chuyển hóa bài toán du lịch thực tế thành các giải thuật máy tính hiệu quả của đề tài CSC10014.</p>
-      </div>
-
-      <div class="bento-grid-4">
-        <div class="bento-pillar-card">
-          <div class="bento-icon-sq">🧩</div>
-          <h4 class="bento-card-title">1. Phân rã (Decomposition)</h4>
-          <p class="bento-card-text">
-            Chia nhỏ kế hoạch chuyến đi thành 5 thành phần tài chính độc lập và phân chia từng chặng hoạt động sáng – trưa – chiều – tối.
-          </p>
-        </div>
-
-        <div class="bento-pillar-card">
-          <div class="bento-icon-sq">🔍</div>
-          <h4 class="bento-card-title">2. Nhận diện mẫu (Pattern Recognition)</h4>
-          <p class="bento-card-text">
-            Sử dụng hệ số tương đồng Jaccard Similarity đối sánh gu du khách với đặc tính địa điểm nhằm gợi ý đúng sở thích cá nhân.
-          </p>
-        </div>
-
-        <div class="bento-pillar-card">
-          <div class="bento-icon-sq">📐</div>
-          <h4 class="bento-card-title">3. Trừu tượng hóa (Abstraction)</h4>
-          <p class="bento-card-text">
-            Mô hình hóa các thuộc tính cốt lõi: Tọa độ GPS, chi phí vé, thời lượng lưu trú và phân loại địa điểm trong nhà / ngoài trời.
-          </p>
-        </div>
-
-        <div class="bento-pillar-card">
-          <div class="bento-icon-sq">⚡</div>
-          <h4 class="bento-card-title">4. Thiết kế giải thuật (Algorithm Design)</h4>
-          <p class="bento-card-text">
-            Kết hợp bài toán Cái Ba Lô (Knapsack) thỏa mãn trần ngân sách với thuật toán gom cụm không gian triệt tiêu di chuyển lòng vòng.
           </p>
         </div>
       </div>

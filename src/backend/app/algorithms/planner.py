@@ -3,11 +3,11 @@
 Tích hợp đầy đủ các quy tắc nghiệp vụ:
 1. Chặn trùng lặp địa điểm tuyệt đối giữa các ngày và khung giờ (kể cả trong danh sách đổi).
 2. Vé xe xuất phát từ TP.HCM:
-   - Chuyến 1 điểm đến: 1 lần chọn vé khứ hồi 2 chiều (TP.HCM ⇄ Đà Lạt hoặc TP.HCM ⇄ Nha Trang).
-   - Chuyến kết hợp 2 điểm đến: 3 lần chọn vé 1 chiều (TP.HCM → Đà Lạt, Đà Lạt → Nha Trang, Nha Trang → TP.HCM).
+  - Chuyến 1 điểm đến: 1 lần chọn vé khứ hồi 2 chiều (TP.HCM ⇄ Đà Lạt hoặc TP.HCM ⇄ Nha Trang).
+  - Chuyến kết hợp 2 điểm đến: 3 lần chọn vé 1 chiều (TP.HCM → Đà Lạt, Đà Lạt → Nha Trang, Nha Trang → TP.HCM).
 3. Sàn chi phí tối thiểu tính từ giá vé xe rẻ nhất thực tế trong transport_tickets.json nhân số người.
 4. Lọc cứng vé xe & nơi cư trú nằm trong tầm ngân sách theo công thức phần trăm.
-5. Gắn cờ rủi ro & đánh dấu vượt ngân sách (is_over_budget / is_high_budget_risk) cho từng ứng viên.
+5. Cảnh báo chi phí bữa ăn/tham quan theo quỹ còn lại chia cho số buổi còn lại + miễn cảnh báo món bình dân.
 """
 
 import json
@@ -15,6 +15,7 @@ import math
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import quote_plus
 
 CURRENT_FILE = Path(__file__).resolve()
 DATA_DIR = CURRENT_FILE.parents[2] / "data"
@@ -118,6 +119,29 @@ def _read_json_cached(path: Path, default: Any) -> Any:
         return data
     except Exception:
         return default
+
+
+def build_google_maps_url(place: Dict[str, Any], city_name: str = "") -> str:
+    existing = (
+        place.get("google_maps_url")
+        or place.get("maps_url")
+        or place.get("map_url")
+        or ""
+    )
+    if isinstance(existing, str) and existing.strip().startswith("http"):
+        return existing.strip()
+
+    name = str(place.get("name") or "").strip()
+    addr = str(place.get("new_address") or place.get("old_address") or city_name or "").strip()
+    query_parts = [p for p in (name, addr) if p]
+    if query_parts:
+        return f"https://www.google.com/maps/search/?api=1&query={quote_plus(', '.join(query_parts))}"
+
+    lat = place.get("lat")
+    lng = place.get("lng")
+    if lat is not None and lng is not None:
+        return f"https://www.google.com/maps/search/?api=1&query={lat},{lng}"
+    return "https://www.google.com/maps"
 
 
 def load_pricing_rules() -> Dict[str, Any]:
@@ -263,10 +287,6 @@ def _build_transport_item(
 
 
 def get_transport_legs_for_trip(destination: str, party_size: int = 1) -> List[Dict[str, Any]]:
-    """Tạo danh sách các chặng vé xe xuất phát từ TP.HCM:
-    - Chuyến 1 điểm đến: 1 chặng khứ hồi 2 chiều (TP.HCM ⇄ Đà Lạt hoặc TP.HCM ⇄ Nha Trang).
-    - Chuyến kết hợp 2 điểm đến: 3 chặng 1 chiều (TP.HCM → Đà Lạt, Đà Lạt → Nha Trang, Nha Trang → TP.HCM).
-    """
     tickets = _read_json_cached(DATA_DIR / "transport_tickets.json", [])
     if not isinstance(tickets, list):
         tickets = []
@@ -344,7 +364,6 @@ def get_transport_legs_for_trip(destination: str, party_size: int = 1) -> List[D
 
 
 def get_minimum_transport_cost(destination: str, days: int, party_size: int) -> Tuple[float, float, float]:
-    """Tính chi phí di chuyển tối thiểu dựa trên giá vé xe thực tế thấp nhất trong transport_tickets.json."""
     rules = load_pricing_rules()
     floor = rules["floor_rates_vnd"]
     local_rate = float(floor["local_transit_per_person_per_day"])
@@ -487,7 +506,7 @@ def build_default_services(poi_id: str, poi_type: str, avg_price: float, price_n
     }]
 
 
-def infer_area_from_address(address: str, city: str) -> str:
+def _infer_area_from_address(address: str, city: str) -> str:
     addr = address.lower()
     if "Đà Lạt" in city:
         if any(k in addr for k in ("tuyền lâm", "phường 3", "phường 4", "đèo prenn", "đống đa", "triệu việt vương")):
@@ -527,13 +546,13 @@ def load_places_for_city(city_name: str) -> List[Dict[str, Any]]:
 
         poi_type = str(raw.get("type") or "Attraction").strip()
         cost = float(raw.get("avg_price") or 0)
-        area = raw.get("area") or infer_area_from_address(
+        area = raw.get("area") or _infer_area_from_address(
             raw.get("new_address") or raw.get("old_address") or "", canonical_city
         )
         price_note = raw.get("price_note") or ""
         price_label = raw.get("price_label") or get_default_price_label(poi_type, cost)
 
-        matched.append({
+        enriched = {
             **raw,
             "stt": stt,
             "id": poi_id,
@@ -549,7 +568,9 @@ def load_places_for_city(city_name: str) -> List[Dict[str, Any]]:
             "close_time": raw.get("close_time") or "22:00",
             "avg_duration_minutes": raw.get("avg_duration_minutes") or 90,
             "weather_suitability": raw.get("weather_suitability") or "Both",
-        })
+        }
+        enriched["google_maps_url"] = build_google_maps_url(enriched, canonical_city)
+        matched.append(enriched)
 
     return matched
 
@@ -618,7 +639,6 @@ def check_budget_feasibility(
     party_size: int,
     budget_vnd: float
 ) -> Tuple[bool, float, Dict[str, float], Optional[str]]:
-    """Tính chi phí sàn tối thiểu có cộng giá vé xe thực tế thấp nhất từ TP.HCM trong hệ thống."""
     rules = load_pricing_rules()
     floor = rules["floor_rates_vnd"]
 
@@ -802,7 +822,7 @@ def generate_optimized_itinerary(
         if v and v != "__SKIPPED__"
     }
 
-    # 1. NƠI CƯ TRÚ: Chỉ gợi ý những nơi cư trú nằm trong tầm trần ngân sách (theo công thức %)
+    # 1. NƠI CƯ TRÚ
     def rank_stays_for_city(city_name: str, pool: List[Dict[str, Any]]) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
         stays = [p for p in pool if p.get("type") == "Accommodation"]
         max_nightly = ceilings["room_ceiling_per_night"]
@@ -818,7 +838,7 @@ def generate_optimized_itinerary(
             aud_bonus = 0.35 if audience_code in [a.upper() for a in s.get("suitable_audiences", [])] else 0.0
             rating_score = (float(s.get("rating") or 4.0) / 5.0) * 0.4
             score = (jaccard * 1.5) + aud_bonus + rating_score
-            all_scored.append({
+            stay_item = {
                 **s,
                 "id": s_id,
                 "score": round(score, 3),
@@ -826,7 +846,9 @@ def generate_optimized_itinerary(
                 "rooms_needed": rooms_needed,
                 "group_nightly_cost": price_per_room_night * rooms_needed,
                 "price_note": f"{price_per_room_night:,.0f}đ/phòng/đêm × {rooms_needed} phòng = {price_per_room_night * rooms_needed:,.0f}đ/đêm ({party_size} khách)",
-            })
+            }
+            stay_item["google_maps_url"] = build_google_maps_url(stay_item, city_name)
+            all_scored.append(stay_item)
 
         all_scored.sort(key=lambda x: x["score"], reverse=True)
         in_budget_stays = [s for s in all_scored if s["within_budget"]]
@@ -854,6 +876,7 @@ def generate_optimized_itinerary(
                 "area": "City Center" if "Đà Lạt" in city_name else "Coastal Center",
                 "within_budget": True,
             }
+            chosen["google_maps_url"] = build_google_maps_url(chosen, city_name)
 
         used_poi_ids.add(chosen["id"])
         return chosen, in_budget_stays
@@ -866,7 +889,7 @@ def generate_optimized_itinerary(
             stay_by_city[c_name] = chosen_stay
             stay_options_by_city[c_name] = stay_cands
 
-    # 2. VÉ XE TỪ TP.HCM:
+    # 2. VÉ XE TỪ TP.HCM
     raw_legs = get_transport_legs_for_trip(destination, party_size)
     leg_budget_cap_total = ceilings["intercity_ticket_ceiling_total"]
     total_min_ticket = max(1.0, min_breakdown["min_ticket_est"])
@@ -932,7 +955,7 @@ def generate_optimized_itinerary(
     )
     total_transport_cost = local_transit_cost + intercity_ticket_cost
 
-    # 3. LỊCH TRÌNH CHI TIẾT TỪNG NGÀY (Quỹ trừ lùi động + Chống trùng tuyệt đối)
+    # 3. LỊCH TRÌNH CHI TIẾT TỪNG NGÀY
     daily_itinerary = []
     total_dining_cost = 0.0
     total_activities_cost = 0.0
@@ -944,11 +967,14 @@ def generate_optimized_itinerary(
         0.0,
         budget_vnd - actual_hotel_cost - total_transport_cost - ceilings["contingency_floor"]
     )
-    remaining_dining_pool = min(ceilings["meal_ceiling_total"], non_fixed_budget * 0.65)
-    remaining_activity_pool = min(ceilings["ticket_ceiling_total"], non_fixed_budget * 0.35)
+    dining_budget_pool = max(ceilings["meal_ceiling_total"], non_fixed_budget * 0.65)
+    activity_budget_pool = max(ceilings["ticket_ceiling_total"], non_fixed_budget * 0.35)
+    remaining_dining_pool = dining_budget_pool
+    remaining_activity_pool = activity_budget_pool
 
-    total_dining_slots = sum(
-        1 for _, _, _ in day_city_map
+    total_dining_weight = sum(
+        (0.70 if s["role"] in ("BREAKFAST", "AFTERNOON_CAFE") else 1.25)
+        for _, _, _ in day_city_map
         for s in audience_template["slots"]
         if s["role"] in ("BREAKFAST", "LUNCH", "DINNER", "AFTERNOON_CAFE")
     )
@@ -957,7 +983,7 @@ def generate_optimized_itinerary(
         for s in audience_template["slots"]
         if s["role"] not in ("REST", "BREAKFAST", "LUNCH", "DINNER", "AFTERNOON_CAFE")
     )
-    rem_dining_slots = max(1, total_dining_slots)
+    rem_dining_weight = max(0.70, total_dining_weight)
     rem_activity_slots = max(1, total_activity_slots)
 
     area_name_map = {
@@ -1024,13 +1050,14 @@ def generate_optimized_itinerary(
                 continue
 
             is_dining_slot = role in ("BREAKFAST", "LUNCH", "DINNER", "AFTERNOON_CAFE")
+            role_weight = 0.70 if role in ("BREAKFAST", "AFTERNOON_CAFE") else 1.25
             if is_dining_slot:
-                role_weight = 0.6 if role in ("BREAKFAST", "AFTERNOON_CAFE") else 1.35
-                dynamic_slot_cap = (remaining_dining_pool / max(1, rem_dining_slots)) * role_weight
-                max_unit_budget = max(35_000.0, dynamic_slot_cap / party_size)
+                dynamic_slot_cap = remaining_dining_pool * (role_weight / max(0.70, rem_dining_weight))
+                safe_unit_floor = 65_000.0 if role in ("BREAKFAST", "AFTERNOON_CAFE") else 95_000.0
+                max_unit_budget = max(safe_unit_floor, dynamic_slot_cap / party_size)
             else:
                 dynamic_slot_cap = remaining_activity_pool / max(1, rem_activity_slots)
-                max_unit_budget = max(0.0, dynamic_slot_cap / party_size)
+                max_unit_budget = max(50_000.0, dynamic_slot_cap / party_size)
 
             locked_id = (locked_places or {}).get(lock_key)
             is_slot_locked = bool(locked_id and locked_id != "__SKIPPED__")
@@ -1055,7 +1082,6 @@ def generate_optimized_itinerary(
                     unit_price = float(p.get("avg_price") or 0)
                     slot_group_cost = unit_price * party_size
                     budget_ok = unit_price <= max_unit_budget
-                    high_risk = (unit_price > max_unit_budget * 0.85) and (slot_group_cost > 0)
                     area_ok = (p.get("area") == target_area)
 
                     jaccard = compute_jaccard_similarity(combined_vibes, p.get("vibes", []))
@@ -1081,17 +1107,18 @@ def generate_optimized_itinerary(
                         + rating_score
                         + proximity_bonus
                     )
-                    scored_list.append({
+                    cand_obj = {
                         **p,
                         "id": p_id,
+                        "google_maps_url": p.get("google_maps_url") or build_google_maps_url(p, c_name),
                         "score": round(total_score, 3),
                         "jaccard_match": int(jaccard * 100),
                         "distance_from_prev_km": dist_from_prev,
                         "slot_group_cost": slot_group_cost,
                         "within_budget": budget_ok,
-                        "is_high_budget_risk": high_risk,
                         "open_match": open_ok,
-                    })
+                    }
+                    scored_list.append(cand_obj)
 
                 scored_list.sort(key=lambda x: (x["open_match"], x["within_budget"], x["score"]), reverse=True)
                 return scored_list
@@ -1114,10 +1141,10 @@ def generate_optimized_itinerary(
                             chosen_place = {
                                 **p,
                                 "id": p_id,
+                                "google_maps_url": p.get("google_maps_url") or build_google_maps_url(p, c_name),
                                 "jaccard_match": 85,
                                 "slot_group_cost": unit_p * party_size,
                                 "within_budget": unit_p <= max_unit_budget,
-                                "is_high_budget_risk": unit_p > max_unit_budget * 0.85,
                             }
                             break
 
@@ -1126,7 +1153,7 @@ def generate_optimized_itinerary(
 
             if not chosen_place:
                 if is_dining_slot:
-                    rem_dining_slots = max(1, rem_dining_slots - 1)
+                    rem_dining_weight = max(0.70, rem_dining_weight - role_weight)
                 else:
                     rem_activity_slots = max(1, rem_activity_slots - 1)
                 continue
@@ -1140,7 +1167,7 @@ def generate_optimized_itinerary(
             if chosen_place.get("type") in ("Restaurant", "Café", "Cafe"):
                 total_dining_cost += c_step
                 remaining_dining_pool = max(0.0, remaining_dining_pool - c_step)
-                rem_dining_slots = max(1, rem_dining_slots - 1)
+                rem_dining_weight = max(0.70, rem_dining_weight - role_weight)
             else:
                 total_activities_cost += c_step
                 remaining_activity_pool = max(0.0, remaining_activity_pool - c_step)
@@ -1185,7 +1212,6 @@ def generate_optimized_itinerary(
 
     # 4. Knapsack Repair: Hạ cấp các slot CHƯA KHÓA nếu tổng chi phí vẫn vượt ngân sách
     total_projected_spent = total_transport_cost + actual_hotel_cost + total_dining_cost + total_activities_cost
-    auto_adjusted_count = 0
 
     while total_projected_spent > budget_vnd:
         best_swap = None
@@ -1226,38 +1252,107 @@ def generate_optimized_itinerary(
             total_activities_cost -= saving
 
         total_projected_spent -= saving
-        auto_adjusted_count += 1
 
     # 5. Hậu xử lý danh sách đổi thủ công (ranked_options):
     # - Loại bỏ tuyệt đối mọi điểm đã chọn ở các khung giờ khác (used_poi_ids)
-    # - Đánh dấu phương án gây lố ngân sách (is_over_budget) hoặc nguy cơ vượt ngân sách (is_high_budget_risk)
+    # - Tính cảnh báo chi phí dựa trên quỹ ăn uống còn lại chia cho số buổi ăn còn lại + miễn cảnh báo món rẻ
+    all_dining_acts: List[Tuple[int, Dict[str, Any]]] = []
+    all_activity_acts: List[Tuple[int, Dict[str, Any]]] = []
+    seq_idx = 0
     for day_obj in daily_itinerary:
         for act_obj in day_obj["activities"]:
-            if act_obj.get("role") == "REST":
+            role = act_obj.get("role")
+            if role == "REST":
                 continue
+            seq_idx += 1
+            if role in ("BREAKFAST", "LUNCH", "DINNER", "AFTERNOON_CAFE"):
+                all_dining_acts.append((seq_idx, act_obj))
+            else:
+                all_activity_acts.append((seq_idx, act_obj))
+
+    available_after_fixed = max(
+        0.0,
+        budget_vnd - actual_hotel_cost - total_transport_cost - total_activities_cost - ceilings["contingency_floor"]
+    )
+    dining_cap_for_warn = max(ceilings["meal_ceiling_total"], available_after_fixed, total_dining_cost)
+    activity_cap_for_warn = max(ceilings["ticket_ceiling_total"], total_activities_cost)
+
+    cur_seq = 0
+    for day_obj in daily_itinerary:
+        c_name = day_obj.get("city", "")
+        for act_obj in day_obj["activities"]:
+            role = act_obj.get("role")
+            if role == "REST":
+                continue
+            cur_seq += 1
             current_id = act_obj["place"].get("id")
             current_slot_cost = float(act_obj.get("cost_vnd") or 0)
             base_without_this_slot = total_projected_spent - current_slot_cost
+            is_dining_slot = role in ("BREAKFAST", "LUNCH", "DINNER", "AFTERNOON_CAFE")
+            slot_w = 0.70 if role in ("BREAKFAST", "AFTERNOON_CAFE") else 1.25
+
+            if is_dining_slot:
+                spent_other_dining = sum(
+                    float(a.get("cost_vnd") or 0) for s_i, a in all_dining_acts if s_i != cur_seq
+                )
+                rem_dining_budget = max(0.0, dining_cap_for_warn - spent_other_dining)
+                future_dining_weight = sum(
+                    (0.70 if a.get("role") in ("BREAKFAST", "AFTERNOON_CAFE") else 1.25)
+                    for s_i, a in all_dining_acts if s_i >= cur_seq
+                )
+                fair_allowance = rem_dining_budget * (slot_w / max(0.70, future_dining_weight))
+                cheap_unit_safe = 65_000.0 if role in ("BREAKFAST", "AFTERNOON_CAFE") else 95_000.0
+                rem_count_label = sum(1 for s_i, _ in all_dining_acts if s_i >= cur_seq)
+            else:
+                spent_other_acts = sum(
+                    float(a.get("cost_vnd") or 0) for s_i, a in all_activity_acts if s_i != cur_seq
+                )
+                rem_act_budget = max(0.0, activity_cap_for_warn - spent_other_acts)
+                future_act_count = max(1, sum(1 for s_i, _ in all_activity_acts if s_i >= cur_seq))
+                fair_allowance = rem_act_budget / future_act_count
+                cheap_unit_safe = 50_000.0
+                rem_count_label = future_act_count
 
             filtered_options = []
             for cand in act_obj.get("ranked_options", []):
                 c_id = cand.get("id")
                 if c_id != current_id and c_id in used_poi_ids:
                     continue
-                cand_slot_cost = float(cand.get("avg_price") or 0) * party_size
+                unit_p = float(cand.get("avg_price") or 0)
+                cand_slot_cost = unit_p * party_size
                 projected_if_picked = base_without_this_slot + cand_slot_cost
                 over_amount = max(0.0, projected_if_picked - budget_vnd)
                 is_over = projected_if_picked > budget_vnd
-                is_risk = (not is_over) and (
-                    projected_if_picked > budget_vnd * 0.92 or not cand.get("within_budget", True)
+
+                is_risk = (
+                    (not is_over)
+                    and (cand_slot_cost > 0)
+                    and (unit_p > cheap_unit_safe)
+                    and (cand_slot_cost > fair_allowance * 1.25)
                 )
+                risk_reason = ""
+                if is_risk:
+                    if is_dining_slot:
+                        risk_reason = (
+                            f"Chi phí cả đoàn ({cand_slot_cost:,.0f}đ) cao hơn 1.25× định mức ăn uống "
+                            f"({fair_allowance:,.0f}đ/buổi) cho {rem_count_label} buổi ăn còn lại"
+                        )
+                    else:
+                        risk_reason = (
+                            f"Chi phí cả đoàn ({cand_slot_cost:,.0f}đ) cao hơn 1.25× định mức tham quan "
+                            f"({fair_allowance:,.0f}đ/điểm) cho {rem_count_label} điểm còn lại"
+                        )
+
                 filtered_options.append({
                     **cand,
+                    "google_maps_url": cand.get("google_maps_url") or build_google_maps_url(cand, c_name),
                     "slot_group_cost": cand_slot_cost,
+                    "fair_slot_allowance": round(fair_allowance),
                     "projected_total_if_selected": projected_if_picked,
                     "over_budget_amount": over_amount,
                     "is_over_budget": is_over,
                     "is_high_budget_risk": is_risk,
+                    "budget_risk_reason": risk_reason,
                 })
             act_obj["ranked_options"] = filtered_options
 

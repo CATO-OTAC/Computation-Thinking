@@ -514,6 +514,32 @@
     .change-place-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border: 1px solid #bfdbfe; border-radius: var(--radius-md); background: #f8fbff; color: var(--brand-700); cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
     .change-place-btn:hover { border-color: var(--brand-500); background: var(--brand-50); }
 
+    .poi-gmaps-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      color: var(--brand-600);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .poi-gmaps-link:hover {
+      text-decoration: underline;
+      color: var(--brand-700);
+    }
+
+    .day-hotel-gmaps {
+      color: #fff;
+      text-decoration: underline;
+      font-weight: 700;
+      margin-left: 6px;
+      opacity: 0.95;
+    }
+    .day-hotel-gmaps:hover {
+      opacity: 1;
+    }
+
     .review-dialog {
       width: min(580px, calc(100vw - 32px));
       max-height: min(860px, calc(100vh - 32px));
@@ -534,14 +560,14 @@
     .review-progress-track { grid-column: 1 / -1; height: 5px; overflow: hidden; border-radius: 999px; background: var(--slate-100); }
     .review-progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand-500), #38bdf8); transition: width .25s ease; }
 
-    /* Thanh chi phí trực tiếp trong modal duyệt */
+    /* Thanh chi phí trực tiếp trong modal duyệt (4 chỉ số 2x2) */
     .review-live-budget {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 12px;
       margin-bottom: 12px;
-      padding: 10px 12px;
+      padding: 10px 14px;
       border-radius: 14px;
       border: 1px solid #dbeafe;
       background: #f8fbff;
@@ -569,6 +595,32 @@
     .review-live-budget.over strong.remain-val {
       color: #b91c1c;
     }
+    .review-live-budget-note {
+      grid-column: 1 / -1;
+      margin-top: 2px;
+      padding-top: 7px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-600);
+      text-align: center;
+    }
+    .review-live-transit-note {
+      grid-column: 1 / -1;
+      padding-top: 6px;
+      margin-top: 2px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-600);
+      text-align: center;
+    }
+    .review-live-transit-note strong {
+      display: inline;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand-700);
+    }
 
     .review-card { width: min(100%, 440px); overflow: hidden; border: 1px solid #dbeafe; border-radius: 20px; background: #fff; box-shadow: 0 12px 28px rgba(2,132,199,.10); text-align: center; }
     .review-card.over-budget {
@@ -582,10 +634,11 @@
     }
     .review-budget-alert {
       margin: 10px 0 0;
-      padding: 6px 10px;
+      padding: 7px 10px;
       border-radius: 10px;
       font-size: 11.5px;
       font-weight: 800;
+      line-height: 1.4;
     }
     .review-budget-alert.over {
       background: #fee2e2;
@@ -608,6 +661,25 @@
     .review-card h3 { margin: 9px 0 6px; color: var(--slate-900); font-size: 21px; line-height: 1.25; }
     .review-card p { margin: 0; color: var(--slate-600); font-size: 13px; line-height: 1.5; }
     .review-card-address { margin-top: 5px !important; font-size: 12px !important; color: var(--slate-500) !important; }
+    .review-gmaps-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 9px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+    }
+    .review-gmaps-link:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+    }
     .review-card-meta { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 13px; }
     .review-card-meta span { padding: 5px 9px; border-radius: var(--radius-full); background: var(--slate-50); color: var(--slate-600); font-size: 11px; font-weight: 700; }
     .review-price-label { margin-top: 10px; font-size: 11.5px; font-weight: 700; color: var(--brand-700); }
@@ -843,7 +915,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   
   <script type="module">
-    import { initGlobalNav } from "./js/nav.js?v=13";
+    import { initGlobalNav } from "./js/nav.js?v=12";
     import { SessionStorage } from "./js/api.js?v=12";
     import { buildTripCalendar } from "./js/calendar-export.mjs";
     initGlobalNav("planner");
@@ -893,6 +965,25 @@
       const day = String(d.getDate()).padStart(2, '0');
       return `${y}-${m}-${day}`;
     };
+
+    function getGoogleMapsUrl(place, cityName = "") {
+      if (!place) return "https://www.google.com/maps";
+      const existing = place.google_maps_url || place.maps_url || place.map_url;
+      if (typeof existing === "string" && existing.trim().startsWith("http")) {
+        return existing.trim();
+      }
+      const parts = [
+        place.name,
+        place.new_address || place.old_address || cityName
+      ].filter(Boolean);
+      if (parts.length > 0) {
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(parts.join(", "))}`;
+      }
+      if (place.lat && place.lng) {
+        return `https://www.google.com/maps/search/?api=1&query=${place.lat},${place.lng}`;
+      }
+      return "https://www.google.com/maps";
+    }
 
     function updateDurationPill() {
       const startVal = startDateInput.value;
@@ -1171,7 +1262,6 @@
     let lastPlannerData = null;
     let customOverrides = { roomTotal: null, diningTotal: null, ticketTotal: null, transportTotal: null };
 
-    // Dùng trực tiếp chi phí thực tế đã tính từ backend (data.budget_breakdown)
     function computeBudget5Model({ budgetVnd, numDays, partySize, destination, days = [], backendBreakdown = null, overrides = {} }) {
       const budget = Math.max(0, Number(budgetVnd) || 0);
       const daysCount = Math.max(1, Number(numDays) || 1);
@@ -1334,11 +1424,11 @@
     let singleChangeOriginal = null;
     let skipReviewForSampleOnce = false;
 
-    // Theo dõi chi phí trực tiếp trong quá trình duyệt
+    // Theo dõi chi phí trực tiếp theo từng nhóm trong quá trình duyệt
     let liveRunningCost = 0;
     let liveLegCosts = {};
     let liveStayCostsByCity = {};
-    let liveSlotCostsByKey = {};
+    let liveSlotMetaByKey = {}; // { [slotKey]: { orderIdx, cost, isDining, weight } }
 
     document.getElementById("review-dialog-close").addEventListener("click", () => reviewDialog.close());
     reviewDialog.addEventListener("close", () => {
@@ -1404,12 +1494,21 @@
         liveStayCostsByCity[city] = unitNight * roomsNeeded * nightsByCity[city];
       });
 
-      liveSlotCostsByKey = {};
+      liveSlotMetaByKey = {};
+      let orderIdx = 0;
       (data.daily_itinerary || []).forEach((d, dIdx) => {
         (d.activities || []).forEach((act, aIdx) => {
           if (act.role === "REST") return;
+          orderIdx += 1;
           const sk = `${d.day_number}:${act.slot_index ?? aIdx}`;
-          liveSlotCostsByKey[sk] = Number(act.cost_vnd ?? ((act.place?.avg_price || 0) * partySize));
+          const isDining = ["BREAKFAST", "LUNCH", "DINNER", "AFTERNOON_CAFE"].includes(act.role);
+          const weight = ["BREAKFAST", "AFTERNOON_CAFE"].includes(act.role) ? 0.70 : 1.25;
+          liveSlotMetaByKey[sk] = {
+            orderIdx,
+            cost: Number(act.cost_vnd ?? ((act.place?.avg_price || 0) * partySize)),
+            isDining,
+            weight
+          };
         });
       });
 
@@ -1423,35 +1522,206 @@
 
       const legsSum = Object.values(liveLegCosts).reduce((a, b) => a + Number(b || 0), 0);
       const staysSum = Object.values(liveStayCostsByCity).reduce((a, b) => a + Number(b || 0), 0);
-      const slotsSum = Object.values(liveSlotCostsByKey).reduce((a, b) => a + Number(b || 0), 0);
+      const slotsSum = Object.values(liveSlotMetaByKey).reduce((a, m) => a + Number(m?.cost || 0), 0);
 
       liveRunningCost = localTransit + legsSum + staysSum + slotsSum;
       return liveRunningCost;
     }
 
-    function getStepBaselineAndCandidateCost(current, candidate) {
+    function evaluateCandidateBudgetAlert(current, candidate) {
+      const userBudget = Number(lastPlannerData?.budget_vnd ?? lastPlannerData?.trip_info?.user_budget_vnd ?? budgetInput.value ?? 0);
       const numDays = Math.max(1, Number(lastPlannerData?.trip_info?.days || lastPlannerData?.days || 1));
       const partySize = Math.max(1, Number(lastPlannerData?.trip_info?.party_size || lastPlannerData?.party_size || 1));
       const roomsNeeded = Math.ceil(partySize / 2);
+      const ceilings = lastPlannerData?.budget_ceilings || {};
+
+      let oldCost = 0;
+      let newCost = 0;
 
       if (current.kind === "transport") {
         const legKey = current.leg?.leg_key || "default";
-        const currentLegCost = Number(liveLegCosts[legKey] || 0);
-        const candLegCost = Number(candidate.total_group_price ?? ((candidate.avg_price || 0) * partySize));
-        return { oldCost: currentLegCost, newCost: candLegCost };
-      }
-      if (current.kind === "stay") {
+        oldCost = Number(liveLegCosts[legKey] || 0);
+        newCost = Number(candidate.total_group_price ?? ((candidate.avg_price || 0) * partySize));
+      } else if (current.kind === "stay") {
         const nightsInCity = (lastPlannerData.daily_itinerary || []).filter(
           d => d.city === current.city && d.day_number < numDays
         ).length;
-        const currentStayCost = Number(liveStayCostsByCity[current.city] || 0);
-        const candStayCost = Number(candidate.avg_price || 0) * roomsNeeded * nightsInCity;
-        return { oldCost: currentStayCost, newCost: candStayCost };
+        oldCost = Number(liveStayCostsByCity[current.city] || 0);
+        newCost = Number(candidate.avg_price || 0) * roomsNeeded * nightsInCity;
+      } else {
+        const sk = `${current.day.day_number}:${current.activity.slot_index ?? current.activityIndex}`;
+        oldCost = Number(liveSlotMetaByKey[sk]?.cost ?? current.activity.cost_vnd ?? 0);
+        newCost = Number(candidate.slot_group_cost ?? ((candidate.avg_price || 0) * partySize));
       }
+
+      const projectedTotal = Math.max(0, liveRunningCost - oldCost + newCost);
+      const remainingBuffer = userBudget - projectedTotal;
+      const isOverBudget = userBudget > 0 && projectedTotal > userBudget;
+      const overAmount = Math.max(0, projectedTotal - userBudget);
+
+      if (isOverBudget) {
+        return {
+          oldCost,
+          newCost,
+          projectedTotal,
+          remainingBuffer,
+          isOverBudget: true,
+          isHighRisk: false,
+          alertMessage: `🚨 Vượt tổng ngân sách ${overAmount.toLocaleString("vi-VN")} ₫ nếu chọn phương án này cho ${partySize} người`
+        };
+      }
+
+      if (current.kind === "transport") {
+        const localTransit = 50000 * partySize * numDays;
+        const otherLegs = Object.entries(liveLegCosts)
+          .filter(([k]) => k !== (current.leg?.leg_key || "default"))
+          .reduce((a, [, v]) => a + Number(v || 0), 0);
+        const totalTransitIfPicked = localTransit + otherLegs + newCost;
+        const transitCeiling = Number(ceilings.transit_ceiling_total || (userBudget * 0.25));
+        if (newCost > 0 && totalTransitIfPicked > transitCeiling * 1.15) {
+          return {
+            oldCost,
+            newCost,
+            projectedTotal,
+            remainingBuffer,
+            isOverBudget: false,
+            isHighRisk: true,
+            alertMessage: `⚠️ Tổng chi phí di chuyển (${totalTransitIfPicked.toLocaleString("vi-VN")} ₫) vượt trần di chuyển dự kiến (${Math.round(transitCeiling).toLocaleString("vi-VN")} ₫)`
+          };
+        }
+        return { oldCost, newCost, projectedTotal, remainingBuffer, isOverBudget: false, isHighRisk: false, alertMessage: "" };
+      }
+
+      if (current.kind === "stay") {
+        const otherStays = Object.entries(liveStayCostsByCity)
+          .filter(([c]) => c !== current.city)
+          .reduce((a, [, v]) => a + Number(v || 0), 0);
+        const totalStayIfPicked = otherStays + newCost;
+        const roomCeiling = Number(ceilings.room_ceiling_total || (userBudget * 0.35));
+        if (newCost > 0 && totalStayIfPicked > roomCeiling * 1.1) {
+          return {
+            oldCost,
+            newCost,
+            projectedTotal,
+            remainingBuffer,
+            isOverBudget: false,
+            isHighRisk: true,
+            alertMessage: `⚠️ Tổng chi phí lưu trú (${totalStayIfPicked.toLocaleString("vi-VN")} ₫) cao hơn trần lưu trú (${Math.round(roomCeiling).toLocaleString("vi-VN")} ₫)`
+          };
+        }
+        return { oldCost, newCost, projectedTotal, remainingBuffer, isOverBudget: false, isHighRisk: false, alertMessage: "" };
+      }
+
+      // Slot ăn uống hoặc tham quan
       const sk = `${current.day.day_number}:${current.activity.slot_index ?? current.activityIndex}`;
-      const currentSlotCost = Number(liveSlotCostsByKey[sk] ?? current.activity.cost_vnd ?? 0);
-      const candSlotCost = Number(candidate.slot_group_cost ?? ((candidate.avg_price || 0) * partySize));
-      return { oldCost: currentSlotCost, newCost: candSlotCost };
+      const meta = liveSlotMetaByKey[sk] || { orderIdx: 1, isDining: false, weight: 1.0 };
+      const unitPrice = Number(candidate.avg_price || 0);
+
+      if (meta.isDining) {
+        // Miễn cảnh báo vàng cho các món ăn/cà phê bình dân giá rẻ
+        const cheapUnitFloor = ["BREAKFAST", "AFTERNOON_CAFE"].includes(current.activity.role) ? 65000 : 95000;
+        if (newCost <= 0 || unitPrice <= cheapUnitFloor) {
+          return { oldCost, newCost, projectedTotal, remainingBuffer, isOverBudget: false, isHighRisk: false, alertMessage: "" };
+        }
+
+        const localTransit = 50000 * partySize * numDays;
+        const fixedLegs = Object.values(liveLegCosts).reduce((a, b) => a + Number(b || 0), 0);
+        const fixedStays = Object.values(liveStayCostsByCity).reduce((a, b) => a + Number(b || 0), 0);
+        const fixedActs = Object.values(liveSlotMetaByKey).filter(m => !m.isDining).reduce((a, m) => a + m.cost, 0);
+        const contingencyFloor = Number(ceilings.contingency_floor || (userBudget * 0.10));
+        const availableForDining = Math.max(0, userBudget - localTransit - fixedLegs - fixedStays - fixedActs - contingencyFloor);
+
+        const diningCeiling = Math.max(
+          Number(ceilings.meal_ceiling_total || (userBudget * 0.25)),
+          availableForDining
+        );
+        const spentOtherDining = Object.entries(liveSlotMetaByKey)
+          .filter(([k, m]) => m.isDining && k !== sk)
+          .reduce((a, [, m]) => a + m.cost, 0);
+        const remDiningBudget = Math.max(0, diningCeiling - spentOtherDining);
+
+        const futureEntries = Object.values(liveSlotMetaByKey).filter(m => m.isDining && m.orderIdx >= meta.orderIdx);
+        const futureWeight = Math.max(0.70, futureEntries.reduce((a, m) => a + m.weight, 0));
+        const remMealsCount = Math.max(1, futureEntries.length);
+        const fairMealAllowance = remDiningBudget * (meta.weight / futureWeight);
+
+        if (newCost > fairMealAllowance * 1.25) {
+          return {
+            oldCost,
+            newCost,
+            projectedTotal,
+            remainingBuffer,
+            isOverBudget: false,
+            isHighRisk: true,
+            alertMessage: `⚠️ Chi phí cả đoàn (${newCost.toLocaleString("vi-VN")} ₫) vượt 1.25× định mức ăn uống (${Math.round(fairMealAllowance).toLocaleString("vi-VN")} ₫/buổi) cho ${remMealsCount} buổi ăn còn lại`
+          };
+        }
+      } else {
+        if (newCost <= 0 || unitPrice <= 50000) {
+          return { oldCost, newCost, projectedTotal, remainingBuffer, isOverBudget: false, isHighRisk: false, alertMessage: "" };
+        }
+
+        const actCeiling = Math.max(
+          Number(ceilings.ticket_ceiling_total || (userBudget * 0.15)),
+          Object.values(liveSlotMetaByKey).filter(m => !m.isDining).reduce((a, m) => a + m.cost, 0)
+        );
+        const spentOtherActs = Object.entries(liveSlotMetaByKey)
+          .filter(([k, m]) => !m.isDining && k !== sk)
+          .reduce((a, [, m]) => a + m.cost, 0);
+        const remActBudget = Math.max(0, actCeiling - spentOtherActs);
+        const futureActsCount = Math.max(1, Object.values(liveSlotMetaByKey).filter(m => !m.isDining && m.orderIdx >= meta.orderIdx).length);
+        const fairActAllowance = remActBudget / futureActsCount;
+
+        if (newCost > fairActAllowance * 1.25) {
+          return {
+            oldCost,
+            newCost,
+            projectedTotal,
+            remainingBuffer,
+            isOverBudget: false,
+            isHighRisk: true,
+            alertMessage: `⚠️ Chi phí cả đoàn (${newCost.toLocaleString("vi-VN")} ₫) vượt 1.25× định mức tham quan (${Math.round(fairActAllowance).toLocaleString("vi-VN")} ₫/điểm) cho ${futureActsCount} điểm còn lại`
+          };
+        }
+      }
+
+      return { oldCost, newCost, projectedTotal, remainingBuffer, isOverBudget: false, isHighRisk: false, alertMessage: "" };
+    }
+
+    function computeCommittedCostSoFar() {
+      const numDays = Math.max(1, Number(lastPlannerData?.trip_info?.days || lastPlannerData?.days || 1));
+      const partySize = Math.max(1, Number(lastPlannerData?.trip_info?.party_size || lastPlannerData?.party_size || 1));
+      const localTransit = 50000 * partySize * numDays;
+
+      // Nếu đang đổi lẻ 1 địa điểm từ lịch trình đã có: cộng toàn bộ chi phí các mục đã chốt khác
+      if (reviewMode === "single") {
+        const current = getReviewStep();
+        if (!current) return liveRunningCost;
+        const sk = `${current.day.day_number}:${current.activity.slot_index ?? current.activityIndex}`;
+        const currentOldCost = Number(liveSlotMetaByKey[sk]?.cost ?? current.activity.cost_vnd ?? 0);
+        return Math.max(0, liveRunningCost - currentOldCost);
+      }
+
+      // Nếu đang duyệt tuần tự từ đầu: cộng phí nội thành + các mục đã duyệt từ bước 0 đến reviewIndex - 1
+      let committed = localTransit;
+      for (let i = 0; i < reviewIndex; i++) {
+        const step = reviewQueue[i];
+        if (!step) continue;
+        if (step.kind === "transport") {
+          const legKey = step.leg?.leg_key || "default";
+          committed += Number(liveLegCosts[legKey] || 0);
+        } else if (step.kind === "stay") {
+          committed += Number(liveStayCostsByCity[step.city] || 0);
+        } else if (step.kind === "slot") {
+          const day = lastPlannerData.daily_itinerary[step.dayIndex];
+          const act = day?.activities?.[step.activityIndex];
+          if (day && act) {
+            const sk = `${day.day_number}:${act.slot_index ?? step.activityIndex}`;
+            committed += Number(liveSlotMetaByKey[sk]?.cost ?? act.cost_vnd ?? 0);
+          }
+        }
+      }
+      return committed;
     }
 
     function renderReviewCard() {
@@ -1470,12 +1740,9 @@
       const userBudget = Number(lastPlannerData?.budget_vnd ?? lastPlannerData?.trip_info?.user_budget_vnd ?? budgetInput.value ?? 0);
       const partySize = Math.max(1, Number(lastPlannerData?.trip_info?.party_size || lastPlannerData?.party_size || partySizeInput.value || 1));
 
-      const { oldCost, newCost } = getStepBaselineAndCandidateCost(current, candidate);
-      const projectedTotalIfPicked = Math.max(0, liveRunningCost - oldCost + newCost);
-      const remainingBuffer = userBudget - projectedTotalIfPicked;
-      const isOverBudget = Boolean(candidate.is_over_budget) || (userBudget > 0 && projectedTotalIfPicked > userBudget);
-      const overAmount = Math.max(Number(candidate.over_budget_amount || 0), Math.max(0, projectedTotalIfPicked - userBudget));
-      const isHighRisk = !isOverBudget && (Boolean(candidate.is_high_budget_risk) || (userBudget > 0 && projectedTotalIfPicked > userBudget * 0.92));
+      const evalBudget = evaluateCandidateBudgetAlert(current, candidate);
+      const { newCost, projectedTotal: projectedTotalIfPicked, remainingBuffer, isOverBudget, isHighRisk, alertMessage } = evalBudget;
+      const committedSoFar = computeCommittedCostSoFar();
 
       const progress = document.createElement("div");
       progress.className = "review-progress";
@@ -1511,7 +1778,9 @@
       progressTrack.appendChild(progressFill);
       progress.append(progressCount, progressRight, progressTrack);
 
-      // Thanh chi phí trực tiếp trong modal
+      const numDays = Math.max(1, Number(lastPlannerData?.trip_info?.days || lastPlannerData?.days || 1));
+      const localTransit = 50000 * partySize * numDays;
+
       const liveBudgetBar = document.createElement("div");
       liveBudgetBar.className = `review-live-budget ${isOverBudget ? "over" : ""}`;
       liveBudgetBar.innerHTML = `
@@ -1520,12 +1789,19 @@
           <strong>${userBudget.toLocaleString("vi-VN")} ₫</strong>
         </div>
         <div>
-          <span>Tạm tính nếu chọn</span>
+          <span>Đã chốt đến hiện tại</span>
+          <strong>${committedSoFar.toLocaleString("vi-VN")} ₫</strong>
+        </div>
+        <div>
+          <span>Tạm tính cả chuyến</span>
           <strong class="spent-val">${projectedTotalIfPicked.toLocaleString("vi-VN")} ₫</strong>
         </div>
         <div>
           <span>${remainingBuffer >= 0 ? "Quỹ dự phòng còn" : "Vượt ngân sách"}</span>
           <strong class="remain-val">${Math.abs(remainingBuffer).toLocaleString("vi-VN")} ₫</strong>
+        </div>
+        <div class="review-live-transit-note">
+          🚕 Phí di chuyển nội thành tạm tính: <strong>${localTransit.toLocaleString("vi-VN")} ₫</strong> (50.000 ₫/người/ngày · đã cộng vào tổng cả chuyến)
         </div>
       `;
 
@@ -1601,11 +1877,21 @@
 
       copy.append(eyebrow, slotBanner, title, description);
 
-      if (candidate.new_address && current.kind !== "transport") {
-        const addrEl = document.createElement("p");
-        addrEl.className = "review-card-address";
-        addrEl.textContent = `📌 ${candidate.new_address}`;
-        copy.appendChild(addrEl);
+      if (current.kind !== "transport") {
+        if (candidate.new_address) {
+          const addrEl = document.createElement("p");
+          addrEl.className = "review-card-address";
+          addrEl.textContent = `📌 ${candidate.new_address}`;
+          copy.appendChild(addrEl);
+        }
+        const cityContext = current.kind === "stay" ? current.city : current.day.city;
+        const gmapsLink = document.createElement("a");
+        gmapsLink.href = getGoogleMapsUrl(candidate, cityContext);
+        gmapsLink.target = "_blank";
+        gmapsLink.rel = "noopener noreferrer";
+        gmapsLink.className = "review-gmaps-link";
+        gmapsLink.textContent = "🗺️ Xem trên Google Maps ↗";
+        copy.appendChild(gmapsLink);
       }
 
       const meta = document.createElement("div");
@@ -1626,18 +1912,18 @@
         const pLabel = document.createElement("div");
         pLabel.className = "review-price-label";
         pLabel.textContent = `📋 ${candidate.price_note || candidate.price_label}`;
-        copy.append(pLabel);
+        copy.appendChild(pLabel);
       }
 
-      if (isOverBudget) {
+      if (isOverBudget && alertMessage) {
         const alertBox = document.createElement("div");
         alertBox.className = "review-budget-alert over";
-        alertBox.textContent = `🚨 Lố ngân sách ${overAmount.toLocaleString("vi-VN")} ₫ nếu chọn phương án này cho ${partySize} người`;
+        alertBox.textContent = alertMessage;
         copy.appendChild(alertBox);
-      } else if (isHighRisk) {
+      } else if (isHighRisk && alertMessage) {
         const riskBox = document.createElement("div");
         riskBox.className = "review-budget-alert risk";
-        riskBox.textContent = `⚠️ Chi phí cao — quỹ dự phòng chỉ còn ${remainingBuffer.toLocaleString("vi-VN")} ₫`;
+        riskBox.textContent = alertMessage;
         copy.appendChild(riskBox);
       }
 
@@ -1729,7 +2015,9 @@
 
         const slotKey = `${current.day.day_number}:${current.activity.slot_index ?? current.activityIndex}`;
         reviewSelections[slotKey] = candidate.id;
-        liveSlotCostsByKey[slotKey] = newCost;
+        if (liveSlotMetaByKey[slotKey]) {
+          liveSlotMetaByKey[slotKey].cost = newCost;
+        }
         recomputeLiveRunningCost();
         if (candidate.type !== "Accommodation") {
           reviewUsedPlaceIds.add(candidate.id);
@@ -1844,9 +2132,7 @@
         const allowedTypes = getReplacementTypes(current.activity);
         const isRainyTrip = Boolean(lastPlannerData.is_rainy ?? lastPlannerData.trip_info?.is_rainy);
         const partySize = Number(lastPlannerData.party_size ?? lastPlannerData.trip_info?.party_size ?? 1);
-        const userBudget = Number(lastPlannerData.budget_vnd ?? lastPlannerData.trip_info?.user_budget_vnd ?? Infinity);
         const sk = `${current.day.day_number}:${current.activity.slot_index ?? current.activityIndex}`;
-        const existingCost = Number(liveSlotCostsByKey[sk] ?? current.activity.cost_vnd ?? 0);
 
         const alternatives = (data.places || []).filter(place => {
           if (place.id === currentPlaceId) return false;
@@ -1854,17 +2140,10 @@
           if (place.type !== "Accommodation" && reviewUsedPlaceIds.has(place.id)) return false;
           if (isRainyTrip && allowedTypes.includes("Attraction") && !["Indoor", "Both"].includes(place.weather_suitability)) return false;
           return true;
-        }).map(place => {
-          const proposedCost = Number(place.avg_price || 0) * partySize;
-          const projected = liveRunningCost - existingCost + proposedCost;
-          return {
-            ...place,
-            slot_group_cost: proposedCost,
-            is_over_budget: projected > userBudget,
-            over_budget_amount: Math.max(0, projected - userBudget),
-            is_high_budget_risk: projected <= userBudget && projected > userBudget * 0.92
-          };
-        });
+        }).map(place => ({
+          ...place,
+          slot_group_cost: Number(place.avg_price || 0) * partySize
+        }));
 
         reviewCandidates = [
           ...(currentPlace && !reviewUsedPlaceIds.has(currentPlaceId) ? [{ ...currentPlace, id: currentPlaceId }] : []),
@@ -2485,6 +2764,7 @@
 
       days.forEach((day, idx) => {
         const color = dayColors[idx % dayColors.length];
+        const hotelGmapsUrl = day.hotel ? getGoogleMapsUrl(day.hotel, day.city) : "";
         html += `
           <div class="timeline-day-block">
             <div class="day-header-pill" style="background:${color};">
@@ -2493,6 +2773,7 @@
               </div>
               <div class="day-hotel-sub">
                 🏨 Chỗ ở: ${day.hotel ? day.hotel.name : 'Khách sạn trung tâm'}
+                ${hotelGmapsUrl ? `<a href="${hotelGmapsUrl}" target="_blank" rel="noopener noreferrer" class="day-hotel-gmaps">🗺️ Google Maps ↗</a>` : ''}
               </div>
             </div>
 
@@ -2502,6 +2783,7 @@
                 const costDisplay = act.cost_vnd > 0 ? Number(act.cost_vnd).toLocaleString('vi-VN') + ' ₫' : 'Miễn phí';
                 const imgUrl = getPoiImageUrl(act.place.name, act.category);
                 const desc = getPoiDescription(act.place.name, act.note);
+                const gmapsUrl = getGoogleMapsUrl(act.place, day.city);
 
                 return `
                 <div class="poi-card">
@@ -2517,6 +2799,7 @@
                         <div class="poi-time-badge">${act.time} · ${act.category}</div>
                         <div class="poi-title">${act.place.name}</div>
                         <div class="poi-address">📌 ${act.place.new_address || act.place.old_address || day.city}</div>
+                        <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="poi-gmaps-link">🗺️ Xem trên Google Maps ↗</a>
                       </div>
                       <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
                         <div class="poi-price-badge">${costDisplay}</div>
@@ -2674,6 +2957,7 @@
           coords.push([lat, lng]);
           allBounds.push([lat, lng]);
 
+          const gmapsUrl = getGoogleMapsUrl(act.place, day.city);
           const markerHtml = `<div style="background:${color}; color:#fff; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,0.28);">${actIdx + 1}</div>`;
           const icon = L.divIcon({
             html: markerHtml,
@@ -2684,10 +2968,11 @@
 
           const marker = L.marker([lat, lng], { icon }).addTo(leafletMap);
           marker.bindPopup(`
-            <div style="font-family:sans-serif; min-width:180px;">
+            <div style="font-family:sans-serif; min-width:190px;">
               <div style="font-size:11px; font-weight:700; color:${color};">Ngày ${day.day_number} · ${act.time}</div>
               <div style="font-size:13.5px; font-weight:800; margin:3px 0;">${act.place.name}</div>
-              <div style="font-size:11.5px; color:#64748b;">${act.place.new_address || day.city}</div>
+              <div style="font-size:11.5px; color:#64748b; margin-bottom:5px;">${act.place.new_address || day.city}</div>
+              <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px; font-weight:700; color:#0284c7; text-decoration:none;">🗺️ Mở Google Maps ↗</a>
             </div>
           `);
           mapMarkers.push({ dayIdx, marker });
