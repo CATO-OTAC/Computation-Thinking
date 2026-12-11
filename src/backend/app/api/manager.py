@@ -11,6 +11,7 @@ Hỗ trợ:
 import csv
 import json
 import re
+import unicodedata
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -26,7 +27,7 @@ SURVEY_CSV_FILE = DATA_DIR / "survey_responses.csv"
 from src.backend.app.api.auth import require_manager, resolve_role_for_email
 from src.backend.app.database import get_auth_repository
 from src.backend.app.database.base import AuthRepositoryBase
-from src.backend.app.algorithms.planner import get_default_price_label, build_default_services
+from src.backend.app.algorithms.planner import build_default_services, get_default_price_label, infer_area_from_address
 from src.backend.app.core.poi_submissions import load_submissions, save_submissions
 
 router = APIRouter(prefix="/api/manager", tags=["Manager Operations"], dependencies=[Depends(require_manager)])
@@ -342,7 +343,11 @@ def list_pois(city: str = Query("Đà Lạt", description="Đà Lạt hoặc Nha
         return []
     with open(filepath, "r", encoding="utf-8") as f:
         pois = json.load(f)
+        canonical_city = "Đà Lạt" if filepath.stem == "places_dalat" else "Nha Trang"
         for idx, p in enumerate(pois, 1):
+            if not p.get("area"):
+                address = p.get("new_address") or p.get("old_address") or ""
+                p["area"] = infer_area_from_address(address, canonical_city)
             poi_id = f"{city}:{p.get('stt', idx)}"
             poi_type = p.get("type", "Attraction")
             cost = p.get("avg_price", 0)
@@ -726,13 +731,15 @@ def get_manager_surveys(
     }
 
     filtered = all_surveys[:]
-    if query and isinstance(query, str):
-        q_lower = query.strip().lower()
+    if isinstance(query, str) and query.strip():
+        def normalize_search(value: Any) -> str:
+            text = unicodedata.normalize("NFD", str(value or "").casefold()).replace("đ", "d")
+            return "".join(char for char in text if not unicodedata.combining(char))
+
+        search_term = normalize_search(query.strip())
         filtered = [
-            s for s in filtered
-            if q_lower in str(s.get("user_id", "")).lower()
-            or q_lower in str(s.get("comment", "")).lower()
-            or q_lower in str(s.get("survey_id", "")).lower()
+            survey for survey in filtered
+            if any(search_term in normalize_search(survey.get(field)) for field in ("user_id", "comment", "survey_id"))
         ]
 
     if score is not None and isinstance(score, int):

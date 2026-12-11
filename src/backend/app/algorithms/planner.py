@@ -1457,3 +1457,57 @@ def generate_optimized_itinerary(
         "packing_checklist": generate_packing_checklist(destination, is_rainy),
         "daily_itinerary": daily_itinerary,
     }
+def get_default_price_label(poi_type: str, avg_price: float) -> str:
+    if avg_price == 0:
+        return "Miễn phí vào cửa / tham khảo dịch vụ tại chỗ"
+    pt = str(poi_type or "").lower()
+    if any(k in pt for k in ("dining", "ăn uống", "restaurant", "quán ăn", "ẩm thực")):
+        return "Suất ăn & menu đồ uống dự kiến / khách"
+    elif any(k in pt for k in ("accommodation", "hotel", "resort", "khách sạn", "homestay", "lưu trú")):
+        return "Chi phí lưu trú dự kiến / phòng / đêm"
+    elif any(k in pt for k in ("cafe", "cà phê", "coffee")):
+        return "Menu đồ uống & bánh ngọt tham khảo / khách"
+    elif any(k in pt for k in ("transport", "xe", "limousine")):
+        return "Chi phí phương tiện di chuyển dự kiến / khách"
+    else:
+        return "Giá vé vào cổng dự kiến / khách"
+
+
+def build_default_services(poi_id: str, poi_type: str, avg_price: float, price_note: str = "") -> List[Dict[str, Any]]:
+    pt = str(poi_type or "").lower()
+    cost = int(avg_price or 0)
+    if any(k in pt for k in ("accommodation", "hotel", "resort", "khách sạn", "homestay", "lưu trú")):
+        return [{
+            "id": f"{poi_id}-srv-1",
+            "name": "Phòng lưu trú tiêu chuẩn (2 khách/phòng)",
+            "price_vnd": cost,
+            "type": "SERVICE",
+            "type_label": "Lưu trú",
+            "included_in_estimate": True,
+            "note": price_note or "Chi phí lưu trú / phòng / đêm"
+        }]
+    return [{
+        "id": f"{poi_id}-srv-1",
+        "name": "Chi phí dịch vụ / vé / suất tiêu chuẩn",
+        "price_vnd": cost,
+        "type": "TICKET",
+        "type_label": "Chi phí cơ bản",
+        "included_in_estimate": True,
+        "note": price_note or "Mức giá tham khảo cho 1 người"
+    }]
+
+
+def infer_area_from_address(address: str, city: str) -> str:
+    addr = address.lower()
+    if "Đà Lạt" in city:
+        if any(k in addr for k in ("tuyền lâm", "phường 3", "phường 4", "đèo prenn", "đống đa", "triệu việt vương")):
+            return "Tuyen Lam"
+        if any(k in addr for k in ("cầu đất", "trại mát", "xuân trường", "phường 11", "phường 12", "sào nam", "dã chiến")):
+            return "Cau Dat / Trai Mat"
+        return "City Center"
+    else:
+        if any(k in addr for k in ("vĩnh hải", "vĩnh hòa", "phạm văn đồng", "hòn chồng", "bắc nha trang")):
+            return "North Nha Trang"
+        if any(k in addr for k in ("vĩnh nguyên", "cầu đá", "vinpearl", "hòn tằm", "nam nha trang", "cam ranh")):
+            return "South Nha Trang"
+        return "Coastal Center"
