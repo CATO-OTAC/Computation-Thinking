@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8">
   <script>
@@ -9,16 +10,29 @@
       if (u && u.role === "manager") {
         window.location.replace("manager.html");
       }
-    } catch(e) {}
+    } catch (e) { }
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Travel Planner | Trợ Lý Du Lịch Thông Minh Đà Lạt & Nha Trang</title>
-  
+
   <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/chatbot.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230284c7%22 stroke-width=%222%22><path d=%22m4 13.5 16-9-6.8 15-2.1-5.2L4 13.5Z%22/><path d=%22m11.1 14.3 3.6-4.4%22/></svg>">
-  
+  <link rel="stylesheet" href="css/chatbot.css?v=footer-offset">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230284c7%22 stroke-width=%222%22><path d=%22m4 13.5 16-9-6.8 15-2.1-5.2L4 13.5Z%22/><path d=%22m11.1 14.3 3.6-4.4%22/></svg>">
+
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    .home-page {
+      --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: var(--font-sans);
+      font-family: var(--font-sans);
+    }
+
+    .home-page :is(button, input, select, textarea, dialog) {
+      font-family: var(--font-sans);
+    }
+
     /* ==========================================================================
        MODERN PROFESSIONAL DESIGN SYSTEM & LAYOUT
        ========================================================================== */
@@ -32,7 +46,7 @@
 
     body {
       background-color: #f8fafc;
-      background-image: 
+      background-image:
         radial-gradient(at 100% 0%, rgba(2, 132, 199, 0.06) 0px, transparent 50%),
         radial-gradient(at 0% 50%, rgba(99, 102, 241, 0.04) 0px, transparent 50%);
       color: var(--slate-900);
@@ -40,23 +54,17 @@
     }
 
     .main-canvas {
+      --home-gutter: clamp(16px, 4vw, 32px);
+      --home-content-padding: max(var(--home-gutter), calc((100% - 1232px) / 2));
       width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 32px 24px 80px;
-      box-sizing: border-box;
+      margin: 0;
     }
 
-    @media (max-width: 768px) {
-      .main-canvas {
-        padding: 20px 16px 56px;
-      }
-    }
-
-    /* Ambient Hero Glow Background */
     .hero-wrapper {
       position: relative;
-      margin-bottom: 64px;
+      width: min(1232px, calc(100% - var(--home-gutter) * 2));
+      margin: 0 auto;
+      padding-block: clamp(20px, 4vw, 40px);
     }
 
     .ambient-glow-1 {
@@ -86,9 +94,9 @@
     /* Hero Two-Column Layout */
     .hero-split-grid {
       display: grid;
-      grid-template-columns: 1.08fr 1.12fr;
-      gap: 44px;
-      align-items: center;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: clamp(24px, 4vw, 44px);
+      align-items: start;
       margin-bottom: 40px;
     }
 
@@ -100,190 +108,35 @@
     }
 
     /* Hero Left Content */
-    .eyebrow-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: var(--brand-700);
-      padding: 6px 14px;
-      border-radius: var(--radius-full);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.1px;
-      margin-bottom: 20px;
-      box-shadow: 0 1px 3px rgba(2, 132, 199, 0.08);
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--brand-600);
-      border-radius: 50%;
-      box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.7);
-      animation: pulse-ring 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
-    }
-
-    @keyframes pulse-ring {
-      0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(2, 132, 199, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
-    }
-
     .hero-main-title {
-      font-size: 46px;
-      font-weight: 850;
-      line-height: 1.18;
-      letter-spacing: -1.2px;
+      margin: 0 0 14px;
       color: #0f172a;
-      margin-bottom: 20px;
+      font-size: clamp(27px, 3.15vw, 39px);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -.035em;
     }
 
-    @media (max-width: 768px) {
-      .hero-main-title {
-        font-size: 33px;
-        letter-spacing: -0.8px;
-      }
-    }
-
-    .text-gradient-vibrant {
-      background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #4f46e5 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: inline-block;
+    .hero-destinations {
+      display: block;
+      margin-top: 3px;
+      color: #0369a1;
     }
 
     .hero-lead-text {
-      font-size: 16.5px;
+      max-width: 48ch;
+      margin: 0 0 20px;
       color: #475569;
-      line-height: 1.68;
-      margin-bottom: 30px;
-      max-width: 560px;
+      font-size: 16px;
+      line-height: 1.65;
     }
 
-    /* Action CTA group */
     .hero-cta-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 14px;
       margin-bottom: 34px;
-    }
-
-    /* ==========================================================================
-       FLOATING QUICK-PLAN BOOKING WIDGET (AIRBNB / HOPPER STYLE)
-       ========================================================================== */
-    .quick-plan-card {
-      background: #ffffff;
-      border: 1px solid rgba(203, 213, 225, 0.8);
-      border-radius: 20px;
-      padding: 18px 24px;
-      box-shadow: 0 16px 40px -8px rgba(15, 23, 42, 0.1), 0 2px 8px rgba(15, 23, 42, 0.04);
-      margin-bottom: 72px;
-      position: relative;
-    }
-
-    .quick-plan-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .quick-plan-title {
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--slate-700);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .quick-plan-form {
-      display: grid;
-      grid-template-columns: 1.4fr 1.1fr 1fr 1.3fr auto;
-      gap: 12px;
-      align-items: center;
-    }
-
-    @media (max-width: 980px) {
-      .quick-plan-form {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .quick-plan-form {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .qp-field {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: var(--radius-lg);
-      padding: 8px 14px;
-      display: flex;
-      flex-direction: column;
-      transition: all var(--transition-fast);
-    }
-
-    .qp-field:focus-within {
-      background: #ffffff;
-      border-color: var(--brand-500);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
-    }
-
-    .qp-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--slate-500);
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      margin-bottom: 2px;
-    }
-
-    .qp-input, .qp-select {
-      border: none;
-      background: transparent;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--slate-900);
-      outline: none;
-      font-family: inherit;
-      width: 100%;
-      padding: 0;
-      cursor: pointer;
-    }
-
-    .qp-submit-btn {
-      height: 48px;
-      padding: 0 24px;
-      border-radius: var(--radius-lg);
-      background: var(--brand-600);
-      color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 800;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
-      transition: all var(--transition-fast);
-      white-space: nowrap;
-    }
-
-    .qp-submit-btn:hover {
-      background: var(--brand-700);
-      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.4);
-      transform: translateY(-1px);
     }
 
     /* ==========================================================================
@@ -322,9 +175,18 @@
       height: 10px;
       border-radius: 50%;
     }
-    .sim-dot.red { background: #f87171; }
-    .sim-dot.yellow { background: #fbbf24; }
-    .sim-dot.green { background: #34d399; }
+
+    .sim-dot.red {
+      background: #f87171;
+    }
+
+    .sim-dot.yellow {
+      background: #fbbf24;
+    }
+
+    .sim-dot.green {
+      background: #34d399;
+    }
 
     /* Weather Adaptability Toggle Switch */
     .weather-toggle-box {
@@ -418,11 +280,26 @@
       height: 100%;
       transition: width 0.4s ease;
     }
-    .stack-transport { background: #3b82f6; }
-    .stack-hotel { background: #8b5cf6; }
-    .stack-food { background: #f97316; }
-    .stack-activities { background: #06b6d4; }
-    .stack-contingency { background: #10b981; }
+
+    .stack-transport {
+      background: #3b82f6;
+    }
+
+    .stack-hotel {
+      background: #8b5cf6;
+    }
+
+    .stack-food {
+      background: #f97316;
+    }
+
+    .stack-activities {
+      background: #06b6d4;
+    }
+
+    .stack-contingency {
+      background: #10b981;
+    }
 
     .budget-stack-legend {
       display: flex;
@@ -465,7 +342,7 @@
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
       padding: 10px 12px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     }
 
     .sim-stat-lbl {
@@ -560,37 +437,35 @@
        SECTION HEADERS
        ========================================================================== */
     .section-container {
-      margin-bottom: 80px;
+      padding: clamp(32px, 5vw, 64px) var(--home-content-padding);
+      border-top: 1px solid #dbe5ee;
+      background: #fff;
     }
 
-    .section-intro-center {
-      text-align: center;
+    .section-container.section-tint {
+      background: #f2f7fc;
+    }
+
+    .section-intro {
       max-width: 700px;
-      margin: 0 auto 44px;
-    }
-
-    .kicker-tag {
-      font-size: 12.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--brand-600);
-      display: inline-block;
-      margin-bottom: 8px;
+      margin: 0 0 clamp(18px, 3vw, 32px);
     }
 
     .section-headline {
-      font-size: 32px;
-      font-weight: 850;
+      scroll-margin-top: 90px;
+      margin: 0;
       color: #0f172a;
-      letter-spacing: -0.7px;
-      margin-bottom: 12px;
-      line-height: 1.25;
+      font-size: clamp(23px, 3vw, 32px);
+      font-weight: 750;
+      line-height: 1.2;
+      letter-spacing: -.035em;
     }
 
     .section-subtext {
-      font-size: 16px;
-      color: #64748b;
+      max-width: 65ch;
+      margin: 8px 0 0;
+      color: #475569;
+      font-size: 15px;
       line-height: 1.6;
     }
 
@@ -812,6 +687,7 @@
       color: #065f46;
       border: 1px solid #a7f3d0;
     }
+
     .btn-dalat-theme:hover {
       background: #10b981;
       color: #ffffff;
@@ -823,6 +699,7 @@
       color: #0369a1;
       border: 1px solid #bae6fd;
     }
+
     .btn-nhatrang-theme:hover {
       background: #0284c7;
       color: #ffffff;
@@ -1016,65 +893,20 @@
     .faq-item-card.is-open .faq-answer-body {
       display: block;
     }
-
-    /* ==========================================================================
-       CONVERSION CTA BANNER
-       ========================================================================== */
-    .cta-banner-card {
-      background: linear-gradient(135deg, #090d16 0%, #0f172a 60%, #0369a1 100%);
-      color: #ffffff;
-      border-radius: 24px;
-      padding: 56px 40px;
-      text-align: center;
-      box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.45);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-banner-card::before {
-      content: "";
-      position: absolute;
-      top: -80px;
-      right: -80px;
-      width: 280px;
-      height: 280px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .cta-banner-title {
-      font-size: 34px;
-      font-weight: 850;
-      letter-spacing: -0.8px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 640px) {
-      .cta-banner-title {
-        font-size: 26px;
-      }
-    }
-
-    .cta-banner-lead {
-      color: #94a3b8;
-      font-size: 16px;
-      max-width: 580px;
-      margin: 0 auto 32px;
-      line-height: 1.6;
-    }
   </style>
 </head>
-<body>
+
+<body class="home-page">
 
   <!-- UNIFIED APP NAVBAR (SYNCHRONIZED ACROSS ALL TRAVELER PAGES) -->
   <header class="app-nav">
     <div class="nav-container">
       <a href="index.html" class="nav-brand" aria-label="Travel Planner">
         <div class="brand-icon-box" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m4 13.5 16-9-6.8 15-2.1-5.2L4 13.5Z"/>
-            <path d="m11.1 14.3 3.6-4.4"/>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m4 13.5 16-9-6.8 15-2.1-5.2L4 13.5Z" />
+            <path d="m11.1 14.3 3.6-4.4" />
           </svg>
         </div>
         <span>Travel Planner</span>
@@ -1094,8 +926,10 @@
         <a href="index.html" class="nav-item nav-home-link" data-nav="home">Trang chủ</a>
         <a href="planner.html" class="nav-item" data-nav="planner">Lập lịch trình</a>
         <a href="survey.html" class="nav-item" data-nav="survey">Đánh giá</a>
-        <a href="manager.html" id="nav-manager-link" class="nav-item" data-nav="manager" style="display:none;">Quản lý địa điểm</a>
-        <a href="dashboard.html" id="nav-user-badge" class="user-badge-pill" data-nav="dashboard" style="display:none;" title="Tài khoản">
+        <a href="manager.html" id="nav-manager-link" class="nav-item" data-nav="manager" style="display:none;">Quản lý
+          địa điểm</a>
+        <a href="dashboard.html" id="nav-user-badge" class="user-badge-pill" data-nav="dashboard" style="display:none;"
+          title="Tài khoản">
           <span aria-hidden="true">👤</span>
           <span id="nav-username" class="user-name-text">Tài khoản</span>
         </a>
@@ -1115,25 +949,23 @@
       <div class="hero-split-grid">
         <!-- LEFT: TITLE, INTRO, ACTIONS -->
         <div>
-          <div class="eyebrow-pill">
-            <span class="pulse-dot"></span>
-            Trợ lý du lịch thông minh thế hệ mới · CSC10014
-          </div>
-
           <h1 class="hero-main-title">
-            Lên kế hoạch du lịch<br>
-            <span class="text-gradient-vibrant">Đà Lạt & Nha Trang</span> thông minh
+            Lên lịch khám phá
+            <span class="hero-destinations">Đà Lạt &amp; Nha Trang</span>
           </h1>
 
           <p class="hero-lead-text">
-            Lập kế hoạch khám phá Đà Lạt và Nha Trang gọn gàng, tối ưu lộ trình và chi phí cho từng chuyến đi.
+            Travel Planner gợi ý lịch trình từng ngày theo sở thích và ngân sách của bạn. Các điểm gần nhau được ưu tiên
+            để giảm thời gian di chuyển.
           </p>
 
           <div class="hero-cta-group">
-            <a href="planner.html" class="btn btn-primary btn-lg" style="box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);">
+            <a href="planner.html" class="btn btn-primary btn-lg"
+              style="box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);">
               🚀 Bắt đầu lập lịch trình
             </a>
-            <a href="planner.html?demo=true" class="btn btn-secondary btn-lg" onclick="sessionStorage.setItem('trigger_demo', '1');">
+            <a href="planner.html?demo=true" class="btn btn-secondary btn-lg"
+              onclick="sessionStorage.setItem('trigger_demo', '1');">
               ✨ Trải nghiệm Demo tức thì
             </a>
           </div>
@@ -1141,13 +973,14 @@
 
         <!-- RIGHT: INTERACTIVE LIVE ALGORITHM SIMULATOR -->
         <div>
-          <div class="simulator-window" aria-label="Bản mô phỏng lịch trình tối ưu hóa">
+          <div class="simulator-window" aria-label="Lịch mẫu theo thời tiết">
             <div class="sim-top-bar">
               <div class="sim-controls" aria-hidden="true">
                 <span class="sim-dot red"></span>
                 <span class="sim-dot yellow"></span>
                 <span class="sim-dot green"></span>
-                <span style="font-size:12px; font-weight:700; color:var(--slate-600); margin-left:6px;">Mô phỏng giải thuật trực tiếp</span>
+                <span style="font-size:12px; font-weight:700; color:var(--slate-600); margin-left:6px;">Lịch mẫu theo
+                  thời tiết</span>
               </div>
 
               <!-- Weather Simulation Toggle -->
@@ -1160,51 +993,63 @@
             <div class="sim-body">
               <!-- City Switcher -->
               <div class="sim-city-switcher">
-                <button type="button" class="sim-city-btn active" id="sim-city-dalat">🌸 Đà Lạt (3N2Đ)</button>
-                <button type="button" class="sim-city-btn" id="sim-city-nhatrang">🌊 Nha Trang (2N1Đ)</button>
-                <span style="margin-left:auto; font-size:11.5px; color:#059669; font-weight:700; background:#ecfdf5; padding:3px 10px; border-radius:var(--radius-full);">✓ Đã tối ưu hóa</span>
+                <button type="button" class="sim-city-btn active" id="sim-city-dalat">🌸 Đà Lạt</button>
+                <button type="button" class="sim-city-btn" id="sim-city-nhatrang">🌊 Nha Trang</button>
+                <span
+                  style="margin-left:auto; font-size:11.5px; color:#059669; font-weight:700; background:#ecfdf5; padding:3px 10px; border-radius:var(--radius-full);">✓
+                  Đã tối ưu hóa</span>
               </div>
 
               <!-- Weather Alert Banner (Shown when rain is toggled) -->
               <div class="sim-weather-alert" id="sim-weather-banner">
                 <span>🌧️</span>
-                <span><b>Thích ứng thời tiết:</b> Tự động thay thế địa điểm ngoài trời bằng không gian trong nhà, gợi ý mang theo ô & áo mưa.</span>
+                <span><b>Thích ứng thời tiết:</b> Tự động thay thế địa điểm ngoài trời bằng không gian trong nhà, gợi ý
+                  mang theo ô & áo mưa.</span>
               </div>
 
               <!-- Stacked 5-Group Budget Bar -->
               <div class="budget-stack-container">
                 <div class="budget-stack-labels">
                   <span style="font-weight:700; color:var(--slate-700);">Phân bổ ngân sách 5 nhóm</span>
-                  <span id="sim-budget-ratio" style="font-weight:800; color:var(--brand-600);">Đã dùng 7.250.000 / 8.000.000 ₫</span>
+                  <span id="sim-budget-ratio" style="font-weight:800; color:var(--brand-600);">Đã dùng 7.250.000 /
+                    8.000.000 ₫</span>
                 </div>
                 <div class="budget-stack-bar">
-                  <div class="stack-segment stack-transport" id="bar-trans" style="width: 15%;" title="Di chuyển: 15%"></div>
+                  <div class="stack-segment stack-transport" id="bar-trans" style="width: 15%;" title="Di chuyển: 15%">
+                  </div>
                   <div class="stack-segment stack-hotel" id="bar-stay" style="width: 25%;" title="Lưu trú: 25%"></div>
                   <div class="stack-segment stack-food" id="bar-food" style="width: 30%;" title="Ăn uống: 30%"></div>
-                  <div class="stack-segment stack-activities" id="bar-act" style="width: 12%;" title="Hoạt động: 12%"></div>
-                  <div class="stack-segment stack-contingency" id="bar-res" style="width: 18%;" title="Dự phòng: 18%"></div>
+                  <div class="stack-segment stack-activities" id="bar-act" style="width: 12%;" title="Hoạt động: 12%">
+                  </div>
+                  <div class="stack-segment stack-contingency" id="bar-res" style="width: 18%;" title="Dự phòng: 18%">
+                  </div>
                 </div>
                 <div class="budget-stack-legend">
-                  <span class="legend-item"><span class="legend-bullet" style="background:#3b82f6;"></span>Di chuyển</span>
-                  <span class="legend-item"><span class="legend-bullet" style="background:#8b5cf6;"></span>Lưu trú</span>
-                  <span class="legend-item"><span class="legend-bullet" style="background:#f97316;"></span>Ăn uống</span>
-                  <span class="legend-item"><span class="legend-bullet" style="background:#06b6d4;"></span>Hoạt động</span>
-                  <span class="legend-item"><span class="legend-bullet" style="background:#10b981;"></span>Quỹ dự phòng</span>
+                  <span class="legend-item"><span class="legend-bullet" style="background:#3b82f6;"></span>Di
+                    chuyển</span>
+                  <span class="legend-item"><span class="legend-bullet" style="background:#8b5cf6;"></span>Lưu
+                    trú</span>
+                  <span class="legend-item"><span class="legend-bullet" style="background:#f97316;"></span>Ăn
+                    uống</span>
+                  <span class="legend-item"><span class="legend-bullet" style="background:#06b6d4;"></span>Hoạt
+                    động</span>
+                  <span class="legend-item"><span class="legend-bullet" style="background:#10b981;"></span>Quỹ dự
+                    phòng</span>
                 </div>
               </div>
 
               <!-- Stats Summary Cards -->
               <div class="sim-stat-grid">
                 <div class="sim-stat-card">
-                  <span class="sim-stat-lbl">Trần ngân sách</span>
+                  <span class="sim-stat-lbl">Ngân sách tối đa</span>
                   <span class="sim-stat-val" id="sim-val-max">8.000.000 ₫</span>
                 </div>
                 <div class="sim-stat-card">
-                  <span class="sim-stat-lbl">Dự kiến chi</span>
+                  <span class="sim-stat-lbl">Chi phí dự kiến</span>
                   <span class="sim-stat-val" id="sim-val-used" style="color:var(--brand-600);">7.250.000 ₫</span>
                 </div>
                 <div class="sim-stat-card">
-                  <span class="sim-stat-lbl">Quỹ an toàn</span>
+                  <span class="sim-stat-lbl">Quỹ dự phòng</span>
                   <span class="sim-stat-val" id="sim-val-res" style="color:#059669;">750.000 ₫</span>
                 </div>
                 <div class="sim-stat-card">
@@ -1221,10 +1066,12 @@
                     <span class="sim-step-pill">1</span>
                     <div style="min-width:0;">
                       <div class="sim-act-name" id="sim-act1-name">Quảng trường Lâm Viên & Hồ Xuân Hương</div>
-                      <div class="sim-act-detail" id="sim-act1-sub">08:00 – 10:00 · Cụm Trung tâm · Check-in & Cảnh quan</div>
+                      <div class="sim-act-detail" id="sim-act1-sub">08:00 – 10:00 · Cụm Trung tâm · Check-in & Cảnh quan
+                      </div>
                     </div>
                   </div>
-                  <span style="font-size:12.5px; font-weight:700; color:var(--slate-600); white-space:nowrap;" id="sim-act1-price">Miễn phí</span>
+                  <span style="font-size:12.5px; font-weight:700; color:var(--slate-600); white-space:nowrap;"
+                    id="sim-act1-price">Miễn phí</span>
                 </div>
 
                 <!-- Activity 2 -->
@@ -1233,10 +1080,12 @@
                     <span class="sim-step-pill">2</span>
                     <div style="min-width:0;">
                       <div class="sim-act-name" id="sim-act2-name">Vườn hoa Thành phố Đà Lạt</div>
-                      <div class="sim-act-detail" id="sim-act2-sub">10:15 – 12:00 · Cụm Trung tâm · Thích ứng linh hoạt</div>
+                      <div class="sim-act-detail" id="sim-act2-sub">10:15 – 12:00 · Cụm Trung tâm · Thích ứng linh hoạt
+                      </div>
                     </div>
                   </div>
-                  <span style="font-size:12.5px; font-weight:700; color:var(--slate-800); white-space:nowrap;" id="sim-act2-price">100.000 ₫</span>
+                  <span style="font-size:12.5px; font-weight:700; color:var(--slate-800); white-space:nowrap;"
+                    id="sim-act2-price">100.000 ₫</span>
                 </div>
 
                 <!-- Activity 3 -->
@@ -1248,7 +1097,8 @@
                       <div class="sim-act-detail" id="sim-act3-sub">12:15 – 13:30 · Phường 1 · Đặc sản cao nguyên</div>
                     </div>
                   </div>
-                  <span style="font-size:12.5px; font-weight:700; color:var(--slate-800); white-space:nowrap;" id="sim-act3-price">300.000 ₫</span>
+                  <span style="font-size:12.5px; font-weight:700; color:var(--slate-800); white-space:nowrap;"
+                    id="sim-act3-price">300.000 ₫</span>
                 </div>
               </div>
             </div>
@@ -1256,80 +1106,13 @@
         </div>
       </div>
 
-      <!-- FLOATING QUICK-PLAN BOOKING WIDGET -->
-      <div class="quick-plan-card">
-        <div class="quick-plan-header">
-          <span class="quick-plan-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-            </svg>
-            Lập kế hoạch nhanh trong vài giây
-          </span>
-          <span style="font-size:12px; color:var(--slate-500); font-weight:600;">Thuật toán tự động phân bổ ngân sách theo thời gian thực</span>
-        </div>
-
-        <form class="quick-plan-form" id="quickPlanForm">
-          <!-- 1. Destination -->
-          <div class="qp-field">
-            <label class="qp-label" for="qp-dest">Điểm đến</label>
-            <select class="qp-select" id="qp-dest" required>
-              <option value="Đà Lạt" selected>Đà Lạt (Cao nguyên ngàn hoa)</option>
-              <option value="Nha Trang">Nha Trang (Vịnh ngọc biển xanh)</option>
-              <option value="Đà Lạt + Nha Trang">Kết hợp: Đà Lạt + Nha Trang</option>
-            </select>
-          </div>
-
-          <!-- 2. Duration -->
-          <div class="qp-field">
-            <label class="qp-label" for="qp-days">Thời gian</label>
-            <select class="qp-select" id="qp-days" required>
-              <option value="1">1 ngày (Trong ngày)</option>
-              <option value="2">2 ngày 1 đêm</option>
-              <option value="3" selected>3 ngày 2 đêm</option>
-              <option value="4">4 ngày 3 đêm</option>
-              <option value="5">5 ngày 4 đêm</option>
-            </select>
-          </div>
-
-          <!-- 3. Party Size -->
-          <div class="qp-field">
-            <label class="qp-label" for="qp-party">Số người</label>
-            <select class="qp-select" id="qp-party" required>
-              <option value="1">1 người (Solo)</option>
-              <option value="2" selected>2 người (Cặp đôi/Bạn bè)</option>
-              <option value="4">4 người (Nhóm nhỏ)</option>
-              <option value="6">6 người (Gia đình)</option>
-            </select>
-          </div>
-
-          <!-- 4. Budget -->
-          <div class="qp-field">
-            <label class="qp-label" for="qp-budget">Trần ngân sách (VND)</label>
-            <select class="qp-select" id="qp-budget" required>
-              <option value="4000000">4.000.000 ₫ (Tiết kiệm)</option>
-              <option value="8000000" selected>8.000.000 ₫ (Tiêu chuẩn)</option>
-              <option value="12000000">12.000.000 ₫ (Thoải mái)</option>
-              <option value="20000000">20.000.000 ₫ (Cao cấp)</option>
-            </select>
-          </div>
-
-          <!-- 5. Submit Button -->
-          <button type="submit" class="qp-submit-btn" id="btnQuickPlanSubmit">
-            <span>Tạo lịch trình</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </button>
-        </form>
-      </div>
     </div>
 
     <!-- COMPARISON SECTION: TRADITIONAL VS TRAVEL PLANNER AI -->
-    <section class="section-container">
-      <div class="section-intro-center">
-        <span class="kicker-tag">Tại sao chọn Travel Planner?</span>
-        <h2 class="section-headline">Giải quyết những rắc rối khi đi du lịch</h2>
-        <p class="section-subtext">Khác biệt giữa việc tự lên lịch thủ công mò mẫm và việc sử dụng tư duy tính toán thông minh.</p>
+    <section class="section-container" aria-labelledby="home-section-1">
+      <div class="section-intro">
+        <h2 class="section-headline" id="home-section-1">Vì sao dùng Travel Planner?</h2>
+        <p class="section-subtext">So sánh việc tự lên kế hoạch với cách Travel Planner hỗ trợ bạn.</p>
       </div>
 
       <div class="comparison-grid">
@@ -1342,19 +1125,23 @@
           <ul class="comp-card-list">
             <li class="comp-item">
               <span class="comp-icon">⚠️</span>
-              <span><b>Mất 4–6 tiếng tra cứu</b> hàng chục bài viết review rời rạc trên mạng xã hội không kiểm chứng.</span>
+              <span><b>Mất 4–6 tiếng tra cứu</b> hàng chục bài viết review rời rạc trên mạng xã hội không kiểm
+                chứng.</span>
             </li>
             <li class="comp-item">
               <span class="comp-icon">⚠️</span>
-              <span><b>Di chuyển lòng vòng (Zigzag):</b> Sắp xếp thứ tự các điểm không khoa học, lãng phí 20–30% thời gian trên đường.</span>
+              <span><b>Di chuyển lòng vòng (Zigzag):</b> Sắp xếp thứ tự các điểm không khoa học, lãng phí 20–30% thời
+                gian trên đường.</span>
             </li>
             <li class="comp-item">
               <span class="comp-icon">⚠️</span>
-              <span><b>Dễ vỡ ngân sách:</b> Chi tiêu tự phát không dự trù, phát sinh phụ phí khách sạn và ăn uống ngoài ý muốn.</span>
+              <span><b>Vượt ngân sách:</b> Chi tiêu tự phát không dự trù, phát sinh phụ phí khách sạn và ăn uống ngoài
+                ý muốn.</span>
             </li>
             <li class="comp-item">
               <span class="comp-icon">⚠️</span>
-              <span><b>Lúng túng khi gặp mưa:</b> Các hoạt động ngoài trời bị hủy, mất công tìm kiếm nơi trú chân thay thế.</span>
+              <span><b>Lúng túng khi gặp mưa:</b> Các hoạt động ngoài trời bị hủy, mất công tìm kiếm nơi trú chân thay
+                thế.</span>
             </li>
           </ul>
         </div>
@@ -1369,19 +1156,25 @@
           <ul class="comp-card-list">
             <li class="comp-item">
               <span class="comp-icon">✅</span>
-              <span><b>Lập lịch trình trong 5 giây:</b> Nhập tiêu chí và nhận ngay toàn bộ lộ trình hoàn chỉnh, chuẩn xác.</span>
+              <span><b>Lập lịch trình trong thời gian ngắn:</b> Nhập tiêu chí và nhận ngay toàn bộ lộ trình hoàn chỉnh,
+                chuẩn
+                xác.</span>
             </li>
             <li class="comp-item">
               <span class="comp-icon">✅</span>
-              <span><b>Zero Zigzagging:</b> Gom cụm địa lý theo khu vực, thứ tự điểm đến tuần tự giúp tiết kiệm tối đa cự ly.</span>
+              <span><b>Zero Zigzagging:</b> Gom cụm địa lý theo khu vực, thứ tự điểm đến tuần tự giúp tiết kiệm tối đa
+                cự ly.</span>
             </li>
             <li class="comp-item">
               <span class="comp-icon">✅</span>
-              <span><b>Trần cứng ngân sách 5 nhóm:</b> Phân rã chi tiêu minh bạch và giữ lại quỹ dự phòng an toàn tuyệt đối.</span>
+              <span><b>Phân bổ ngân sách theo 5 nhóm:</b> Phân rã chi tiêu minh bạch và giữ lại quỹ dự phòng an toàn
+                tuyệt
+                đối.</span>
             </li>
             <li class="comp-item">
               <span class="comp-icon">✅</span>
-              <span><b>Chủ động thích ứng thời tiết:</b> Chế độ ngày mưa tự động hoán đổi sang bảo tàng, quán café trong nhà.</span>
+              <span><b>Chủ động thích ứng thời tiết:</b> Chế độ ngày mưa tự động hoán đổi địa điểm phù hợp.
+              </span>
             </li>
           </ul>
         </div>
@@ -1389,11 +1182,10 @@
     </section>
 
     <!-- DESTINATION SPOTLIGHT: ĐÀ LẠT & NHA TRANG -->
-    <section class="section-container">
-      <div class="section-intro-center">
-        <span class="kicker-tag">Điểm đến chọn lọc</span>
-        <h2 class="section-headline">Hai thành phố du lịch biểu tượng</h2>
-        <p class="section-subtext">Hệ thống địa điểm được chuẩn hóa vị trí GPS theo 3 cụm khu vực địa lý và kiểm định bảng giá vé thực tế.</p>
+    <section class="section-container section-tint" aria-labelledby="home-section-2">
+      <div class="section-intro">
+        <h2 class="section-headline" id="home-section-2">Khám phá Đà Lạt và Nha Trang</h2>
+        <p class="section-subtext">Xem các khu vực tham quan nổi bật và chọn nơi bạn muốn bắt đầu.</p>
       </div>
 
       <div class="destinations-grid">
@@ -1402,13 +1194,15 @@
           <div class="dest-image-banner" style="background-image: url('assets/trip-review-landscape.jpg');">
             <div class="dest-banner-content">
               <span class="dest-tag-pill">🌿 Cao nguyên sương mù · 1.500m</span>
-              <h3 class="dest-city-heading">Đà Lạt <span id="count-dalat" style="font-size:16px; font-weight:600; opacity:0.88;">(29 địa điểm)</span></h3>
+              <h3 class="dest-city-heading">Đà Lạt <span id="count-dalat"
+                  style="font-size:16px; font-weight:600; opacity:0.88;">(29 địa điểm)</span></h3>
             </div>
           </div>
 
           <div class="dest-body-content">
             <p class="dest-lead-desc">
-              Không khí trong lành mát rượi, đồi thông bạt ngàn, săn mây đồi chè Cầu Đất, cà phê thung lũng thơ mộng và ẩm thực lẩu gà lá é đặc sản.
+              Không khí trong lành mát rượi, đồi thông bạt ngàn, săn mây đồi chè Cầu Đất, cà phê thung lũng thơ mộng và
+              ẩm thực lẩu gà lá é đặc sản.
             </p>
 
             <div class="dest-cluster-list">
@@ -1427,7 +1221,8 @@
               </div>
             </div>
 
-            <a href="planner.html?city=da_lat" class="dest-action-btn btn-dalat-theme" onclick="sessionStorage.setItem('quick_plan_params', JSON.stringify({destination:'Đà Lạt', days:3, budget:8000000, party_size:2}));">
+            <a href="planner.html?city=da_lat" class="dest-action-btn btn-dalat-theme"
+              onclick="sessionStorage.setItem('quick_plan_params', JSON.stringify({destination:'Đà Lạt', days:3, budget:8000000, party_size:2}));">
               <span>Lập lịch trình Đà Lạt ngay</span>
               <span aria-hidden="true">→</span>
             </a>
@@ -1439,13 +1234,15 @@
           <div class="dest-image-banner" style="background-image: url('assets/trip-review-stay.jpg');">
             <div class="dest-banner-content">
               <span class="dest-tag-pill">🌊 Vịnh ngọc biển xanh · Đảo nhiệt đới</span>
-              <h3 class="dest-city-heading">Nha Trang <span id="count-nhatrang" style="font-size:16px; font-weight:600; opacity:0.88;">(35 địa điểm)</span></h3>
+              <h3 class="dest-city-heading">Nha Trang <span id="count-nhatrang"
+                  style="font-size:16px; font-weight:600; opacity:0.88;">(35 địa điểm)</span></h3>
             </div>
           </div>
 
           <div class="dest-body-content">
             <p class="dest-lead-desc">
-              Vịnh biển trong xanh thuộc top đẹp nhất thế giới, lặn ngắm san hô Hòn Mun, VinWonders Hòn Tre, tắm bùn khoáng Tháp Bà và hải sản tươi sống.
+              Vịnh biển trong xanh thuộc top đẹp nhất thế giới, lặn ngắm san hô Hòn Mun, VinWonders Hòn Tre, tắm bùn
+              khoáng Tháp Bà và hải sản tươi sống.
             </p>
 
             <div class="dest-cluster-list">
@@ -1464,7 +1261,8 @@
               </div>
             </div>
 
-            <a href="planner.html?city=nha_trang" class="dest-action-btn btn-nhatrang-theme" onclick="sessionStorage.setItem('quick_plan_params', JSON.stringify({destination:'Nha Trang', days:3, budget:9500000, party_size:2}));">
+            <a href="planner.html?city=nha_trang" class="dest-action-btn btn-nhatrang-theme"
+              onclick="sessionStorage.setItem('quick_plan_params', JSON.stringify({destination:'Nha Trang', days:3, budget:9500000, party_size:2}));">
               <span>Lập lịch trình Nha Trang ngay</span>
               <span aria-hidden="true">→</span>
             </a>
@@ -1474,11 +1272,9 @@
     </section>
 
     <!-- 3-STEP PROCESS SECTION -->
-    <section class="section-container">
-      <div class="section-intro-center">
-        <span class="kicker-tag">Quy trình thông minh</span>
-        <h2 class="section-headline">3 Bước đơn giản để có chuyến đi trọn vẹn</h2>
-        <p class="section-subtext">Hệ thống xử lý toàn bộ các tính toán phức tạp để bạn thảnh thơi tận hưởng chuyến du lịch.</p>
+    <section class="section-container" aria-labelledby="home-section-3">
+      <div class="section-intro">
+        <h2 class="section-headline" id="home-section-3">Cách lập lịch trình</h2>
       </div>
 
       <div class="steps-row-3">
@@ -1486,7 +1282,8 @@
           <div class="step-badge-num">1</div>
           <h3 class="step-card-title">Thiết lập nhu cầu</h3>
           <p class="step-card-desc">
-            Chọn điểm đến (Đà Lạt, Nha Trang hoặc cả hai), số ngày dự kiến (1–5 ngày), số lượng thành viên và trần ngân sách tối đa.
+            Chọn điểm đến (Đà Lạt, Nha Trang hoặc cả hai), số ngày dự kiến (1–5 ngày), số lượng thành viên và trần ngân
+            sách tối đa.
           </p>
         </div>
 
@@ -1494,7 +1291,8 @@
           <div class="step-badge-num">2</div>
           <h3 class="step-card-title">Tùy biến phong cách (Vibes)</h3>
           <p class="step-card-desc">
-            Chọn phong cách du lịch mong muốn: Thư giãn chill, Ẩm thực địa phương, Check-in cảnh đẹp, Phiêu lưu hay Tiết kiệm chi phí.
+            Chọn phong cách du lịch mong muốn: Thư giãn chill, Ẩm thực địa phương, Check-in cảnh đẹp, Phiêu lưu hay Tiết
+            kiệm chi phí.
           </p>
         </div>
 
@@ -1502,18 +1300,18 @@
           <div class="step-badge-num">3</div>
           <h3 class="step-card-title">Nhận lịch trình & Bản đồ số</h3>
           <p class="step-card-desc">
-            Xem timeline chi tiết từng giờ, bảng phân bổ ngân sách 5 nhóm minh bạch và lộ trình tương tác trên bản đồ Leaflet không lòng vòng.
+            Xem timeline chi tiết từng giờ, bảng phân bổ ngân sách 5 nhóm minh bạch và lộ trình tương tác trên bản đồ
+            Leaflet không lòng vòng.
           </p>
         </div>
       </div>
     </section>
 
     <!-- USER FEEDBACK & SURVEY RATINGS (SOCIAL PROOF) -->
-    <section class="section-container">
-      <div class="section-intro-center">
-        <span class="kicker-tag">Đánh giá từ người dùng</span>
-        <h2 class="section-headline">Hài lòng 4.64 / 5.0 ⭐ từ khảo sát thực tế</h2>
-        <p class="section-subtext">Kết quả ghi nhận từ bảng khảo sát 10 khía cạnh Likert do du khách thực tế đánh giá.</p>
+    <section class="section-container section-tint" aria-labelledby="home-section-5">
+      <div class="section-intro">
+        <h2 class="section-headline" id="home-section-5">Đánh giá từ người dùng</h2>
+        <p class="section-subtext">Điểm hài lòng trung bình 4,64 / 5 theo khảo sát.</p>
       </div>
 
       <div class="reviews-grid-3">
@@ -1521,7 +1319,8 @@
           <div>
             <div class="review-stars">★★★★★</div>
             <p class="review-quote">
-              “Lần đầu tiên đi Đà Lạt mà nhóm mình không bị lố ngân sách. Lịch trình xếp các điểm cùng một cung đường nên di chuyển rất nhàn, không phải quay đầu xe lòng vòng.”
+              “Lần đầu tiên đi Đà Lạt mà nhóm mình không bị lố ngân sách. Lịch trình xếp các điểm cùng một cung đường
+              nên di chuyển rất nhàn, không phải quay đầu xe lòng vòng.”
             </p>
           </div>
           <div class="review-author-row">
@@ -1537,7 +1336,8 @@
           <div>
             <div class="review-stars">★★★★★</div>
             <p class="review-quote">
-              “Hôm đi Nha Trang gặp đúng hôm trời mưa to, tính năng tự động chuyển điểm trong nhà đã cứu cả chuyến đi của nhóm mình. Rất bất ngờ với độ thông minh của trang web.”
+              “Hôm đi Nha Trang gặp đúng hôm trời mưa to, tính năng tự động chuyển điểm trong nhà đã cứu cả chuyến đi
+              của nhóm mình. Rất bất ngờ với độ thông minh của trang web.”
             </p>
           </div>
           <div class="review-author-row">
@@ -1553,7 +1353,8 @@
           <div>
             <div class="review-stars">★★★★★</div>
             <p class="review-quote">
-              “Phân chia 5 nhóm tiền ăn uống, phòng ở, vé tham quan rất rõ ràng. Sinh viên tụi mình biết trước tổng tiền để góp chung, an tâm tuyệt đối.”
+              “Phân chia 5 nhóm tiền ăn uống, phòng ở, vé tham quan rất rõ ràng. Sinh viên tụi mình biết trước tổng tiền
+              để góp chung, an tâm tuyệt đối.”
             </p>
           </div>
           <div class="review-author-row">
@@ -1568,22 +1369,22 @@
     </section>
 
     <!-- FAQ ACCORDION -->
-    <section class="section-container">
-      <div class="section-intro-center">
-        <span class="kicker-tag">Giải đáp thắc mắc</span>
-        <h2 class="section-headline">Câu hỏi thường gặp</h2>
-        <p class="section-subtext">Mọi điều bạn cần biết về thuật toán tối ưu hóa chuyến đi của Travel Planner.</p>
+    <section class="section-container" aria-labelledby="home-section-6">
+      <div class="section-intro">
+        <h2 class="section-headline" id="home-section-6">Câu hỏi thường gặp</h2>
       </div>
 
       <div class="faq-container-list">
         <!-- Q1 -->
-        <div class="faq-item-card is-open">
+        <div class="faq-item-card">
           <button type="button" class="faq-trigger-btn">
             <span>Thuật toán làm thế nào để đảm bảo không vượt quá trần ngân sách?</span>
             <span class="faq-arrow-icon">▼</span>
           </button>
           <div class="faq-answer-body">
-            Hệ thống áp dụng mô hình bài toán Cái Ba Lô (0/1 Knapsack) có chặn trần cứng. Tổng chi phí dự kiến luôn được kiểm soát nghiêm ngặt nhỏ hơn hoặc bằng số tiền người dùng cung cấp, đồng thời luôn dự trữ từ 10% đến 20% làm quỹ dự phòng an toàn để ứng phó các phát sinh thực tế.
+            Hệ thống áp dụng mô hình bài toán Cái Ba Lô (0/1 Knapsack) có chặn trần cứng. Tổng chi phí dự kiến luôn được
+            kiểm soát nghiêm ngặt nhỏ hơn hoặc bằng số tiền người dùng cung cấp, đồng thời luôn dự trữ từ 10% đến 20%
+            làm quỹ dự phòng an toàn để ứng phó các phát sinh thực tế.
           </div>
         </div>
 
@@ -1594,7 +1395,9 @@
             <span class="faq-arrow-icon">▼</span>
           </button>
           <div class="faq-answer-body">
-            Mỗi thành phố được phân chia thành 3 cụm khu vực địa lý cụ thể dựa trên tọa độ GPS thực tế. Trong cùng một buổi hoặc một ngày, thuật toán chỉ ưu tiên chọn các địa điểm nằm liền kề trong cùng một cụm, giúp loại bỏ hoàn toàn việc di chuyển ngược xuôi từ đầu này sang đầu kia thành phố.
+            Mỗi thành phố được phân chia thành 3 cụm khu vực địa lý cụ thể dựa trên tọa độ GPS thực tế. Trong cùng một
+            buổi hoặc một ngày, thuật toán chỉ ưu tiên chọn các địa điểm nằm liền kề trong cùng một cụm, giúp loại bỏ
+            hoàn toàn việc di chuyển ngược xuôi từ đầu này sang đầu kia thành phố.
           </div>
         </div>
 
@@ -1605,7 +1408,9 @@
             <span class="faq-arrow-icon">▼</span>
           </button>
           <div class="faq-answer-body">
-            Hoàn toàn có thể. Trên trang Lập lịch trình, người dùng có thể nhấp vào nút "Đổi địa điểm" ở bất kỳ chặng nào. Hệ thống sẽ lọc ra các địa điểm thay thế tương đồng về loại hình, cùng khu vực địa lý và kiểm tra lại ngân sách để đảm bảo lịch trình mới vẫn tối ưu.
+            Hoàn toàn có thể. Trên trang Lập lịch trình, người dùng có thể nhấp vào nút "Đổi địa điểm" ở bất kỳ chặng
+            nào. Hệ thống sẽ lọc ra các địa điểm thay thế tương đồng về loại hình, cùng khu vực địa lý và kiểm tra lại
+            ngân sách để đảm bảo lịch trình mới vẫn tối ưu.
           </div>
         </div>
 
@@ -1616,26 +1421,11 @@
             <span class="faq-arrow-icon">▼</span>
           </button>
           <div class="faq-answer-body">
-            Dữ liệu bao gồm danh mục các địa điểm chọn lọc tại Đà Lạt và Nha Trang (hiện có <span id="faq-places-count" style="font-weight:700; color:var(--brand-700);">64 địa điểm</span> và được đồng bộ tự động theo thời gian thực mỗi khi quản trị viên thêm mới), được nhóm đề tài khảo sát thực địa, xác minh thông tin mở cửa, vị trí tọa độ GPS và bảng giá vé thực tế mới nhất.
+            Dữ liệu bao gồm danh mục các địa điểm chọn lọc tại Đà Lạt và Nha Trang (hiện có <span id="faq-places-count"
+              style="font-weight:700; color:var(--brand-700);">64 địa điểm</span> và được đồng bộ tự động theo thời gian
+            thực mỗi khi quản trị viên thêm mới), được nhóm đề tài khảo sát thực địa, xác minh thông tin mở cửa, vị trí
+            tọa độ GPS và bảng giá vé thực tế mới nhất.
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CALL TO ACTION BANNER -->
-    <section class="section-container" style="margin-bottom:0;">
-      <div class="cta-banner-card">
-        <h2 class="cta-banner-title">Sẵn sàng cho chuyến đi tuyệt vời tiếp theo?</h2>
-        <p class="cta-banner-lead">
-          Trải nghiệm công cụ lập lịch trình du lịch thông minh, chuẩn xác và hoàn toàn miễn phí ngay hôm nay.
-        </p>
-        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; position:relative; z-index:1;">
-          <a href="planner.html" class="btn btn-primary btn-lg" style="background:#ffffff; color:#0f172a; font-weight:850; border:none; box-shadow:0 4px 16px rgba(0,0,0,0.3);">
-            🚀 Tạo lịch trình miễn phí
-          </a>
-          <a href="survey.html" class="btn btn-secondary btn-lg" style="background:rgba(255,255,255,0.12); color:#ffffff; border-color:rgba(255,255,255,0.28);">
-            ⭐️ Tham gia khảo sát đánh giá
-          </a>
         </div>
       </div>
     </section>
@@ -1660,7 +1450,7 @@
     </div>
   </footer>
 
-  <script src="js/chatbot.js"></script>
+  <script src="js/chatbot.js?v=footer-offset"></script>
   <script type="module">
     import { initGlobalNav } from "./js/nav.js?v=13";
     import { SessionStorage } from "./js/api.js?v=11";
@@ -1671,28 +1461,6 @@
       window.location.replace("manager.html");
     } else {
       initGlobalNav("home");
-    }
-
-    // 2. Xử lý Quick Plan Form trên Hero (Airbnb Style Booking Widget)
-    const qpForm = document.getElementById("quickPlanForm");
-    if (qpForm) {
-      qpForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const dest = document.getElementById("qp-dest").value;
-        const days = document.getElementById("qp-days").value;
-        const party = document.getElementById("qp-party").value;
-        const budget = document.getElementById("qp-budget").value;
-
-        sessionStorage.setItem("quick_plan_params", JSON.stringify({
-          destination: dest,
-          days: parseInt(days, 10),
-          party_size: parseInt(party, 10),
-          budget: parseInt(budget, 10),
-          step: 2
-        }));
-
-        window.location.href = `planner.html?dest=${encodeURIComponent(dest)}&days=${days}&party=${party}&budget=${budget}`;
-      });
     }
 
     // 3. Interactive Algorithm Simulator (Right Column)
@@ -1860,9 +1628,6 @@
           const countNhatrang = places.filter(p => p.city === "Nha Trang").length;
           const total = places.length;
 
-          const elTotal = document.getElementById("stat-total-places");
-          if (elTotal) elTotal.textContent = total;
-
           const elDalat = document.getElementById("count-dalat");
           if (elDalat) elDalat.textContent = `(${countDalat} địa điểm)`;
 
@@ -1872,11 +1637,12 @@
           const elFaq = document.getElementById("faq-places-count");
           if (elFaq) elFaq.textContent = `${total} địa điểm`;
         }
-      } catch(e) {
+      } catch (e) {
         // Fallback giữ nguyên số mặc định ban đầu nếu có lỗi mạng
       }
     }
     syncRealtimePlaceCounts();
   </script>
 </body>
+
 </html>

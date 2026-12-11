@@ -1,7 +1,7 @@
 .travel-chat-fab {
   position: fixed;
   right: 20px;
-  bottom: 20px;
+  bottom: calc(20px + var(--travel-chat-footer-offset, 0px));
   z-index: 9999;
   padding: 12px 18px;
   border: none;
@@ -16,10 +16,11 @@
 .travel-chat-panel {
   position: fixed;
   right: 20px;
-  bottom: 76px;
+  bottom: calc(76px + var(--travel-chat-footer-offset, 0px));
   width: 390px;
   max-width: calc(100vw - 32px);
   height: 500px;
+  max-height: max(0px, calc(100dvh - 92px - var(--travel-chat-footer-offset, 0px)));
   z-index: 9999;
   display: none;
   flex-direction: column;
